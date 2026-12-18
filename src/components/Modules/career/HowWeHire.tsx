@@ -1,5 +1,5 @@
 import SectionHeader from "@/components/UI/SectionHeader";
-import { howWeHire } from "@/db/data";
+import { howWeHire } from "@/content";
 
 const HowWeHire = () => {
   return (

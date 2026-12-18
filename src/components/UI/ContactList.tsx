@@ -1,6 +1,4 @@
-"use client";
-
-import { contactInfo } from "@/db/data";
+import { contactInfo } from "@/config/contact";
 
 type Props = {
   variant?: "simple" | "withIcon";

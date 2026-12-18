@@ -1,11 +1,10 @@
-"use client";
-
 import ShowcaseSection from "@/components/UI/ShowcaseSection";
-import { services } from "@/db/data";
+import { services } from "@/content";
 
 const HomeServices = () => {
   return (
     <ShowcaseSection
+      id="services"
       title="What We Offer"
       subtitle="Explore our premium services and solutions"
       capabilities={services}

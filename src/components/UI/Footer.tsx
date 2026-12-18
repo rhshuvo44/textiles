@@ -1,7 +1,8 @@
-"use client";
-import { navLinks, socialLinks } from "@/db/data";
+import { navLinks } from "@/config/navigation";
+import { siteConfig } from "@/config/site";
 import Link from "next/link";
 import ContactList from "./ContactList";
+import SocialLinks from "./SocialLinks";
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -43,20 +44,7 @@ const Footer = () => {
             <h3 className="font-playfair text-xl sm:text-2xl font-bold mb-4">
               Follow Us
             </h3>
-            <div className="flex space-x-4 text-2xl">
-              {socialLinks.map(({ href, icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="hover:text-primary transition-colors hover:scale-110 duration-300"
-                >
-                  <Icon size={24} />
-                </a>
-              ))}
-            </div>
+            <SocialLinks />
           </div>
         </div>
       </footer>
@@ -65,7 +53,10 @@ const Footer = () => {
       <footer className="bg-neutral text-neutral-content border-t border-slate-600 flex flex-col sm:flex-row items-center justify-center gap-2 px-6 py-4 text-center font-rubik">
         <p>
           Copyright © {year} — Designed By{" "}
-          <span className="font-playfair font-semibold">Ripon</span>.
+          <span className="font-playfair font-semibold">
+            {siteConfig.branding.designerName}
+          </span>
+          .
         </p>
       </footer>
     </>

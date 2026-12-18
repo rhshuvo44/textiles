@@ -1,5 +1,5 @@
 import ShowcaseSection from "@/components/UI/ShowcaseSection";
-import { capabilities } from "@/db/data";
+import { capabilities } from "@/content";
 
 export default function WhyChooseUs() {
   return (

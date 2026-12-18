@@ -1,4 +1,4 @@
-import { featuredCustomers } from "@/db/data";
+import { featuredCustomers } from "@/content";
 import Image from "next/image";
 
 const FeaturedCustomers = () => {

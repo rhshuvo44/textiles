@@ -6,11 +6,13 @@ import TeamSection from "@/components/Modules/about/TeamSection";
 import ValuesCommitment from "@/components/Modules/about/ValuesCommitment";
 import CTA from "@/components/Modules/customers/CTA";
 import PartnerSlide from "@/components/UI/PartnerSlide";
-import { Metadata } from "next";
-export const metadata: Metadata = {
-  title: "About -Textiles & Apparel",
+import { createMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
+export const metadata: Metadata = createMetadata({
+  title: "About",
   description: "Ready made Garment Manufacturer (factory)",
-};
+  path: "/about",
+});
 const AboutPage = () => {
   return (
     <>

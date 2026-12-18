@@ -20,22 +20,16 @@ export default function GalleryClient({
     <>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
         {product.subCategory.map((sub, i) => (
-          <div
+          <button
             key={i}
-            role="button"
-            tabIndex={0}
+            type="button"
             aria-label={`View images for ${sub.title}`}
+            aria-haspopup="dialog"
             onClick={() => {
               setActiveIndex(0);
               setSelectedSub(sub);
             }}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                setActiveIndex(0);
-                setSelectedSub(sub);
-              }
-            }}
-            className=" rounded-lg shadow p-4 flex flex-col items-center cursor-pointer hover:shadow-lg transition duration-300"
+            className="rounded-lg p-4 flex flex-col items-center shadow transition duration-300 hover:shadow-lg"
           >
             <Image
               src={sub.photos[0]}
@@ -45,14 +39,18 @@ export default function GalleryClient({
               className="rounded object-cover"
               loading="lazy"
             />
-            <p className="mt-2 text-center font-medium">{sub.title}</p>
-          </div>
+            <span className="mt-2 text-center font-medium">{sub.title}</span>
+          </button>
         ))}
       </div>
 
-      <Modal isOpen={!!selectedSub} onClose={() => setSelectedSub(null)}>
+      <Modal
+        isOpen={!!selectedSub}
+        onClose={() => setSelectedSub(null)}
+        ariaLabel={`${selectedSub?.title ?? "Product"} image gallery`}
+      >
         {selectedSub && (
-          <div className="bg-base-100 border  rounded-lg overflow-hidden">
+          <div className="bg-base-100 border rounded-lg overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Left: Images */}
               <div className="flex flex-col items-center justify-center p-4 gap-4">
@@ -69,20 +67,15 @@ export default function GalleryClient({
                 {/* Thumbnails */}
                 <div className="flex gap-3 overflow-x-auto w-full">
                   {selectedSub.photos.map((photo, idx) => (
-                    <div
+                    <button
                       key={idx}
-                      role="button"
-                      tabIndex={0}
-                      aria-current={activeIndex === idx ? "true" : undefined}
+                      type="button"
+                      aria-pressed={activeIndex === idx}
+                      aria-label={`Show ${selectedSub.title} image ${idx + 1}`}
                       onClick={() => setActiveIndex(idx)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          setActiveIndex(idx);
-                        }
-                      }}
-                      className={`border-2 rounded-lg cursor-pointer ${
+                      className={`border-2 rounded-lg ${
                         activeIndex === idx
-                          ? "border-blue-500"
+                          ? "border-primary-strong"
                           : "border-transparent"
                       }`}
                     >
@@ -94,7 +87,7 @@ export default function GalleryClient({
                         className="object-cover w-16 h-16 rounded-md"
                         loading="lazy"
                       />
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -110,9 +103,7 @@ export default function GalleryClient({
                   modern lifestyles.
                 </p>
                 {selectedSub.description && (
-                  <p className="mt-4 text-sm">
-                    {selectedSub.description}
-                  </p>
+                  <p className="mt-4 text-sm">{selectedSub.description}</p>
                 )}
               </div>
             </div>

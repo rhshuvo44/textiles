@@ -3,12 +3,13 @@ import CTA from "@/components/Modules/customers/CTA";
 import CustomerBanner from "@/components/Modules/customers/CustomerBanner";
 import OurCustomers from "@/components/Modules/customers/FeaturedCustomers";
 import PartnerSlide from "@/components/UI/PartnerSlide";
-import SectionTitle from "@/components/UI/SectionTitle";
-import { Metadata } from "next";
-export const metadata: Metadata = {
-  title: "Customer -Textiles & Apparel",
+import { createMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
+export const metadata: Metadata = createMetadata({
+  title: "Customers",
   description: "Ready made Garment Manufacturer (factory)",
-};
+  path: "/customers",
+});
 const CustomerPage = () => {
   return (
     <>

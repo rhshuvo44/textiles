@@ -3,9 +3,10 @@
 import InputField from "@/components/form/InputField";
 import SelectField from "@/components/form/SelectField";
 import PolymorphicButton from "@/components/UI/PolymorphicButton";
-import { subjects } from "@/db/data";
+import { emailJsConfig } from "@/config/env";
+import { subjects } from "@/content";
 import { FormData } from "@/types";
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
 import { useRef } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -23,13 +24,16 @@ export default function ContactForm() {
   const onSubmit = async () => {
     if (!form.current) return;
 
+    const { serviceId, templateId, publicKey, isConfigured } =
+      emailJsConfig.contactForm;
+
+    if (!isConfigured || !serviceId || !templateId || !publicKey) {
+      toast.error("Email service is not configured yet.");
+      return;
+    }
+
     try {
-      await emailjs.sendForm(
-        process.env.NEXT_PUBLIC_EMAILJS_CONTACT_FORM_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_EMAILJS_CONTACT_FORM_TEMPLATE_ID!,
-        form.current!,
-        process.env.NEXT_PUBLIC_EMAILJS_CONTACT_FORM_PUBLIC_KEY!
-      );
+      await emailjs.sendForm(serviceId, templateId, form.current, publicKey);
       reset();
       toast.success("Message sent successfully!");
     } catch (error) {
@@ -39,10 +43,12 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="p-5 md:p-10">
+    <div id="contact-form" className="scroll-mt-24 p-5 md:p-10">
+      <h2 className="sr-only">Contact form</h2>
       <form
         ref={form}
         onSubmit={handleSubmit(onSubmit)}
+        aria-label="Contact form"
         className="p-4 space-y-4 bg-base-100 shadow-xl rounded-lg"
         data-aos="fade-up"
       >

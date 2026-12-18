@@ -2,40 +2,41 @@
   "name": "textiles",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=18.18.0",
+    "npm": ">=9.0.0"
+  },
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
-    "start": "next start",
+    "start": "serve out",
     "lint": "next lint",
-    "format": "prettier --write ."
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
-    "@hookform/resolvers": "^3.9.1",
     "aos": "^2.3.4",
-    "dotenv": "^16.5.0",
-    "emailjs-com": "^3.2.0",
     "next": "15.0.3",
-    "nodemailer": "^6.10.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.53.2",
     "react-icons": "^5.5.0",
-    "react-star-ratings": "^2.3.0",
     "react-toastify": "^11.0.5",
-    "swiper": "^11.1.14",
-    "zod": "^3.23.8"
+    "swiper": "^11.1.14"
   },
   "devDependencies": {
     "@types/aos": "^3.0.7",
     "@types/node": "^20",
-    "@types/nodemailer": "^6.4.17",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "@types/react-star-ratings": "^2.3.3",
     "daisyui": "^4.12.14",
-    "eslint": "^9.34.0",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "15.0.3",
     "postcss": "^8",
+    "prettier": "^3.3.3",
+    "serve": "^14.2.4",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
   }

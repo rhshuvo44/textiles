@@ -1,9 +1,9 @@
-"use client";
-
 import { showcaseSectionProps } from "@/types";
+import Section from "./Section";
 import SectionHeader from "./SectionHeader";
 
 const ShowcaseSection = ({
+  id,
   title,
   subtitle,
   capabilities,
@@ -11,7 +11,10 @@ const ShowcaseSection = ({
   capabilitiesClassName = "",
 }: showcaseSectionProps) => {
   return (
-    <section className={`px-4 sm:px-6 lg:px-10 py-12 ${className}`}>
+    <Section
+      id={id}
+      className={`scroll-mt-24 px-4 sm:px-6 lg:px-10 py-12 ${className}`}
+    >
       {/* Section Title */}
       <SectionHeader title={title} subtitle={subtitle} />
 
@@ -37,7 +40,7 @@ const ShowcaseSection = ({
           </div>
         ))}
       </div>
-    </section>
+    </Section>
   );
 };
 

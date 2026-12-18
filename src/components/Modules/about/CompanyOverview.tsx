@@ -1,7 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { galleryImages, milestones } from "@/db/data";
+import { galleryImages, milestones } from "@/content";
 import SectionHeader from "@/components/UI/SectionHeader";
 
 const CompanyOverview = () => {

@@ -3,9 +3,11 @@
 import InputField from "@/components/form/InputField";
 import SelectField from "@/components/form/SelectField";
 import PolymorphicButton from "@/components/UI/PolymorphicButton";
-import { fabrics, styles, yarns } from "@/db/data";
+import { emailJsConfig } from "@/config/env";
+import { siteConfig } from "@/config/site";
+import { fabrics, styles, yarns } from "@/content";
 import { QuoteFormData } from "@/types";
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
 import { useRef } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -23,13 +25,16 @@ const RequestAQuote = () => {
   const onSubmit = async () => {
     if (!form.current) return;
 
+    const { serviceId, templateId, publicKey, isConfigured } =
+      emailJsConfig.requestQuote;
+
+    if (!isConfigured || !serviceId || !templateId || !publicKey) {
+      toast.error("Email service is not configured yet.");
+      return;
+    }
+
     try {
-      await emailjs.sendForm(
-        process.env.NEXT_PUBLIC_EMAILJS_REQUEST_A_QUOTE_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_EMAILJS_REQUEST_A_QUOTE_TEMPLATE_ID!,
-        form.current,
-        process.env.NEXT_PUBLIC_EMAILJS_REQUEST_A_QUOTE_PUBLIC_KEY!
-      );
+      await emailjs.sendForm(serviceId, templateId, form.current, publicKey);
 
       reset();
       toast.success("Message sent successfully!");
@@ -40,13 +45,14 @@ const RequestAQuote = () => {
   };
 
   return (
-    <section className="md:p-10 p-5 text-center" id="quote">
+    <section className="scroll-mt-24 md:p-10 p-5 text-center" id="quote">
       <h2 className="text-4xl sm:text-5xl font-bold mb-6" data-aos="fade-up">
         Request a Quote
       </h2>
 
       <form
         onSubmit={handleSubmit(onSubmit)}
+        aria-label="Request a quote form"
         className="space-y-4"
         ref={form}
         data-aos="fade-up"
@@ -140,12 +146,13 @@ const RequestAQuote = () => {
       </form>
 
       <a
-        href="https://wa.me/8801878655537"
+        href={siteConfig.contact.whatsappUrl}
+        aria-label="Chat with us on WhatsApp"
         className="fixed bottom-6 right-6 btn btn-primary rounded-full shadow-lg"
         target="_blank"
         rel="noopener noreferrer"
       >
-        💬
+        <span aria-hidden="true">💬</span>
       </a>
     </section>
   );

@@ -1,6 +1,5 @@
-"use client";
-
-import { productGallery } from "@/db/data";
+import { productGallery } from "@/content";
+import { slugify } from "@/utils/slugify";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -16,7 +15,7 @@ const GallerySection = () => {
         </h2>
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8 justify-between place-items-center">
           {productGallery.map((item) => {
-            const slug = item.title.replace(/\s+/g, "-").toLowerCase();
+            const slug = slugify(item.title);
 
             return (
               <Link

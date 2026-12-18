@@ -1,5 +1,5 @@
 import ProductCategoriesCard from "@/components/UI/ProductCategoriesCard";
-import { productGallery } from "@/db/data";
+import { productGallery } from "@/content";
 
 const ProductCategory = () => {
   return (

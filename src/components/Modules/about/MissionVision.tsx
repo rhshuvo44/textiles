@@ -1,12 +1,11 @@
-"use client";
-
+import Container from "@/components/UI/Container";
 import SectionHeader from "@/components/UI/SectionHeader";
-import { missionVision } from "@/db/data";
+import { missionVision } from "@/content";
 
 const MissionVision = () => {
   return (
     <section className="px-4 sm:px-6 lg:px-12 py-10 bg-base-200 text-base-content">
-      <div className="max-w-7xl mx-auto">
+      <Container>
         <SectionHeader
           title="Our Mission & Vision"
           subtitle="Guiding principles that shape our journey"
@@ -30,7 +29,7 @@ const MissionVision = () => {
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 };

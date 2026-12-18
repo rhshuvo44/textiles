@@ -1,6 +1,6 @@
 "use client";
-import { faqData } from "@/db/data";
-import { FAQItem } from "@/types";
+import { faqData } from "@/content";
+import type { FAQ } from "@/types";
 import { useState } from "react";
 import { HiChevronDown } from "react-icons/hi";
 
@@ -21,7 +21,7 @@ const FAQ = () => {
       </h2>
 
       <div className="faq-list  mx-auto space-y-4">
-        {faqData.map((faq: FAQItem, index) => {
+        {faqData.map((faq: FAQ, index) => {
           const isActive = activeIndex === index;
 
           return (
@@ -31,17 +31,17 @@ const FAQ = () => {
                 onClick={() => toggleAnswer(index)}
                 aria-expanded={isActive}
                 aria-controls={`faq-answer-${index}`}
-                className={`w-full flex justify-between items-center py-4 px-6 rounded-full text-left font-medium transition-all duration-300 shadow-md focus:outline-none
+                className={`w-full flex justify-between items-center py-4 px-6 rounded-full text-left font-medium transition-all duration-300 shadow-md focus-visible:ring-2 focus-visible:ring-primary-strong focus-visible:ring-offset-2
                   ${
                     isActive
-                      ? "bg-gradient-to-r from-blue-500 to-purple-500 text-white"
-                      : "bg-white text-gray-800 hover:bg-blue-50"
+                      ? "bg-gradient-to-r from-primary-dark to-primary-strong text-white"
+                      : "bg-base-100 text-base-content hover:bg-base-200"
                   }`}
               >
                 <span>{faq.question}</span>
                 <HiChevronDown
                   className={`ml-3 h-6 w-6 transform transition-transform duration-300 ${
-                    isActive ? "rotate-180 text-white" : "text-blue-500"
+                    isActive ? "rotate-180 text-white" : "text-primary-strong"
                   }`}
                 />
               </button>

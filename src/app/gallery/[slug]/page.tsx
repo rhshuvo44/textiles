@@ -1,34 +1,59 @@
 
 import GalleryClient from "@/components/Modules/gallery/GalleryClient";
-import { productGallery } from "@/db/data";
+import { productGallery } from "@/content";
+import { createMetadata } from "@/lib/seo";
+import { slugify } from "@/utils/slugify";
+import type { Metadata } from "next";
 import Link from "next/link"; // 👈 Client component
+
+type GalleryPageProps = {
+  params: Promise<{ slug: string }>;
+};
 
 export function generateStaticParams() {
   return productGallery.map((item) => ({
-    slug: item.title.toLowerCase().replace(/\s+/g, "-"),
+    slug: slugify(item.title),
   }));
 }
 
-export default async function GalleryPage({
+export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+}: GalleryPageProps): Promise<Metadata> {
   const { slug } = await params;
-
   const product = productGallery.find(
-    (item) => item.title.toLowerCase().replace(/\s+/g, "-") === slug,
+    (item) => slugify(item.title) === slug
   );
 
   if (!product) {
-    return <p className="text-center text-red-500 mt-10">Product not found.</p>;
+    return {
+      title: "Product Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  return createMetadata({
+    title: product.title,
+    description: product.subCategory[0]?.description,
+    path: `/gallery/${slug}`,
+  });
+}
+
+export default async function GalleryPage({ params }: GalleryPageProps) {
+  const { slug } = await params;
+
+  const product = productGallery.find(
+    (item) => slugify(item.title) === slug
+  );
+
+  if (!product) {
+    return <p className="text-center text-error mt-10">Product not found.</p>;
   }
 
   return (
     <div className="px-5 py-24">
       <div className="mb-6">
-        <Link href="/gallery">
-          <button className="btn btn-outline btn-sm">← Back to Gallery</button>
+        <Link href="/gallery" className="btn btn-outline btn-sm">
+          ← Back to Gallery
         </Link>
       </div>
       <h1 className="text-2xl font-bold mb-4 text-center">{product.title}</h1>

@@ -1,5 +1,7 @@
 import { getValidImage } from "@/utils/getValidImage";
+import { slugify } from "@/utils/slugify";
 import Image, { StaticImageData } from "next/image";
+import Link from "next/link";
 
 const ProductCategoriesCard = ({
   title,
@@ -14,9 +16,13 @@ const ProductCategoriesCard = ({
     description?: string;
   }[];
 }) => {
+  const slug = slugify(title);
+
   return (
-    <div
-      className="group relative overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer"
+    <Link
+      href={`/gallery/${slug}`}
+      aria-label={`View ${title} gallery`}
+      className="group relative block overflow-hidden rounded-lg shadow-md transition-shadow duration-300 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary-strong focus-visible:ring-offset-2"
       data-aos="fade-up"
     >
       <Image
@@ -27,8 +33,8 @@ const ProductCategoriesCard = ({
         className="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-300"
       />
 
-      {/* Overlay on hover */}
-      <div className="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white px-4">
+      {/* Overlay is always visible on touch screens, hover on desktop. */}
+      <div className="absolute inset-0 bg-black/60 flex flex-col justify-center items-center text-white px-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300">
         <h3 className="text-lg font-semibold">{title}</h3>
         <div className="card-actions justify-center mt-2 flex flex-wrap gap-2">
           {subCategory?.map((subCat, index) => (
@@ -38,7 +44,7 @@ const ProductCategoriesCard = ({
           ))}
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 

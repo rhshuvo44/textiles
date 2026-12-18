@@ -1,23 +1,21 @@
-"use client";
-
 import PolymorphicButton from "@/components/UI/PolymorphicButton";
-import { BannerSectionProps, PolymorphicButtonProps } from "@/types";
+import { BannerSectionProps } from "@/types";
 import Image from "next/image";
 
 const BannerSection = ({
   image,
   title,
   subtitle,
+  titleAs = "h1",
   buttons = [], // Array of buttons [{text, href, variant, color, icon, ariaLabel}]
-  overlayOpacity = 0.5,
+  overlayOpacity = 0.65,
   minHeight = "md:min-h-screen",
-}: BannerSectionProps & {
-  buttons?: PolymorphicButtonProps[];
-  minHeight?: string;
-}) => {
+}: BannerSectionProps) => {
+  const Heading = titleAs;
+
   return (
     <section
-      className={`relative min-h-[70vh] ${minHeight} sm:h-[80vh] overflow-hidden flex items-center justify-center text-white`}
+      className={`relative w-full min-w-0 min-h-[70vh] ${minHeight} overflow-hidden flex items-center justify-center text-white`}
     >
       {/* Background wrapper */}
       <div className="absolute inset-0">
@@ -37,21 +35,21 @@ const BannerSection = ({
       </div>
 
       {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-3xl flex flex-col items-center justify-center">
+      <div className="relative z-10 w-full max-w-3xl px-4 text-center flex flex-col items-center justify-center">
         {/* Title */}
-        <h1
-          className="text-xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-extrabold mb-4 drop-shadow-lg animate-fadeIn"
+        <Heading
+          className="banner-title text-xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-extrabold mb-4 drop-shadow-lg animate-fadeIn"
           data-aos="fade-up"
           data-aos-duration="1000"
           data-aos-delay="200"
         >
           {title}
-        </h1>
+        </Heading>
 
         {/* Subtitle */}
         {subtitle && (
           <p
-            className="text-md sm:text-lg md:text-xl font-rubik mb-6"
+            className="banner-subtitle text-md sm:text-lg md:text-xl font-rubik mb-6"
             data-aos="fade-up"
             data-aos-duration="1200"
             data-aos-delay="400"
@@ -63,7 +61,7 @@ const BannerSection = ({
         {/* Buttons */}
         {buttons.length > 0 && (
           <div
-            className="flex flex-wrap items-center justify-center gap-4 sm:flex-col md:flex-row md:gap-6"
+            className="flex w-full flex-wrap items-center justify-center gap-4 sm:flex-col md:flex-row md:gap-6"
             data-aos="fade-up"
             data-aos-duration="1000"
             data-aos-delay="500"

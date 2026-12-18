@@ -37,6 +37,7 @@
 // export default config;
 import daisyui from "daisyui";
 import type { Config } from "tailwindcss";
+import { brandColors, daisyThemes } from "./src/config/theme";
 
 const config: Config = {
   darkMode: "class",
@@ -50,17 +51,21 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        primary: "#00A9E9",
-        secondary: "#EC4899",
-        accent: "#10B981",
-        info: "#3B82F6",
-        success: "#22C55E",
-        warning: "#F59E0B",
-        error: "#EF4444",
-        lightBg: "#F9FAFB",
-        darkBg: "#111827",
-        lightText: "#1F2937",
-        darkText: "#F3F4F6",
+        primary: brandColors.primary,
+        "primary-strong": brandColors.primaryStrong,
+        "primary-dark": brandColors.primaryDark,
+        secondary: brandColors.secondary,
+        "secondary-strong": brandColors.secondaryStrong,
+        accent: brandColors.accent,
+        "accent-strong": brandColors.accentStrong,
+        info: brandColors.info,
+        success: brandColors.success,
+        warning: brandColors.warning,
+        error: brandColors.error,
+        lightBg: brandColors.lightBg,
+        darkBg: brandColors.darkBg,
+        lightText: brandColors.lightText,
+        darkText: brandColors.darkText,
       },
       fontFamily: {
         rubik: ["var(--font-rubik)", "sans-serif"], // primary
@@ -71,36 +76,8 @@ const config: Config = {
   },
   plugins: [daisyui],
   daisyui: {
-    themes: [
-      {
-        light: {
-          primary: "#00A9E9",
-          secondary: "#EC4899",
-          accent: "#10B981",
-          neutral: "#F9FAFB",
-          "base-100": "#FFFFFF",
-          info: "#3B82F6",
-          success: "#22C55E",
-          warning: "#F59E0B",
-          error: "#EF4444",
-          lightBg: "#F9FAFB",
-          lightText: "#1F2937",
-        },
-        dark: {
-          primary: "#00A9E9",
-          secondary: "#F472B6",
-          accent: "#22C55E",
-          neutral: "#1F2937",
-          "base-100": "#111827",
-          info: "#60A5FA",
-          success: "#22C55E",
-          warning: "#FBBF24",
-          error: "#F87171",
-          darkBg: "#111827",
-          darkText: "#F3F4F6",
-        },
-      },
-    ],
+    // daisyUI accepts one theme map whose keys are the theme names.
+    themes: [daisyThemes],
     darkTheme: "dark",
   },
 };

@@ -1,24 +1,6 @@
 import { StaticImageData } from "next/image";
 import { ReactNode } from "react";
 import { IconType } from "react-icons";
-export type TServices = {
-  id: number;
-  icon: React.ReactNode;
-  title: string;
-  description: string;
-};
-export type TGetTouch = {
-  name: string;
-  email: string;
-  phone: string;
-};
-export type TContactForm = {
-  name: string;
-  company: string;
-  email: string;
-  phone: string;
-  message: string;
-};
 export type TeamMember = {
   name: string;
   role: string;
@@ -31,14 +13,6 @@ export type TeamMember = {
     instagram: string;
   };
 };
-
-export interface Testimonial {
-  name: string;
-  title: string;
-  company: string;
-  photo: string | StaticImageData;
-  text: string;
-}
 
 export interface Customer {
   name: string;
@@ -74,6 +48,7 @@ export interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   children: ReactNode;
+  ariaLabel?: string;
 }
 
 
@@ -82,11 +57,6 @@ export interface CaseStudy {
   description: string;
   image: string | StaticImageData;
   stats: string;
-}
-
-export interface FAQItem {
-  question: string;
-  answer: string;
 }
 
 export type FormData = {
@@ -142,14 +112,6 @@ export interface Culture {
   title: string;
 }
 
-export interface Job {
-  title: string;
-  department: string;
-  location: string;
-  deadline: string;
-}
-
-
 export interface SocialLink {
   href: string;
   icon: IconType;
@@ -200,16 +162,12 @@ export interface Step {
 }
 export interface BannerSectionProps {
   image: StaticImageData | string;
-  title: React.ReactNode;
+  title: ReactNode;
   subtitle?: string;
-  buttonText?: string;
-  buttonHref?: string;
-  buttonAriaLabel?: string;
+  titleAs?: "h1" | "h2";
+  buttons?: PolymorphicButtonProps[];
   overlayOpacity?: number;
-}
-
-export interface SectionTitleProps {
-  text: string;
+  minHeight?: string;
 }
 
 export type CapabilityItem = {
@@ -219,14 +177,15 @@ export type CapabilityItem = {
 };
 
 export type showcaseSectionProps = {
-  title?: string;
+  id?: string;
+  title: string;
   subtitle?: string;
   capabilities: CapabilityItem[];
   className?: string;
   capabilitiesClassName?: string;
 };
 export type SectionHeaderProps = {
-  title: string | undefined;
+  title: string;
   subtitle?: string;
   className?: string;
 };
@@ -240,5 +199,7 @@ export interface PolymorphicButtonProps {
   color?: "primary" | "info";
   ariaLabel?: string;
   isSubmitting?: boolean;
-  className?: string; // <-- New optional className prop
+  className?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
 }

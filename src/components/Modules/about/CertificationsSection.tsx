@@ -1,7 +1,7 @@
 "use client";
 import Modal from "@/components/modal/Modal";
 import SectionHeader from "@/components/UI/SectionHeader";
-import { certifications } from "@/db/data";
+import { certifications } from "@/content";
 import Image, { StaticImageData } from "next/image";
 import { useCallback, useState } from "react";
 
@@ -40,13 +40,15 @@ const CertificationsSection = () => {
             <div
               role="button"
               tabIndex={0}
+              aria-haspopup="dialog"
               onClick={() => handleImageClick(cert.image)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
                   handleImageClick(cert.image);
                 }
               }}
-              className="group flex flex-col items-center text-center p-6 bg-base-100 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary relative"
+              className="group relative flex cursor-pointer flex-col items-center rounded-2xl bg-base-100 p-6 text-center shadow-lg transition-all duration-500 hover:shadow-2xl focus-visible:ring-2 focus-visible:ring-primary-strong focus-visible:ring-offset-2"
               aria-label={`View certificate: ${cert.name}`}
             >
               {/* Certificate Image */}
@@ -72,7 +74,11 @@ const CertificationsSection = () => {
       </div>
 
       {/* Modal */}
-      <Modal isOpen={!!isModalOpen} onClose={() => setIsModalOpen(false)}>
+      <Modal
+        isOpen={!!isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        ariaLabel="Certificate preview"
+      >
         {isModalOpen && (
           <div
             data-aos="zoom-in"

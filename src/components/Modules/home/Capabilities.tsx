@@ -1,5 +1,3 @@
-"use client";
-
 import image from "@/assets/image/Subscription_Monthly_M.jpg";
 import PolymorphicButton from "@/components/UI/PolymorphicButton";
 import Image from "next/image";

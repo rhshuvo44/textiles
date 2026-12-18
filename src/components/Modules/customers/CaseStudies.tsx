@@ -1,4 +1,4 @@
-import { caseStudies } from "@/db/data";
+import { caseStudies } from "@/content";
 import Image from "next/image";
 
 const CaseStudies = () => {
@@ -29,8 +29,8 @@ const CaseStudies = () => {
                   />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">{cs.title}</h3>
-                <p className="text-gray-600 mb-2">{cs.description}</p>
-                <span className="font-medium text-indigo-600">{cs.stats}</span>
+                <p className="text-base-content/70 mb-2">{cs.description}</p>
+                <span className="font-medium text-info">{cs.stats}</span>
               </div>
             ))}
           </div>

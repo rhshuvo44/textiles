@@ -1,5 +1,5 @@
 import ShowcaseSection from "@/components/UI/ShowcaseSection";
-import { whyWorkUs } from "@/db/data";
+import { whyWorkUs } from "@/content";
 
 const WhyWorkWithUs = () => {
   return (

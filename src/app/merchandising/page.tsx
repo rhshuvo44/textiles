@@ -4,11 +4,13 @@ import MerchandisingBanner from "@/components/Modules/merchandising/Merchandisin
 import MerchandisingProcess from "@/components/Modules/merchandising/MerchandisingProcess";
 import ProductCategory from "@/components/Modules/merchandising/ProductCategory";
 import RequestAQuote from "@/components/Modules/merchandising/RequestAQuote";
-import { Metadata } from "next";
-export const metadata: Metadata = {
-  title: "Merchandising - Textiles & Apparel",
+import { createMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
+export const metadata: Metadata = createMetadata({
+  title: "Merchandising",
   description: "Ready made Garment Manufacturer (factory)",
-};
+  path: "/merchandising",
+});
 const MerchandisingPage = () => {
   return (
     <>

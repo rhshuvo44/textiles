@@ -1,5 +1,3 @@
-"use client";
-
 import banner from "@/assets/image/banner/textile_main_image.jpg";
 import BannerSection from "@/components/UI/BannerSection";
 

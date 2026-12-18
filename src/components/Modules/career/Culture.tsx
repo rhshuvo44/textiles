@@ -1,4 +1,4 @@
-import { culture } from "@/db/data";
+import { culture } from "@/content";
 import Image from "next/image";
 
 const Culture = () => {

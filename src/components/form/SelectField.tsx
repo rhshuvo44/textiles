@@ -15,12 +15,21 @@ const SelectField = <T extends Record<string, unknown>>({
   placeholder,
   error,
 }: SelectFieldProps<T>) => {
+  const selectId = name as string;
+  const errorId = `${selectId}-error`;
+
   return (
-    <div>
+    <div className="w-full">
+      <label htmlFor={selectId} className="sr-only">
+        {placeholder}
+      </label>
       <select
+        id={selectId}
         {...register(name, { required: `${placeholder} is required` })}
-        className="select select-bordered w-full"
+        className="select select-bordered w-full bg-base-100 text-base-content"
         aria-invalid={error ? "true" : "false"}
+        aria-required="true"
+        aria-describedby={error ? errorId : undefined}
         defaultValue=""
       >
         <option value="" disabled>
@@ -33,7 +42,11 @@ const SelectField = <T extends Record<string, unknown>>({
         ))}
       </select>
       {error && (
-        <p role="alert" className="text-red-500 text-left text-sm mt-1">
+        <p
+          id={errorId}
+          role="alert"
+          className="text-error text-left text-sm mt-1"
+        >
           {error.message}
         </p>
       )}

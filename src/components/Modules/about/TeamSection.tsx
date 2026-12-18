@@ -1,7 +1,5 @@
-"use client";
-
 import SectionHeader from "@/components/UI/SectionHeader";
-import { teamMembers } from "@/db/data";
+import { teamMembers } from "@/content";
 import Image from "next/image";
 import {
   FaFacebookF,
@@ -54,7 +52,7 @@ const TeamSection = () => {
               </h3>
 
               <span
-                className="inline-block text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-primary to-secondary px-4 py-1.5 rounded-full mb-3 font-montserrat tracking-wide shadow-md"
+                className="inline-block text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-primary-strong to-secondary-strong px-4 py-1.5 rounded-full mb-3 font-montserrat tracking-wide shadow-md"
                 data-aos="fade-up"
                 data-aos-delay={300 + index * 100}
               >
@@ -80,7 +78,7 @@ const TeamSection = () => {
                     href={member.social.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-base-200 text-primary rounded-full hover:bg-primary hover:text-white transition-colors duration-300 shadow-sm"
+                    className="p-2 bg-base-200 text-primary rounded-full hover:bg-primary-strong hover:text-white transition-colors duration-300 shadow-sm"
                     aria-label={`Visit ${member.name}'s Facebook profile`}
                   >
                     <FaFacebookF size={14} />
@@ -91,7 +89,7 @@ const TeamSection = () => {
                     href={member.social.twitter}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-base-200 text-primary rounded-full hover:bg-primary hover:text-white transition-colors duration-300 shadow-sm"
+                    className="p-2 bg-base-200 text-primary rounded-full hover:bg-primary-strong hover:text-white transition-colors duration-300 shadow-sm"
                     aria-label={`Visit ${member.name}'s Twitter profile`}
                   >
                     <FaTwitter size={14} />
@@ -102,7 +100,7 @@ const TeamSection = () => {
                     href={member.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-base-200 text-primary rounded-full hover:bg-primary hover:text-white transition-colors duration-300 shadow-sm"
+                    className="p-2 bg-base-200 text-primary rounded-full hover:bg-primary-strong hover:text-white transition-colors duration-300 shadow-sm"
                     aria-label={`Visit ${member.name}'s LinkedIn profile`}
                   >
                     <FaLinkedinIn size={14} />
@@ -113,7 +111,7 @@ const TeamSection = () => {
                     href={member.social.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-base-200 text-primary rounded-full hover:bg-primary hover:text-white transition-colors duration-300 shadow-sm"
+                    className="p-2 bg-base-200 text-primary rounded-full hover:bg-primary-strong hover:text-white transition-colors duration-300 shadow-sm"
                     aria-label={`Visit ${member.name}'s Instagram profile`}
                   >
                     <FaInstagram size={14} />

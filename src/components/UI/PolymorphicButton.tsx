@@ -1,7 +1,6 @@
 import { PolymorphicButtonProps } from "@/types";
 import Link from "next/link";
 import { forwardRef } from "react";
-import { IconType } from "react-icons";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 
 // The props for the button, making href and onClick optional
@@ -22,6 +21,8 @@ const PolymorphicButton = forwardRef<
       ariaLabel,
       isSubmitting = false,
       className = "", // default to empty string
+      type = "submit",
+      disabled = false,
     },
     ref
   ) => {
@@ -32,18 +33,19 @@ const PolymorphicButton = forwardRef<
     const variantClass = {
       primary: {
         solid:
-          "bg-primary text-white shadow-md hover:shadow-xl hover:-translate-y-1",
+          "bg-primary-strong text-white shadow-md hover:bg-primary-dark hover:shadow-xl hover:-translate-y-1",
         outline:
-          "border border-primary text-white hover:bg-primary hover:text-white",
+          "border-2 border-primary-strong text-base-content hover:bg-primary-strong hover:text-white",
         gradient:
-          "bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 text-white shadow-lg hover:scale-105 hover:shadow-2xl",
+          "bg-gradient-to-r from-primary-dark to-primary-strong text-white shadow-lg hover:scale-105 hover:shadow-2xl",
       },
       info: {
         solid:
-          "bg-info text-white shadow-md hover:shadow-xl hover:-translate-y-1",
-        outline: "border border-info text-white hover:bg-info hover:text-white",
+          "bg-info text-[#0b1f2a] shadow-md hover:shadow-xl hover:-translate-y-1",
+        outline:
+          "border-2 border-info text-base-content hover:bg-info hover:text-[#0b1f2a]",
         gradient:
-          "bg-gradient-to-r from-cyan-400 to-blue-500 text-white shadow-lg hover:scale-105 hover:shadow-2xl",
+          "bg-gradient-to-r from-[#1d4ed8] to-[#2563eb] text-white shadow-lg hover:scale-105 hover:shadow-2xl",
       },
     };
 
@@ -79,11 +81,12 @@ const PolymorphicButton = forwardRef<
 
     return (
       <button
-        type="submit"
+        type={type}
         aria-label={ariaLabel}
         className={buttonClass}
         onClick={onClick}
-        disabled={isSubmitting}
+        disabled={disabled || isSubmitting}
+        aria-busy={isSubmitting || undefined}
         ref={ref as React.ForwardedRef<HTMLButtonElement>}
       >
         {buttonContent}

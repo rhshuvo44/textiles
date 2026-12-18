@@ -1,20 +1,28 @@
 import type { NextConfig } from "next";
 
+/**
+ * This project uses a fully static build (`output: "export"`).
+ *
+ * Deployment model: `npm run build` produces the `out/` directory, which can be
+ * served by any static host (Vercel, Netlify, GitHub Pages, S3/CDN, Nginx...).
+ *
+ * Because the site is exported statically, there is no Node.js server runtime:
+ * Route Handlers (`app/api/**`) that rely on request-time POST handling are not
+ * supported and are intentionally not part of this project.
+ *
+ * Environment variables are read by Next.js from `.env*` files automatically.
+ * Do not forward secrets through the `env` option below; it inlines values into
+ * the browser bundle. Only `NEXT_PUBLIC_*` values belong in client code.
+ */
 const nextConfig: NextConfig = {
-  output: "export", // Ensure static export
-  trailingSlash: true, // Optional: Avoid 404s for subpages
+  output: "export",
+  trailingSlash: true,
   images: {
-    unoptimized: true, // Ensures images work with static export
+    // Required by `output: "export"` because the Next.js Image Optimization API
+    // is not available without a server runtime. See the audit for future work.
+    unoptimized: true,
   },
   reactStrictMode: true,
-  env: {
-    EMAIL_HOST: process.env.EMAIL_HOST,
-    EMAIL_PORT: process.env.EMAIL_PORT,
-    EMAIL_SECURE: process.env.EMAIL_SECURE,
-    EMAIL_USER: process.env.EMAIL_USER,
-    EMAIL_PASS: process.env.EMAIL_PASS,
-    EMAIL_RECEIVER: process.env.EMAIL_RECEIVER,
-  },
 };
 
 export default nextConfig;

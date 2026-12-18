@@ -1,4 +1,4 @@
-import { merchandisingAbout } from "@/db/data";
+import { merchandisingAbout } from "@/content";
 
 const MerchandisingAbout = () => {
   return (
@@ -6,7 +6,7 @@ const MerchandisingAbout = () => {
       <h2 className="text-4xl sm:text-5xl font-bold mb-6" data-aos="fade-up">
         Our Merchandising Process
       </h2>
-      <p className="mb-12 text-lg text-gray-600" data-aos="fade-up">
+      <p className="mb-12 text-lg text-base-content/70" data-aos="fade-up">
         From sourcing to shipment, we offer end-to-end merchandising solutions
         tailored to meet client expectations with precision, quality, and
         timeliness.
@@ -31,7 +31,7 @@ const MerchandisingAbout = () => {
             >
               {title}
             </h3>
-            <p className="text-gray-600">{description}</p>
+            <p className="text-base-content/70">{description}</p>
           </div>
         ))}
       </div>

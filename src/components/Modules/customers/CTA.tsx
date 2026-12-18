@@ -1,5 +1,3 @@
-"use client";
-
 import PolymorphicButton from "@/components/UI/PolymorphicButton";
 import { FaArrowRight } from "react-icons/fa";
 
@@ -16,7 +14,7 @@ const CTA = () => {
       <div className="relative z-10 max-w-4xl mx-auto">
         {/* Heading */}
         <h2
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 font-playfair leading-tight bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 font-playfair leading-tight text-gradient-brand"
           data-aos="fade-up"
           data-aos-delay="150"
         >

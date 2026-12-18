@@ -1,5 +1,3 @@
-"use client";
-
 import { SectionHeaderProps } from "@/types";
 
 const SectionHeader = ({
@@ -17,7 +15,7 @@ const SectionHeader = ({
       </h2>
       {subtitle && (
         <p
-          className="mt-2 text-base sm:text-lg font-rubik text-gray-600"
+          className="mt-2 text-base sm:text-lg font-rubik text-base-content/70"
           data-aos="fade-up"
           data-aos-delay={100}
         >

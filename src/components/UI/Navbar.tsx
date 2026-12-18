@@ -1,12 +1,16 @@
 "use client";
 
-import { navLinks } from "@/db/data";
+import { navLinks } from "@/config/navigation";
+import { siteConfig } from "@/config/site";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const pathname = usePathname();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   const isActive = (path: string) => {
     const normalizedPath = pathname.replace(/\/$/, "");
@@ -15,58 +19,105 @@ const Navbar = () => {
       : normalizedPath.startsWith(path);
   };
 
+  // Close the mobile menu after navigating to a new route.
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
+
+  // Escape closes the menu and clicking outside the header dismisses it.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handlePointerDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handlePointerDown);
+    };
+  }, [isMenuOpen]);
+
   return (
-    <div className="navbar bg-base-100 fixed top-0 left-0 w-full z-50 md:px-10">
+    <header
+      ref={headerRef}
+      className="navbar bg-base-100 fixed top-0 left-0 w-full z-50 md:px-10"
+    >
       <div className="navbar-start">
-        <div className="dropdown">
-          <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              className="inline-block h-5 w-5 stroke-current"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4 6h16M4 12h16M4 18h16"
-              ></path>
-            </svg>
-          </div>
-          <ul className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow font-rubik">
-            {navLinks.map((link) => (
-              <li key={link.path} className="px-1">
-                <Link
-                  href={link.path}
-                  className={`
-        transition-colors duration-300 
+        <button
+          type="button"
+          className="btn btn-ghost px-2 lg:hidden"
+          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setIsMenuOpen((open) => !open)}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            className="inline-block h-5 w-5 stroke-current"
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+
+        <ul
+          id="mobile-navigation"
+          className={`${
+            isMenuOpen ? "flex" : "hidden"
+          } menu menu-sm absolute left-2 top-16 z-50 w-56 rounded-box bg-base-100 p-2 font-rubik shadow-lg`}
+        >
+          {navLinks.map((link) => (
+            <li key={link.path} className="px-1">
+              <Link
+                href={link.path}
+                onClick={() => setIsMenuOpen(false)}
+                aria-current={isActive(link.path) ? "page" : undefined}
+                className={`
+        transition-colors duration-300
         font-bold
         ${isActive(link.path) ? "active" : ""}
       `}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <Link href="/">
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <Link href="/" aria-label={`${siteConfig.branding.logoText} home`}>
           <span className="text-xl font-bold text-primary font-playfair">
-            Textiles
+            {siteConfig.branding.logoText}
           </span>
           {/* <Image src={logo} alt="logo" width={220} height={220} /> */}
         </Link>
       </div>
 
-      <div className="navbar-center hidden lg:flex">
+      <nav className="navbar-center hidden lg:flex" aria-label="Primary">
         <ul className="menu menu-horizontal px-1 font-rubik">
           {navLinks.map((link) => (
             <li key={link.path} className="px-1">
               <Link
                 href={link.path}
+                aria-current={isActive(link.path) ? "page" : undefined}
                 className={`
-        transition-colors duration-300 
+        transition-colors duration-300
         font-bold
     ${isActive(link.path) ? "active" : ""}
       `}
@@ -76,12 +127,12 @@ const Navbar = () => {
             </li>
           ))}
         </ul>
-      </div>
+      </nav>
 
       <div className="navbar-end gap-2">
         <ThemeToggle />
       </div>
-    </div>
+    </header>
   );
 };
 
