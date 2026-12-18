@@ -103,6 +103,7 @@ const RequestAQuote = () => {
             name="category"
             options={styles}
             placeholder="Select Product Category"
+            error={errors.category}
           />
           <InputField
             register={register}
@@ -117,12 +118,14 @@ const RequestAQuote = () => {
             name="fabric"
             options={fabrics}
             placeholder="Select Fabric Type"
+            error={errors.fabric}
           />
           <SelectField
             register={register}
             name="yarn"
             options={yarns}
             placeholder="Select Yarn Type"
+            error={errors.yarn}
           />
           <InputField
             register={register}

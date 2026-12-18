@@ -50,9 +50,3 @@ export const daisyThemes = {
     darkText: brandColors.darkText,
   },
 } as const;
-
-export const fontVariables = {
-  body: "--font-rubik",
-  heading: "--font-playfair",
-  ui: "--font-montserrat",
-} as const;

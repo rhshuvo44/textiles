@@ -2,7 +2,7 @@ import { Montserrat, Playfair_Display, Rubik } from "next/font/google";
 
 /**
  * Font loaders live in config so typography changes stay in one place.
- * `fontVariables` in `src/config/theme.ts` maps these variables to Tailwind.
+ * The CSS variable names are consumed by `tailwind.config.ts`.
  */
 export const rubik = Rubik({
   subsets: ["latin"],
