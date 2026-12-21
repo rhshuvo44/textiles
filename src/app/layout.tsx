@@ -3,7 +3,11 @@ import Footer from "@/components/UI/Footer";
 import Navbar from "@/components/UI/Navbar";
 import JsonLd from "@/components/seo/JsonLd";
 import { montserrat, playfair, rubik } from "@/config/fonts";
-import { baseMetadata, organizationJsonLd } from "@/lib/seo";
+import {
+  baseMetadata,
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -44,7 +48,6 @@ export default function RootLayout({
             }}
           />
         </noscript>
-        <JsonLd data={organizationJsonLd()} />
       </head>
       <body
         className={`${rubik.variable} ${montserrat.variable} ${playfair.variable} antialiased bg-base-100 text-base-content transition-colors duration-300`}
@@ -56,6 +59,8 @@ export default function RootLayout({
           Skip to main content
         </a>
         <AOSComponent />
+        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <Navbar />
         <main id="main-content" tabIndex={-1} className="focus:outline-none">
           {children}

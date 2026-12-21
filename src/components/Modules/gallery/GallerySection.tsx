@@ -29,7 +29,7 @@ const GallerySection = () => {
                     width={400}
                     height={400}
                     src={item.photo}
-                    alt={item.title}
+                    alt=""
                     className="h-72 object-contain mb-4 cursor-pointer"
                   />
                   <p className="text-lg font-medium">{item.title}</p>

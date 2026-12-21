@@ -370,7 +370,7 @@ export default function PrivacyPolicyPage() {
                   </span>{" "}
                   <a
                     href={`mailto:${siteConfig.contact.email}`}
-                    className="text-primary underline-offset-4 hover:underline"
+                    className="text-primary underline underline-offset-4 hover:decoration-2"
                   >
                     {siteConfig.contact.email}
                   </a>
@@ -386,7 +386,7 @@ export default function PrivacyPolicyPage() {
                         {index > 0 && ", "}
                         <a
                           href={`tel:${digits}`}
-                          className="text-primary underline-offset-4 hover:underline"
+                          className="text-primary underline underline-offset-4 hover:decoration-2"
                         >
                           {phone}
                         </a>
@@ -411,7 +411,7 @@ export default function PrivacyPolicyPage() {
                 You can also reach us through our{" "}
                 <Link
                   href="/contact/"
-                  className="text-primary underline-offset-4 hover:underline"
+                  className="text-primary underline underline-offset-4 hover:decoration-2"
                 >
                   contact page
                 </Link>

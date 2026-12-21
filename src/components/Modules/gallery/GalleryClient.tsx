@@ -33,7 +33,7 @@ export default function GalleryClient({
           >
             <Image
               src={sub.photos[0]}
-              alt={sub.title}
+              alt=""
               width={200}
               height={200}
               className="rounded object-cover"
@@ -57,7 +57,7 @@ export default function GalleryClient({
                 {/* Main Image */}
                 <Image
                   src={selectedSub.photos[activeIndex]}
-                  alt={selectedSub.title}
+                  alt=""
                   width={600}
                   height={600}
                   className="rounded-xl w-full h-[50vh] object-contain"
@@ -81,7 +81,7 @@ export default function GalleryClient({
                     >
                       <Image
                         src={photo}
-                        alt={`${selectedSub.title} thumbnail ${idx + 1}`}
+                        alt=""
                         width={100}
                         height={100}
                         className="object-cover w-16 h-16 rounded-md"

@@ -27,7 +27,7 @@ const ProductCategoriesCard = ({
     >
       <Image
         src={getValidImage(photo, 400, 400, title)}
-        alt={title}
+        alt=""
         width={400}
         height={400}
         className="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-300"

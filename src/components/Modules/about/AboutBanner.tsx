@@ -12,11 +12,11 @@ const AboutBanner = () => {
         </>
       }
       subtitle="From design development and sampling to production and export coordination — see how we work with apparel buyers."
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
       buttons={[
         {
           text: "Explore Our Values",
           href: "#valuesCommitment",
-          ariaLabel: "Learn about our company values and commitments",
         },
       ]}
     />

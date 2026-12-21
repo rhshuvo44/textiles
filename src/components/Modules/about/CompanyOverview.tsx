@@ -21,9 +21,9 @@ const CompanyOverview = () => {
               data-aos="fade-up"
               data-aos-delay={idx * 100}
             >
-              <h4 className="text-xl font-montserrat font-semibold text-primary mb-2">
+              <h3 className="text-xl font-montserrat font-semibold text-primary mb-2">
                 {milestone.title}
-              </h4>
+              </h3>
               <p className="text-base font-rubik leading-relaxed">
                 {milestone.description}
               </p>

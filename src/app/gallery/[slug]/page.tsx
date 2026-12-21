@@ -1,4 +1,5 @@
 
+import Breadcrumbs from "@/components/UI/Breadcrumbs";
 import GalleryClient from "@/components/Modules/gallery/GalleryClient";
 import { productGallery } from "@/content";
 import { createMetadata } from "@/lib/seo";
@@ -56,7 +57,14 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
 
   return (
     <div className="px-5 py-24">
-      <div className="mb-6">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Gallery", href: "/gallery/" },
+            { label: product.title },
+          ]}
+        />
         <Link href="/gallery/" className="btn btn-outline btn-sm">
           ← Back to Gallery
         </Link>

@@ -7,6 +7,7 @@ const CareerHero = () => {
       image={banner}
       title={<>Join Our Team & Weave Your Future With Us!</>}
       subtitle="Be a part of an innovative and growing textile company."
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Career" }]}
       buttons={[
         {
           text: "View Open Positions",

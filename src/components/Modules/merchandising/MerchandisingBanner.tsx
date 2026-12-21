@@ -7,6 +7,7 @@ const MerchandisingBanner = () => {
       image={merchandisingBanner}
       title={<>Merchandising Solutions</>}
       subtitle="Expert textile merchandising tailored for your business"
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Merchandising" }]}
       buttons={[
         {
           text: "Get a Quote",

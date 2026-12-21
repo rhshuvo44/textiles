@@ -66,6 +66,7 @@ const Banner = () => {
               title={title}
               titleAs="h2"
               subtitle={description}
+              priority={index === 0}
               buttons={[
                 {
                   text: "Contact Us",
@@ -73,7 +74,6 @@ const Banner = () => {
                   variant: "outline",
                   color: "primary",
                   icon: FaPhone,
-                  ariaLabel: "Contact page",
                   className:
                     "!border-white !text-white hover:!bg-white hover:!text-[#111827]",
                 },
@@ -83,7 +83,6 @@ const Banner = () => {
                   variant: "solid",
                   color: "primary",
                   icon: FaLongArrowAltRight,
-                  ariaLabel: "Jump to our services",
                 },
               ]}
             />

@@ -12,17 +12,16 @@ const CustomerBanner = () => {
         </>
       }
       subtitle="We support brands, retailers, and sourcing teams with knit garment development, production, and export coordination."
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Customers" }]}
       buttons={[
         {
           text: "Clients & Partners",
           href: "/clients/",
-          ariaLabel: "Learn about working with our clients and partners",
         },
         {
           text: "Contact Us",
           href: "/contact/",
           variant: "outline",
-          ariaLabel: "Go to the contact page",
         },
       ]}
     />

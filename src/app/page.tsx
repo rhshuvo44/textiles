@@ -8,7 +8,7 @@ import PartnerSlide from "@/components/UI/PartnerSlide";
 import { createMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 export const metadata: Metadata = createMetadata({
-  title: "Home",
+  title: "Knit Garment Manufacturing & Export",
   description:
     "Explore knit garment manufacturing, design development, wholesale export, and yarn supply services for apparel buyers.",
   path: "/",

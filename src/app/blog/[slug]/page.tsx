@@ -7,7 +7,8 @@ import {
   getBlogPostBySlug,
   getRelatedPosts,
 } from "@/lib/content";
-import { createMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
+import { articleJsonLd, createMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -41,6 +42,12 @@ export async function generateMetadata({
     title: post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}/`,
+    type: "article",
+    article: {
+      publishedTime: post.publishedAt,
+      authors: [post.author],
+      section: post.category,
+    },
   });
 }
 
@@ -56,6 +63,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <>
+      <JsonLd data={articleJsonLd(post)} />
       <PageHeader
         eyebrow={post.category}
         title={post.title}

@@ -89,7 +89,10 @@ main:focus {
   color: #047857;
 }
 :where(html:not([data-theme="dark"])) .text-warning {
-  color: #b45309;
+  color: #92400e;
+}
+:where(html:not([data-theme="dark"])) .text-error {
+  color: #b91c1c;
 }
 
 /* Hover/group-hover variants need a little extra specificity. */

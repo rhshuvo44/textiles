@@ -71,7 +71,7 @@ const ProductCategory = () => {
                   <div className="relative h-full w-full">
                     <Image
                       src={photo}
-                      alt={title}
+                      alt=""
                       width={400}
                       height={400}
                       className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-300"

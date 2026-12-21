@@ -7,6 +7,7 @@ const GalleryHero = () => {
       image={banner}
       title={<>Gallery</>}
       subtitle="Explore our collection of products, projects, and creativity."
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Gallery" }]}
     />
   );
 };

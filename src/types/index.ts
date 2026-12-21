@@ -257,6 +257,9 @@ export interface BannerSectionProps {
   buttons?: PolymorphicButtonProps[];
   overlayOpacity?: number;
   minHeight?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  imageAlt?: string;
+  priority?: boolean;
 }
 
 export type CapabilityItem = {

@@ -13,9 +13,10 @@ export const siteConfig = {
     "Premium textile and apparel solutions for businesses and individuals.",
   url: "https://textiles.vercel.app",
   locale: "en_US",
-  ogImage: "/screenshots/hero-light.png",
-  ogImageWidth: 2532,
-  ogImageHeight: 1246,
+  ogImage: "/og-image.jpg",
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: "Sewing machines and pink fabric in a textile workspace",
   keywords: [
     "Textiles",
     "Apparel",
@@ -44,10 +45,8 @@ export const siteConfig = {
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d768.4017517762165!2d90.50920319820935!3d23.634607970678182!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b10812a520a3%3A0xc83c87a5cee9a0a9!2sJGM5%2BVWX%2C%20Narayanganj!5e0!3m2!1sen!2sbd!4v1745758534409!5m2!1sen!2sbd",
   },
   social: {
-    facebook: "https://www.facebook.com/",
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    twitter: "https://twitter.com/rhshuvo44",
+    // Only verified profiles belong here. The template's generic Facebook,
+    // Instagram, and LinkedIn placeholder URLs were removed.
     whatsapp: "https://wa.me/8801878655537",
   },
 } as const;
