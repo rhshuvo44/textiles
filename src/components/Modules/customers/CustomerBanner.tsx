@@ -7,16 +7,22 @@ const CustomerBanner = () => {
       image={banner}
       title={
         <>
-          Trusted by Leading Brands &{" "}
-          <span className="text-primary">Clients Worldwide</span>
+          Built on Collaboration with{" "}
+          <span className="text-primary">Apparel Buyers & Partners</span>
         </>
       }
-      subtitle="We collaborate with industry leaders to deliver top-quality textile solutions, ensuring excellence, reliability, and innovation in every project."
+      subtitle="We support brands, retailers, and sourcing teams with knit garment development, production, and export coordination."
       buttons={[
         {
-          text: "View Our Partners",
-          href: "#partners",
-          ariaLabel: "See our client and partner logos",
+          text: "Clients & Partners",
+          href: "/clients/",
+          ariaLabel: "Learn about working with our clients and partners",
+        },
+        {
+          text: "Contact Us",
+          href: "/contact/",
+          variant: "outline",
+          ariaLabel: "Go to the contact page",
         },
       ]}
     />

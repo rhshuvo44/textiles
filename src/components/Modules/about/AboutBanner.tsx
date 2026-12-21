@@ -7,11 +7,11 @@ const AboutBanner = () => {
       image={banner}
       title={
         <>
-          Crafting Excellence in Knit Garments Industry Since{" "}
-          <span className="text-primary">2023</span>
+          Knit Garment Manufacturing{" "}
+          <span className="text-primary">Built Around Your Collection</span>
         </>
       }
-      subtitle="From AI-Driven Design to Sustainable Manufacturing – We Bring Your Fashion Vision to Life"
+      subtitle="From design development and sampling to production and export coordination — see how we work with apparel buyers."
       buttons={[
         {
           text: "Explore Our Values",

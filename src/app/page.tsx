@@ -9,7 +9,8 @@ import { createMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 export const metadata: Metadata = createMetadata({
   title: "Home",
-  description: "Ready made Garment Manufacturer (factory)",
+  description:
+    "Explore knit garment manufacturing, design development, wholesale export, and yarn supply services for apparel buyers.",
   path: "/",
 });
 export default function Home() {

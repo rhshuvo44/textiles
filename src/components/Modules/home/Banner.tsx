@@ -69,7 +69,7 @@ const Banner = () => {
               buttons={[
                 {
                   text: "Contact Us",
-                  href: "/contact",
+                  href: "/contact/",
                   variant: "outline",
                   color: "primary",
                   icon: FaPhone,

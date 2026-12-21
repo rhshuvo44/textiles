@@ -8,27 +8,29 @@ const CompanyOverview = () => {
       {/* Section Title & Subtitle */}
       <SectionHeader
         title="Who We Are"
-        subtitle="A dedicated team crafting premium knit garments with innovation and precision since 2023"
+        subtitle="A dedicated team crafting quality knit garments with care and precision"
       />
 
       {/* Milestones */}
-      <div className="grid gap-6 md:grid-cols-3 mb-16">
-        {milestones.map((milestone, idx) => (
-          <div
-            key={idx}
-            className="bg-base-200 p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300"
-            data-aos="fade-up"
-            data-aos-delay={idx * 100}
-          >
-            <h4 className="text-xl font-montserrat font-semibold text-primary mb-2">
-              {milestone.title}
-            </h4>
-            <p className="text-base font-rubik leading-relaxed">
-              {milestone.description}
-            </p>
-          </div>
-        ))}
-      </div>
+      {milestones.length > 0 && (
+        <div className="grid gap-6 md:grid-cols-3 mb-16">
+          {milestones.map((milestone, idx) => (
+            <div
+              key={idx}
+              className="bg-base-200 p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300"
+              data-aos="fade-up"
+              data-aos-delay={idx * 100}
+            >
+              <h4 className="text-xl font-montserrat font-semibold text-primary mb-2">
+                {milestone.title}
+              </h4>
+              <p className="text-base font-rubik leading-relaxed">
+                {milestone.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Gallery */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">

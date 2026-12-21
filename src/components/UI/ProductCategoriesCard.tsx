@@ -20,7 +20,7 @@ const ProductCategoriesCard = ({
 
   return (
     <Link
-      href={`/gallery/${slug}`}
+      href={`/gallery/${slug}/`}
       aria-label={`View ${title} gallery`}
       className="group relative block overflow-hidden rounded-lg shadow-md transition-shadow duration-300 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary-strong focus-visible:ring-offset-2"
       data-aos="fade-up"

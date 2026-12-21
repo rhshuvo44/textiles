@@ -41,7 +41,7 @@ const CTA = () => {
             text="Get Started"
             ariaLabel="Get Started"
             color="primary"
-            href="/contact"
+            href="/contact/"
             variant="gradient"
             icon={FaArrowRight}
           />

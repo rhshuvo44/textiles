@@ -4,8 +4,9 @@ import { createMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 export const metadata: Metadata = createMetadata({
   title: "Gallery",
-  description: "Ready made Garment Manufacturer (factory)",
-  path: "/gallery",
+  description:
+    "Browse sample images from our knit garment product range across T-shirts, polos, tank tops, cargo pants, and sweatshirts.",
+  path: "/gallery/",
 });
 const GalleryPage = () => {
   return (

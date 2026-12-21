@@ -14,9 +14,12 @@ const Navbar = () => {
 
   const isActive = (path: string) => {
     const normalizedPath = pathname.replace(/\/$/, "");
-    return path === "/"
+    const normalizedHref = path.replace(/\/$/, "");
+
+    return normalizedHref === "/"
       ? normalizedPath === ""
-      : normalizedPath.startsWith(path);
+      : normalizedPath === normalizedHref ||
+          normalizedPath.startsWith(`${normalizedHref}/`);
   };
 
   // Close the mobile menu after navigating to a new route.

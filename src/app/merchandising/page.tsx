@@ -8,8 +8,9 @@ import { createMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 export const metadata: Metadata = createMetadata({
   title: "Merchandising",
-  description: "Ready made Garment Manufacturer (factory)",
-  path: "/merchandising",
+  description:
+    "Learn about our merchandising workflow for knit garment orders, from sourcing and sampling to production and shipment coordination.",
+  path: "/merchandising/",
 });
 const MerchandisingPage = () => {
   return (

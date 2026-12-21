@@ -4,11 +4,14 @@ import { productGallery } from "@/content";
 import { createMetadata } from "@/lib/seo";
 import { slugify } from "@/utils/slugify";
 import type { Metadata } from "next";
-import Link from "next/link"; // 👈 Client component
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
 type GalleryPageProps = {
   params: Promise<{ slug: string }>;
 };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return productGallery.map((item) => ({
@@ -32,9 +35,11 @@ export async function generateMetadata({
   }
 
   return createMetadata({
-    title: product.title,
-    description: product.subCategory[0]?.description,
-    path: `/gallery/${slug}`,
+    title: `${product.title} Gallery`,
+    description:
+      product.subCategory[0]?.description ||
+      `Browse ${product.title} sample photos in our gallery.`,
+    path: `/gallery/${slug}/`,
   });
 }
 
@@ -46,13 +51,13 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
   );
 
   if (!product) {
-    return <p className="text-center text-error mt-10">Product not found.</p>;
+    notFound();
   }
 
   return (
     <div className="px-5 py-24">
       <div className="mb-6">
-        <Link href="/gallery" className="btn btn-outline btn-sm">
+        <Link href="/gallery/" className="btn btn-outline btn-sm">
           ← Back to Gallery
         </Link>
       </div>

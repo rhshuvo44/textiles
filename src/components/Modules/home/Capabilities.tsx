@@ -62,7 +62,7 @@ const Capabilities = () => {
           {/* Button with Hover Animation */}
           <div className="pt-4">
             <PolymorphicButton
-              href="/about"
+              href="/about/"
               text="About Us"
               ariaLabel="View About Us"
               variant="solid"

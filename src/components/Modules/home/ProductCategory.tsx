@@ -64,7 +64,7 @@ const ProductCategory = () => {
             return (
               <SwiperSlide key={index}>
                 <Link
-                  href={`/gallery/${slug}`}
+                  href={`/gallery/${slug}/`}
                   aria-label={`View ${title} gallery`}
                   className="group block h-72 overflow-hidden shadow-md transition-shadow duration-300 hover:shadow-xl"
                 >

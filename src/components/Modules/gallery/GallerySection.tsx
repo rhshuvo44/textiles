@@ -19,7 +19,7 @@ const GallerySection = () => {
 
             return (
               <Link
-                href={`/gallery/${slug}`}
+                href={`/gallery/${slug}/`}
                 key={slug}
                 className="w-full"
                 data-aos="fade-up"

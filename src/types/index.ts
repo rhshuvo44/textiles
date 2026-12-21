@@ -144,6 +144,95 @@ export interface Service {
   description: string;
 }
 
+export type ServiceStep = {
+  title: string;
+  description: string;
+};
+
+export interface ServiceDetail {
+  slug: string;
+  title: string;
+  summary: string;
+  icon: IconType;
+  description: string[];
+  highlights: string[];
+  process: ServiceStep[];
+  relatedSlugs: string[];
+}
+
+export type BlogContentBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; text: string }
+  | { type: "list"; items: string[] };
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  author: string;
+  /** ISO date (YYYY-MM-DD). */
+  publishedAt: string;
+  readingTime: string;
+  image: string | StaticImageData;
+  imageAlt: string;
+  /** Demo posts are clearly labelled as sample content in the UI. */
+  isDemo: boolean;
+  content: BlogContentBlock[];
+}
+
+export type BreadcrumbItem = {
+  label: string;
+  href?: string;
+};
+
+export type CtaLink = {
+  label: string;
+  href: string;
+};
+
+export type RelatedItem = {
+  title: string;
+  description?: string;
+  href: string;
+  meta?: string;
+};
+
+export type EmptyStateProps = {
+  title: string;
+  description: string;
+  icon?: ReactNode;
+  action?: CtaLink;
+  secondaryAction?: CtaLink;
+  headingLevel?: "h2" | "h3";
+  className?: string;
+};
+
+export type PageHeaderProps = {
+  title: string;
+  description?: string;
+  eyebrow?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  children?: ReactNode;
+  className?: string;
+};
+
+export type ContentSectionProps = {
+  id?: string;
+  title?: string;
+  description?: string;
+  tone?: "default" | "muted";
+  className?: string;
+  children: ReactNode;
+};
+
+export type RelatedContentProps = {
+  title: string;
+  description?: string;
+  items: RelatedItem[];
+  className?: string;
+};
+
 export interface Capability {
   icon: ReactNode | IconType;
   title: string;

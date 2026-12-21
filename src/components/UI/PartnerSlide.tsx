@@ -30,12 +30,17 @@ const PartnerSlide = () => {
     }
   };
 
+  // Verified client logos are added to `featuredCustomers` by the site owner.
+  // Until then the section is intentionally not rendered, so generic placeholder
+  // logos are never presented as real clients.
+  if (featuredCustomers.length === 0) return null;
+
   return (
     <section className="scroll-mt-24 p-5 md:p-10 bg-base-200" id="partners">
       <div className="text-center" data-aos="fade-up">
         <SectionHeader
           title="Our Clients & Partners"
-          subtitle="We are proud to work with leading brands"
+          subtitle="Verified client and partner names published with permission"
         />
         <div className="relative">
           <Swiper

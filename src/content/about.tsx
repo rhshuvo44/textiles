@@ -1,14 +1,6 @@
 import image from "@/assets/image/companyOverView.jpg";
 import image1 from "@/assets/image/companyOverView1.jpg";
 import image2 from "@/assets/image/companyOverView2.jpg";
-import department from "@/assets/image/ST&A Document/Department of textile.jpg";
-import ERC from "@/assets/image/ST&A Document/ERC.jpg";
-import Fire from "@/assets/image/ST&A Document/Fire License.jpg";
-import NCCI from "@/assets/image/ST&A Document/NCCI.jpg";
-import team1 from "@/assets/image/team/1.jpg";
-import team2 from "@/assets/image/team/2.jpg";
-import team3 from "@/assets/image/team/3.jpg";
-import team4 from "@/assets/image/team/4.jpg";
 import type {
   Certification,
   Milestone,
@@ -29,91 +21,24 @@ import {
 
 export const galleryImages = [image, image1, image2];
 
-export const milestones: Milestone[] = [
-  {
-    title: "2023",
-    description:
-      "Founded with a vision to redefine knit garments manufacturing",
-  },
-  {
-    title: "2024",
-    description: "Expanded to global export markets across EU & Asia",
-  },
-  {
-    title: "2025",
-    description: "Launched AI-powered design and eco-friendly initiatives",
-  },
-];
+/**
+ * Only verified company milestones belong here. The previous entries included
+ * unconfirmed founding dates and capability claims, so they were removed.
+ */
+export const milestones: Milestone[] = [];
 
-export const teamMembers: TeamMember[] = [
-  {
-    name: "Ripon",
-    role: "CEO & Founder",
-    image: team1,
-    bio: "Aminul brings over 15 years of expertise in knit garment production and strategic leadership.",
-    social: {
-      facebook: "https://facebook.com",
-      twitter: "https://twitter.com",
-      linkedin: "https://linkedin.com",
-      instagram: "https://instagram.com",
-    },
-  },
-  {
-    name: "Hossain",
-    role: "Head of Design",
-    image: team2,
-    bio: "Leading design innovation, Farzana ensures each product blends aesthetics with market trends.",
-    social: {
-      facebook: "https://facebook.com",
-      twitter: "https://twitter.com",
-      linkedin: "https://linkedin.com",
-      instagram: "https://instagram.com",
-    },
-  },
-  {
-    name: "Shuvo",
-    role: "CEO & Founder",
-    image: team3,
-    bio: "Aminul brings over 15 years of expertise in knit garment production and strategic leadership.",
-    social: {
-      facebook: "https://facebook.com",
-      twitter: "https://twitter.com",
-      linkedin: "https://linkedin.com",
-      instagram: "https://instagram.com",
-    },
-  },
-  {
-    name: "Farzana",
-    role: "Head of Design",
-    image: team4,
-    bio: "Leading design innovation, Farzana ensures each product blends aesthetics with market trends.",
-    social: {
-      facebook: "https://facebook.com",
-      twitter: "https://twitter.com",
-      linkedin: "https://linkedin.com",
-      instagram: "https://instagram.com",
-    },
-  },
-];
+/**
+ * Only verified team profiles belong here. The previous placeholder portraits
+ * and mismatched names/bios were removed so they are not presented as real
+ * company information.
+ */
+export const teamMembers: TeamMember[] = [];
 
-export const certifications: Certification[] = [
-  {
-    name: "Department of textile",
-    image: department,
-  },
-  {
-    name: "ERC",
-    image: ERC,
-  },
-  {
-    name: "Fire License",
-    image: Fire,
-  },
-  {
-    name: "NCCI",
-    image: NCCI,
-  },
-];
+/**
+ * Only verified certification documents belong here. The previous sample
+ * images were unrelated historical documents and were removed.
+ */
+export const certifications: Certification[] = [];
 
 export const missionVision: MissionVision[] = [
   {
