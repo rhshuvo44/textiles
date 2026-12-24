@@ -89,10 +89,7 @@ export default function ManufacturingProcessPage() {
               key={item.title}
               className="rounded-2xl border border-base-300 bg-base-100 p-6 shadow-sm"
             >
-              <div
-                aria-hidden="true"
-                className="mb-3 text-2xl"
-              >
+              <div aria-hidden="true" className="mb-3 text-2xl">
                 {item.icon}
               </div>
               <h3 className="font-playfair text-lg font-bold text-base-content">

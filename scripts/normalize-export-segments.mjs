@@ -55,9 +55,7 @@ export class NormalizationError extends Error {
 function isPathInside(parent, candidate) {
   const relative = path.relative(parent, candidate);
   return (
-    relative !== "" &&
-    !relative.startsWith("..") &&
-    !path.isAbsolute(relative)
+    relative !== "" && !relative.startsWith("..") && !path.isAbsolute(relative)
   );
 }
 
@@ -84,7 +82,7 @@ async function collectFiles(directory, outDir) {
 
     if (entry.isSymbolicLink()) {
       throw new NormalizationError(
-        `Refusing to normalize symbolic link inside nested export directory: "${displayPath(outDir, entryPath)}".`
+        `Refusing to normalize symbolic link inside nested export directory: "${displayPath(outDir, entryPath)}".`,
       );
     }
 
@@ -93,7 +91,7 @@ async function collectFiles(directory, outDir) {
     } else if (entry.isFile()) {
       if (!isPathInside(outDir, entryPath)) {
         throw new NormalizationError(
-          `Source path escapes the static export directory: "${entryPath}".`
+          `Source path escapes the static export directory: "${entryPath}".`,
         );
       }
       files.push(entryPath);
@@ -112,7 +110,7 @@ async function findSegmentDirectories(directory, outDir, result = []) {
     const entryPath = path.join(directory, entry.name);
     if (!isPathInside(outDir, entryPath)) {
       throw new NormalizationError(
-        `Nested directory escapes the static export directory: "${entryPath}".`
+        `Nested directory escapes the static export directory: "${entryPath}".`,
       );
     }
 
@@ -134,7 +132,7 @@ async function verifyExpectedRoutes(outDir, expectedHtmlRoutes) {
     const routePath = path.resolve(outDir, route);
     if (!isPathInside(outDir, routePath)) {
       throw new NormalizationError(
-        `Expected HTML route resolves outside the static export directory: "${route}".`
+        `Expected HTML route resolves outside the static export directory: "${route}".`,
       );
     }
 
@@ -154,7 +152,9 @@ async function verifyExpectedRoutes(outDir, expectedHtmlRoutes) {
     throw new NormalizationError(
       `Static export is missing expected HTML route file(s): ${missing
         .map((route) => `"${route}"`)
-        .join(", ")}. Build may have failed or routes changed; update EXPECTED_HTML_ROUTES if the change was intentional.`
+        .join(
+          ", ",
+        )}. Build may have failed or routes changed; update EXPECTED_HTML_ROUTES if the change was intentional.`,
     );
   }
 }
@@ -166,12 +166,9 @@ async function planMoves(outDir, segmentDirectories) {
   for (const segmentDirectory of segmentDirectories) {
     const parentDirectory = path.dirname(segmentDirectory);
 
-    if (
-      !isPathInside(outDir, parentDirectory) &&
-      parentDirectory !== outDir
-    ) {
+    if (!isPathInside(outDir, parentDirectory) && parentDirectory !== outDir) {
       throw new NormalizationError(
-        `Parent directory escapes the static export directory: "${parentDirectory}".`
+        `Parent directory escapes the static export directory: "${parentDirectory}".`,
       );
     }
 
@@ -180,7 +177,7 @@ async function planMoves(outDir, segmentDirectories) {
     for (const source of files) {
       if (!isPathInside(segmentDirectory, source)) {
         throw new NormalizationError(
-          `Source file is outside its nested export directory: "${source}".`
+          `Source file is outside its nested export directory: "${source}".`,
         );
       }
 
@@ -198,8 +195,8 @@ async function planMoves(outDir, segmentDirectories) {
         throw new NormalizationError(
           `Refusing unsafe normalized filename "${flatName}" derived from "${displayPath(
             outDir,
-            source
-          )}".`
+            source,
+          )}".`,
         );
       }
 
@@ -208,8 +205,8 @@ async function planMoves(outDir, segmentDirectories) {
         throw new NormalizationError(
           `Destination path escapes the static export directory: "${displayPath(
             outDir,
-            destination
-          )}".`
+            destination,
+          )}".`,
         );
       }
 
@@ -218,11 +215,11 @@ async function planMoves(outDir, segmentDirectories) {
         throw new NormalizationError(
           `Route/path collision detected: "${displayPath(
             outDir,
-            plannedSource
+            plannedSource,
           )}" and "${displayPath(
             outDir,
-            source
-          )}" both normalize to "${displayPath(outDir, destination)}".`
+            source,
+          )}" both normalize to "${displayPath(outDir, destination)}".`,
         );
       }
 
@@ -230,8 +227,8 @@ async function planMoves(outDir, segmentDirectories) {
         throw new NormalizationError(
           `Collision detected: refusing to overwrite existing file "${displayPath(
             outDir,
-            destination
-          )}" while normalizing "${displayPath(outDir, source)}".`
+            destination,
+          )}" while normalizing "${displayPath(outDir, source)}".`,
         );
       }
 
@@ -259,10 +256,7 @@ async function planMoves(outDir, segmentDirectories) {
  * anything, and is safe to run repeatedly.
  */
 export async function normalizeExportSegments(outDir, options = {}) {
-  const {
-    expectedHtmlRoutes = EXPECTED_HTML_ROUTES,
-    onNormalized,
-  } = options;
+  const { expectedHtmlRoutes = EXPECTED_HTML_ROUTES, onNormalized } = options;
   const resolvedOutDir = path.resolve(outDir);
 
   let outStats;
@@ -271,7 +265,7 @@ export async function normalizeExportSegments(outDir, options = {}) {
   } catch (error) {
     if (error && error.code === "ENOENT") {
       throw new NormalizationError(
-        `Static export directory not found: "${resolvedOutDir}". Run "npm run build" first.`
+        `Static export directory not found: "${resolvedOutDir}". Run "npm run build" first.`,
       );
     }
     throw error;
@@ -279,7 +273,7 @@ export async function normalizeExportSegments(outDir, options = {}) {
 
   if (!outStats.isDirectory()) {
     throw new NormalizationError(
-      `Static export path is not a directory: "${resolvedOutDir}".`
+      `Static export path is not a directory: "${resolvedOutDir}".`,
     );
   }
 
@@ -288,7 +282,7 @@ export async function normalizeExportSegments(outDir, options = {}) {
 
   const segmentDirectories = await findSegmentDirectories(
     resolvedOutDir,
-    resolvedOutDir
+    resolvedOutDir,
   );
   const moves = await planMoves(resolvedOutDir, segmentDirectories);
 
@@ -298,13 +292,13 @@ export async function normalizeExportSegments(outDir, options = {}) {
     } catch (error) {
       if (error && error.code === "EEXIST") {
         throw new NormalizationError(
-          `Collision detected: destination "${move.to}" appeared before copy and was not overwritten.`
+          `Collision detected: destination "${move.to}" appeared before copy and was not overwritten.`,
         );
       }
       throw new NormalizationError(
         `Failed to normalize "${move.from}" -> "${move.to}": ${
           error instanceof Error ? error.message : String(error)
-        }`
+        }`,
       );
     }
     if (typeof onNormalized === "function") {
@@ -338,19 +332,21 @@ async function main() {
 
     if (result.moved === 0) {
       console.log(
-        "Static export already normalized; no nested Next.js segment files found."
+        "Static export already normalized; no nested Next.js segment files found.",
       );
     } else {
       console.log(
-        `Normalized ${result.moved} nested Next.js segment export file(s).`
+        `Normalized ${result.moved} nested Next.js segment export file(s).`,
       );
     }
     console.log(
-      `Verified ${result.verifiedRoutes} expected HTML route file(s).`
+      `Verified ${result.verifiedRoutes} expected HTML route file(s).`,
     );
   } catch (error) {
     console.error(
-      error instanceof Error ? error.message : `Normalization failed: ${String(error)}`
+      error instanceof Error
+        ? error.message
+        : `Normalization failed: ${String(error)}`,
     );
     process.exitCode = 1;
   }
@@ -358,7 +354,8 @@ async function main() {
 
 const isMain =
   Boolean(process.argv[1]) &&
-  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+  path.resolve(process.argv[1]) ===
+    path.resolve(fileURLToPath(import.meta.url));
 
 if (isMain) {
   await main();

@@ -59,9 +59,7 @@ export default function Breadcrumbs({
                   <Link
                     href={item.href}
                     className={`underline-offset-4 transition-colors hover:underline ${
-                      isOnDark
-                        ? "hover:text-white"
-                        : "hover:text-primary"
+                      isOnDark ? "hover:text-white" : "hover:text-primary"
                     }`}
                   >
                     {item.label}
@@ -70,7 +68,9 @@ export default function Breadcrumbs({
                 {!isLast && (
                   <span
                     aria-hidden="true"
-                    className={isOnDark ? "text-white/50" : "text-base-content/40"}
+                    className={
+                      isOnDark ? "text-white/50" : "text-base-content/40"
+                    }
                   >
                     /
                   </span>

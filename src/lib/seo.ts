@@ -32,8 +32,7 @@ export const absoluteUrl = (path: string) => {
 };
 
 /** Resolves asset paths (such as images) without forcing a trailing slash. */
-const assetUrl = (path: string) =>
-  new URL(path, siteConfig.url).toString();
+const assetUrl = (path: string) => new URL(path, siteConfig.url).toString();
 
 const organizationId = `${absoluteUrl("/")}#organization`;
 const websiteId = `${absoluteUrl("/")}#website`;
@@ -214,8 +213,7 @@ export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
  */
 export function articleJsonLd(post: BlogPost) {
   const canonicalUrl = absoluteUrl(`/blog/${post.slug}/`);
-  const imageSrc =
-    typeof post.image === "string" ? post.image : post.image.src;
+  const imageSrc = typeof post.image === "string" ? post.image : post.image.src;
   const imageUrl = new URL(imageSrc, `${siteConfig.url}/`).toString();
 
   return {

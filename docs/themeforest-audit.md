@@ -68,37 +68,37 @@ Where a finding could not be executed, it is described as **"code-verified"** or
 
 ### Overall readiness by area
 
-| Area | Status | Basis |
-|---|---|---|
-| Build & tooling | 🔴 Blocker | Conflicting static export/API, missing lint dependencies |
-| Pages & content completeness | 🔴 Blocker | 9+ pages missing, blog empty |
-| Legal / asset licensing | 🔴 Blocker | Mismatched certificates, placeholder logos, no license record |
-| Security | 🔴 Blocker | SMTP secrets exposed via client env |
-| Performance | 🔴 High risk | 16.2 MB of images on the homepage, originals up to 7990×5327 |
-| SEO | 🟠 Partial | Metadata API used, but no canonical/sitemap/robots; OG image 404s |
-| Accessibility | 🟠 Partial | Good labels in places, but contrast, modal, nav and motion issues |
-| Documentation | 🔴 Blocker | Inaccurate/contradictory docs; no env or license guide |
-| UI/UX | 🟠 Promising | Strong direction; dead CTAs, dark-mode defects, inconsistent systems |
-| Packaging | 🔴 Not started | No changelog, license, support policy, or submission ZIP structure |
+| Area                         | Status         | Basis                                                                |
+| ---------------------------- | -------------- | -------------------------------------------------------------------- |
+| Build & tooling              | 🔴 Blocker     | Conflicting static export/API, missing lint dependencies             |
+| Pages & content completeness | 🔴 Blocker     | 9+ pages missing, blog empty                                         |
+| Legal / asset licensing      | 🔴 Blocker     | Mismatched certificates, placeholder logos, no license record        |
+| Security                     | 🔴 Blocker     | SMTP secrets exposed via client env                                  |
+| Performance                  | 🔴 High risk   | 16.2 MB of images on the homepage, originals up to 7990×5327         |
+| SEO                          | 🟠 Partial     | Metadata API used, but no canonical/sitemap/robots; OG image 404s    |
+| Accessibility                | 🟠 Partial     | Good labels in places, but contrast, modal, nav and motion issues    |
+| Documentation                | 🔴 Blocker     | Inaccurate/contradictory docs; no env or license guide               |
+| UI/UX                        | 🟠 Promising   | Strong direction; dead CTAs, dark-mode defects, inconsistent systems |
+| Packaging                    | 🔴 Not started | No changelog, license, support policy, or submission ZIP structure   |
 
 ---
 
 ## 2. Project Overview
 
-| Item | Finding |
-|---|---|
-| Product name | "Textiles" / "Textiles & Apparel" / "Sarkar Textiles" (three different names in use) |
-| Framework | Next.js **15.0.3**, App Router, `src/` directory |
-| Language | TypeScript **5.7.2**, `strict: true` |
-| UI | React **18.3.1**, Tailwind CSS **3.4.17**, daisyUI **4.12.22** |
-| Build target | Static export (`output: "export"`, `trailingSlash: true`, images unoptimized) |
-| Deployment | Vercel demo; README also describes Node/SSR hosting (contradictory) |
-| Implemented routes | `/`, `/about`, `/merchandising`, `/customers`, `/career`, `/gallery`, `/gallery/[slug]`, custom 404 |
+| Item                            | Finding                                                                                                                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product name                    | "Textiles" / "Textiles & Apparel" / "Sarkar Textiles" (three different names in use)                                                                             |
+| Framework                       | Next.js **15.0.3**, App Router, `src/` directory                                                                                                                 |
+| Language                        | TypeScript **5.7.2**, `strict: true`                                                                                                                             |
+| UI                              | React **18.3.1**, Tailwind CSS **3.4.17**, daisyUI **4.12.22**                                                                                                   |
+| Build target                    | Static export (`output: "export"`, `trailingSlash: true`, images unoptimized)                                                                                    |
+| Deployment                      | Vercel demo; README also describes Node/SSR hosting (contradictory)                                                                                              |
+| Implemented routes              | `/`, `/about`, `/merchandising`, `/customers`, `/career`, `/gallery`, `/gallery/[slug]`, custom 404                                                              |
 | Intended pages that are missing | Services, Service Details, Products, Product Details, Manufacturing Process, Sustainability, Quality Control, Certifications, Blog, Blog Details, Privacy Policy |
-| Static assets | `src/assets` ≈ 67 MB, `public` ≈ 11 MB (≈ 78 MB total) |
-| Source size | 63 `.tsx` files, 31 of them client components |
-| Tests / CI | None (no test runner, no GitHub Actions) |
-| Package version | `0.1.0` while documentation claims `v1.0.0` |
+| Static assets                   | `src/assets` ≈ 67 MB, `public` ≈ 11 MB (≈ 78 MB total)                                                                                                           |
+| Source size                     | 63 `.tsx` files, 31 of them client components                                                                                                                    |
+| Tests / CI                      | None (no test runner, no GitHub Actions)                                                                                                                         |
+| Package version                 | `0.1.0` while documentation claims `v1.0.0`                                                                                                                      |
 
 ---
 
@@ -141,17 +141,17 @@ textiles/
 
 ### 3.2 Missing or unexpected items
 
-| Item | Status | Impact |
-|---|---|---|
-| `.env.example` | **Missing** (and `.gitignore` has `.env*`, which would ignore it) | Buyers cannot configure forms |
-| `LICENSE` / asset license register | **Missing** | Envato licensing requirement |
-| `CHANGELOG.md` | **Missing** | Marketplace requirement |
-| `public/robots.txt`, `sitemap.xml` | **Missing** (both live 404) | SEO |
-| `public/og-image.png`, `apple-touch-icon.png` | **Missing** but referenced | Broken social cards/icons |
-| `error.tsx`, `loading.tsx` | **Missing** | No graceful failure/loading states |
-| `.github/workflows` | **Missing** | No automated verification |
-| Tests | **Missing** | No regression safety |
-| `public/` brand assets | Only favicon + screenshots | No logo file, no demo screenshot set |
+| Item                                          | Status                                                            | Impact                               |
+| --------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------ |
+| `.env.example`                                | **Missing** (and `.gitignore` has `.env*`, which would ignore it) | Buyers cannot configure forms        |
+| `LICENSE` / asset license register            | **Missing**                                                       | Envato licensing requirement         |
+| `CHANGELOG.md`                                | **Missing**                                                       | Marketplace requirement              |
+| `public/robots.txt`, `sitemap.xml`            | **Missing** (both live 404)                                       | SEO                                  |
+| `public/og-image.png`, `apple-touch-icon.png` | **Missing** but referenced                                        | Broken social cards/icons            |
+| `error.tsx`, `loading.tsx`                    | **Missing**                                                       | No graceful failure/loading states   |
+| `.github/workflows`                           | **Missing**                                                       | No automated verification            |
+| Tests                                         | **Missing**                                                       | No regression safety                 |
+| `public/` brand assets                        | Only favicon + screenshots                                        | No logo file, no demo screenshot set |
 
 ### 3.3 Anomalies
 
@@ -169,16 +169,16 @@ textiles/
 
 ## 4. Technology Stack
 
-| Technology | Declared | Installed (lock) | Assessment |
-|---|---|---|---|
-| Next.js | `15.0.3` (pinned) | 15.0.3 | Works with React 18 per peer range, but 15.0.3 is an early patch with known security fixes in later 15.x releases. Upgrade only after a compatibility test. |
-| React / React DOM | `^18.2.0` | 18.3.1 | Valid for Next 15 peer range (`^18.2.0 || 19 RC`). No action required. |
-| TypeScript | `^5` | 5.7.2 | Strict mode on. Good. `target: ES2017` is old for a 2026 template; ES2020+ recommended. |
-| Tailwind CSS | `^3.4.1` | 3.4.17 | Appropriate for the codebase. A Tailwind 4 migration would be breaking and is not recommended now. |
-| daisyUI | `^4.12.14` (devDependency) | 4.12.22 | Used as a Tailwind plugin; devDependency placement is acceptable because it is build-time only. Theme token misuse exists (P2-01). |
-| ESLint | `^9.34.0` | 9.34.0 | **Broken configuration**: required shareable configs/plugins are not installed. |
-| PostCSS | `^8` | present | Minimal, correct. |
-| Node engine | not declared | local Node v26.13.0 | Next requires `^18.18 || ^19.8 || >=20`; no `engines` field tells buyers what to use. |
+| Technology        | Declared                   | Installed (lock)    | Assessment                                                                                                                                                  |
+| ----------------- | -------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Next.js           | `15.0.3` (pinned)          | 15.0.3              | Works with React 18 per peer range, but 15.0.3 is an early patch with known security fixes in later 15.x releases. Upgrade only after a compatibility test. |
+| React / React DOM | `^18.2.0`                  | 18.3.1              | Valid for Next 15 peer range (`^18.2.0                                                                                                                      |     | 19 RC`). No action required. |
+| TypeScript        | `^5`                       | 5.7.2               | Strict mode on. Good. `target: ES2017` is old for a 2026 template; ES2020+ recommended.                                                                     |
+| Tailwind CSS      | `^3.4.1`                   | 3.4.17              | Appropriate for the codebase. A Tailwind 4 migration would be breaking and is not recommended now.                                                          |
+| daisyUI           | `^4.12.14` (devDependency) | 4.12.22             | Used as a Tailwind plugin; devDependency placement is acceptable because it is build-time only. Theme token misuse exists (P2-01).                          |
+| ESLint            | `^9.34.0`                  | 9.34.0              | **Broken configuration**: required shareable configs/plugins are not installed.                                                                             |
+| PostCSS           | `^8`                       | present             | Minimal, correct.                                                                                                                                           |
+| Node engine       | not declared               | local Node v26.13.0 | Next requires `^18.18                                                                                                                                       |     | ^19.8                        |     | >=20`; no `engines` field tells buyers what to use. |
 
 **Positive:** no duplicate React versions, no `any` casts, strict TypeScript, `moduleResolution: "bundler"`, path alias `@/*`.
 
@@ -190,33 +190,33 @@ textiles/
 
 ### 5.1 Package usage matrix
 
-| Package | Used? | Evidence / verdict |
-|---|---|---|
-| `next` | Yes | Framework. |
-| `react`, `react-dom` | Yes | UI runtime. |
-| `@emailjs/browser` | **No** | 0 imports. Duplicate of the older SDK actually used. Remove. |
-| `emailjs-com` | Yes (2 files) | **Deprecated**; npm metadata in `package-lock.json`: "The SDK name changed to @emailjs/browser". Migrate or remove with the form rewrite. |
-| `nodemailer` | Only in unused API routes | 2 imports, both in `/api/*` which are not called by the UI and conflict with static export. |
-| `zod` | **No** | 0 imports. Form validation is hand-written react-hook-form rules. Remove or actually use. |
-| `@hookform/resolvers` | **No** | 0 imports. Remove or actually use with zod. |
-| `dotenv` | **No** | 0 imports; Next loads `.env*` natively. Remove. |
-| `react-star-ratings` + `@types/react-star-ratings` | **No** | 0 imports. Remove both. |
-| `react-hook-form` | Yes (4 files) | Keep. |
-| `react-toastify` | Yes (3 files) | Keep, but **CSS is not imported** (P0-06). |
-| `swiper` | Yes (3 files) | Keep; lazy-load it. |
-| `aos` + `@types/aos` | Yes (1 file) | Initialized only on the homepage (P1-01). |
-| `react-icons` | Yes (most components) | Keep; import per-icon paths if bundle grows. |
-| `tailwindcss`, `postcss`, `daisyui`, `typescript`, `eslint` | Build-time | Keep. |
+| Package                                                     | Used?                     | Evidence / verdict                                                                                                                        |
+| ----------------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `next`                                                      | Yes                       | Framework.                                                                                                                                |
+| `react`, `react-dom`                                        | Yes                       | UI runtime.                                                                                                                               |
+| `@emailjs/browser`                                          | **No**                    | 0 imports. Duplicate of the older SDK actually used. Remove.                                                                              |
+| `emailjs-com`                                               | Yes (2 files)             | **Deprecated**; npm metadata in `package-lock.json`: "The SDK name changed to @emailjs/browser". Migrate or remove with the form rewrite. |
+| `nodemailer`                                                | Only in unused API routes | 2 imports, both in `/api/*` which are not called by the UI and conflict with static export.                                               |
+| `zod`                                                       | **No**                    | 0 imports. Form validation is hand-written react-hook-form rules. Remove or actually use.                                                 |
+| `@hookform/resolvers`                                       | **No**                    | 0 imports. Remove or actually use with zod.                                                                                               |
+| `dotenv`                                                    | **No**                    | 0 imports; Next loads `.env*` natively. Remove.                                                                                           |
+| `react-star-ratings` + `@types/react-star-ratings`          | **No**                    | 0 imports. Remove both.                                                                                                                   |
+| `react-hook-form`                                           | Yes (4 files)             | Keep.                                                                                                                                     |
+| `react-toastify`                                            | Yes (3 files)             | Keep, but **CSS is not imported** (P0-06).                                                                                                |
+| `swiper`                                                    | Yes (3 files)             | Keep; lazy-load it.                                                                                                                       |
+| `aos` + `@types/aos`                                        | Yes (1 file)              | Initialized only on the homepage (P1-01).                                                                                                 |
+| `react-icons`                                               | Yes (most components)     | Keep; import per-icon paths if bundle grows.                                                                                              |
+| `tailwindcss`, `postcss`, `daisyui`, `typescript`, `eslint` | Build-time                | Keep.                                                                                                                                     |
 
 ### 5.2 Missing development dependencies
 
-| Referenced by | Missing package | Consequence |
-|---|---|---|
-| `.eslintrc.json` (`extends: next/core-web-vitals`, `next/typescript`) | `eslint-config-next` | ESLint cannot load; `next build` lint step fails |
-| `eslint.config.mts` | `typescript-eslint` | Flat config import fails |
-| `eslint.config.mts` | `eslint-plugin-react` | Flat config import fails |
-| `package.json` `format` script | `prettier` | `npm run format` fails |
-| No test script | Vitest/Playwright/RTL | No tests possible |
+| Referenced by                                                         | Missing package       | Consequence                                      |
+| --------------------------------------------------------------------- | --------------------- | ------------------------------------------------ |
+| `.eslintrc.json` (`extends: next/core-web-vitals`, `next/typescript`) | `eslint-config-next`  | ESLint cannot load; `next build` lint step fails |
+| `eslint.config.mts`                                                   | `typescript-eslint`   | Flat config import fails                         |
+| `eslint.config.mts`                                                   | `eslint-plugin-react` | Flat config import fails                         |
+| `package.json` `format` script                                        | `prettier`            | `npm run format` fails                           |
+| No test script                                                        | Vitest/Playwright/RTL | No tests possible                                |
 
 `@eslint/js` and `globals` are present transitively, but that does not make the flat config valid: `plugins: { js }` passes a config object where a plugin object is expected, and `extends: ["js/recommended"]` is not how `@eslint/js` is composed in a normal flat config.
 
@@ -253,19 +253,19 @@ Issues:
 
 ### 6.2 Structural problems
 
-| Area | Finding | Related |
-|---|---|---|
-| Build model | Static export and POST API routes cannot coexist. The front end never calls those APIs, so the API layer is dead code that only creates a build conflict. | P0-01 |
-| Client boundary | 31 of 63 components are `"use client"`; several (e.g. `SectionHeader`, `MissionVision`, `WhyWorkWithUs`) use no hooks or browser APIs. This pushes static markup into client bundles. | P1-13 |
-| Data layer | `src/db/data.tsx` is a 763-line module mixing navigation, all content, all icons (JSX) and all image imports. `Navbar` and `Footer` (client components in the root layout) import `navLinks`/`socialLinks` from it, so the entire module graph is pulled into the shared client bundle. | P1-13 |
-| Naming | Inconsistent casing and folder semantics: `components/Modules` (capitalized), `components/UI` (capitalized), `components/form`, `components/modal`, `components/Modules/home/WhyChouseUs.tsx` (typo), `src/db` used as static content storage. | P3-05 |
-| Reusability | Two heading systems (`SectionHeader` vs raw `text-4xl font-bold`) and two card systems (`ProductCategoriesCard` vs inline markup). `ServicesCard`, `CallUs`, `SectionTitle`, `Loading` are unused. | P2-04, P2-08 |
-| Theming | Tailwind static colors and daisyUI theme variables are mixed. `primary` is hard-coded to `#00A9E9`, so the daisyUI dark-theme primary never applies. No `dark:` variants exist anywhere. | P1-04, P2-01 |
-| Configurability | Company name, contact data, brand and SEO values are hard-coded in components, layout and JSON-LD. A buyer cannot rebrand from one place. | P1-10 |
-| Env handling | `src/config/envConfig.ts` exports an empty object. EmailJS variables are referenced with non-null assertions and no validation; SMTP values are exposed through `next.config.ts`. | P0-03, P0-06 |
-| Error handling | No `error.tsx`; gallery unknown slugs render a paragraph with a 200 status; form errors are only `console.error`; no error boundary. | P1-14 |
-| SEO architecture | No central metadata helper, no canonical logic, no dynamic metadata for detail pages, no sitemap/robots generation. | P1-06, P1-07 |
-| Routing | Navigation omits Products and Blog; `/merchandising` and `/customers` are non-obvious URLs for Services and Clients; no breadcrumbs because `SectionTitle` is unused. | P1-02, P2-13 |
+| Area             | Finding                                                                                                                                                                                                                                                                                 | Related      |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| Build model      | Static export and POST API routes cannot coexist. The front end never calls those APIs, so the API layer is dead code that only creates a build conflict.                                                                                                                               | P0-01        |
+| Client boundary  | 31 of 63 components are `"use client"`; several (e.g. `SectionHeader`, `MissionVision`, `WhyWorkWithUs`) use no hooks or browser APIs. This pushes static markup into client bundles.                                                                                                   | P1-13        |
+| Data layer       | `src/db/data.tsx` is a 763-line module mixing navigation, all content, all icons (JSX) and all image imports. `Navbar` and `Footer` (client components in the root layout) import `navLinks`/`socialLinks` from it, so the entire module graph is pulled into the shared client bundle. | P1-13        |
+| Naming           | Inconsistent casing and folder semantics: `components/Modules` (capitalized), `components/UI` (capitalized), `components/form`, `components/modal`, `components/Modules/home/WhyChouseUs.tsx` (typo), `src/db` used as static content storage.                                          | P3-05        |
+| Reusability      | Two heading systems (`SectionHeader` vs raw `text-4xl font-bold`) and two card systems (`ProductCategoriesCard` vs inline markup). `ServicesCard`, `CallUs`, `SectionTitle`, `Loading` are unused.                                                                                      | P2-04, P2-08 |
+| Theming          | Tailwind static colors and daisyUI theme variables are mixed. `primary` is hard-coded to `#00A9E9`, so the daisyUI dark-theme primary never applies. No `dark:` variants exist anywhere.                                                                                                | P1-04, P2-01 |
+| Configurability  | Company name, contact data, brand and SEO values are hard-coded in components, layout and JSON-LD. A buyer cannot rebrand from one place.                                                                                                                                               | P1-10        |
+| Env handling     | `src/config/envConfig.ts` exports an empty object. EmailJS variables are referenced with non-null assertions and no validation; SMTP values are exposed through `next.config.ts`.                                                                                                       | P0-03, P0-06 |
+| Error handling   | No `error.tsx`; gallery unknown slugs render a paragraph with a 200 status; form errors are only `console.error`; no error boundary.                                                                                                                                                    | P1-14        |
+| SEO architecture | No central metadata helper, no canonical logic, no dynamic metadata for detail pages, no sitemap/robots generation.                                                                                                                                                                     | P1-06, P1-07 |
+| Routing          | Navigation omits Products and Blog; `/merchandising` and `/customers` are non-obvious URLs for Services and Clients; no breadcrumbs because `SectionTitle` is unused.                                                                                                                   | P1-02, P2-13 |
 
 ### 6.3 Component organisation
 
@@ -286,23 +286,23 @@ Issues:
 
 **Problems**
 
-| Area | Finding | File(s) | Related |
-|---|---|---|---|
-| Brand identity | Three names coexist: "Textiles" (navbar/footer), "Textiles & Apparel" (titles), "Sarkar Textiles" (`og:site_name`). | `Navbar.tsx`, `layout.tsx` | P1-10 |
-| Logo | No logo asset; the brand is a text span. `public` has no logo. | `Navbar.tsx`, `public/` | P1-10 |
-| Typography | Body does not set a brand font; headings alternate between `SectionHeader` (`text-3xl font-playfair`) and raw `text-4xl sm:text-5xl font-bold` without Playfair. Three families plus default system font = four typographic voices. | `layout.tsx`, `SectionHeader.tsx`, section components | P2-03, P2-04 |
-| Spacing | Section paddings vary (`p-5 md:p-10`, `px-4 py-10 md:px-10`, `py-16`, `py-28`) without a spacing scale; some sections have `mb-6`, others `mb-12`. | multiple | P2-04 |
-| Buttons | Two button systems: daisyUI `btn` and `PolymorphicButton`. The `outline` variant is white text on a transparent background — invisible on light sections. The gradient variant uses off-brand blue/purple. | `PolymorphicButton.tsx`, `ThemeToggle.tsx`, gallery detail | P2-04 |
-| Cards | Product and service cards look interactive (`cursor-pointer`, hover lift) but do nothing. | `ProductCategoriesCard.tsx`, `ProductCategory.tsx`, `ServicesCard.tsx` | P1-02 |
-| Images | Aspect ratios vary (h-64, h-72, fill); some use `object-contain`, others `object-cover`, producing uneven card rhythm. | gallery/home/product | P2-04 |
-| Dark mode | Hard-coded `text-gray-*`, `bg-white` and `text-black` inputs break on dark surfaces; only the daisyUI base tokens flip. | `InputField.tsx`, `SectionHeader.tsx`, `ServicesCard.tsx`, `FAQ.tsx` | P1-04 |
-| Footer | Two stacked `<footer>` blocks; no legal/support links, no address block styling, and author credit "Designed By Ripon" is hard-coded. In light theme `bg-neutral` resolves to near-white. | `Footer.tsx`, `tailwind.config.ts` | P1-10, P2-11 |
-| Navigation | Only theme toggle on the right; no "Get a Quote" CTA, no Products, no Blog. Mobile menu has no explicit close affordance and no `aria-expanded`. | `Navbar.tsx` | P1-08, P2-05 |
-| Animation | Autoplay sliders (2 s for partner logos), 30 s ken-burns on heroes, AOS on nearly every element, hover scaling on cards, plus floating blobs. No reduced-motion support. | `PartnerSlide.tsx`, `globals.css`, `CTA.tsx` | P2-06 |
-| Dead effects | `bg-grid-pattern`, `animate-fadeIn`, `animate-fade-in`, `animate-slide-up`, `animate-[float...]` are not defined. | `CertificationsSection.tsx`, `Capabilities.tsx`, `BannerSection.tsx`, `CTA.tsx` | P2-02 |
-| Loading | `src/components/UI/Loading.tsx` is unused and points to `../public/favicon.ico`, which is not a valid browser URL. No route-level loading UI. | `Loading.tsx` | P1-14, P2-08 |
-| Empty/error states | None. Gallery has no "no items" state; 404 is a plain red heading with no navigation. | `not-found.tsx`, gallery | P1-14, P3-01 |
-| Content quality | "Drop-sholder", "Long Pantare", "Keedlee", duplicate team roles (two CEOs), duplicate case studies, deadlines in May 2025. | `src/db/data.tsx` | P1-11, P3-09 |
+| Area               | Finding                                                                                                                                                                                                                             | File(s)                                                                         | Related      |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------ |
+| Brand identity     | Three names coexist: "Textiles" (navbar/footer), "Textiles & Apparel" (titles), "Sarkar Textiles" (`og:site_name`).                                                                                                                 | `Navbar.tsx`, `layout.tsx`                                                      | P1-10        |
+| Logo               | No logo asset; the brand is a text span. `public` has no logo.                                                                                                                                                                      | `Navbar.tsx`, `public/`                                                         | P1-10        |
+| Typography         | Body does not set a brand font; headings alternate between `SectionHeader` (`text-3xl font-playfair`) and raw `text-4xl sm:text-5xl font-bold` without Playfair. Three families plus default system font = four typographic voices. | `layout.tsx`, `SectionHeader.tsx`, section components                           | P2-03, P2-04 |
+| Spacing            | Section paddings vary (`p-5 md:p-10`, `px-4 py-10 md:px-10`, `py-16`, `py-28`) without a spacing scale; some sections have `mb-6`, others `mb-12`.                                                                                  | multiple                                                                        | P2-04        |
+| Buttons            | Two button systems: daisyUI `btn` and `PolymorphicButton`. The `outline` variant is white text on a transparent background — invisible on light sections. The gradient variant uses off-brand blue/purple.                          | `PolymorphicButton.tsx`, `ThemeToggle.tsx`, gallery detail                      | P2-04        |
+| Cards              | Product and service cards look interactive (`cursor-pointer`, hover lift) but do nothing.                                                                                                                                           | `ProductCategoriesCard.tsx`, `ProductCategory.tsx`, `ServicesCard.tsx`          | P1-02        |
+| Images             | Aspect ratios vary (h-64, h-72, fill); some use `object-contain`, others `object-cover`, producing uneven card rhythm.                                                                                                              | gallery/home/product                                                            | P2-04        |
+| Dark mode          | Hard-coded `text-gray-*`, `bg-white` and `text-black` inputs break on dark surfaces; only the daisyUI base tokens flip.                                                                                                             | `InputField.tsx`, `SectionHeader.tsx`, `ServicesCard.tsx`, `FAQ.tsx`            | P1-04        |
+| Footer             | Two stacked `<footer>` blocks; no legal/support links, no address block styling, and author credit "Designed By Ripon" is hard-coded. In light theme `bg-neutral` resolves to near-white.                                           | `Footer.tsx`, `tailwind.config.ts`                                              | P1-10, P2-11 |
+| Navigation         | Only theme toggle on the right; no "Get a Quote" CTA, no Products, no Blog. Mobile menu has no explicit close affordance and no `aria-expanded`.                                                                                    | `Navbar.tsx`                                                                    | P1-08, P2-05 |
+| Animation          | Autoplay sliders (2 s for partner logos), 30 s ken-burns on heroes, AOS on nearly every element, hover scaling on cards, plus floating blobs. No reduced-motion support.                                                            | `PartnerSlide.tsx`, `globals.css`, `CTA.tsx`                                    | P2-06        |
+| Dead effects       | `bg-grid-pattern`, `animate-fadeIn`, `animate-fade-in`, `animate-slide-up`, `animate-[float...]` are not defined.                                                                                                                   | `CertificationsSection.tsx`, `Capabilities.tsx`, `BannerSection.tsx`, `CTA.tsx` | P2-02        |
+| Loading            | `src/components/UI/Loading.tsx` is unused and points to `../public/favicon.ico`, which is not a valid browser URL. No route-level loading UI.                                                                                       | `Loading.tsx`                                                                   | P1-14, P2-08 |
+| Empty/error states | None. Gallery has no "no items" state; 404 is a plain red heading with no navigation.                                                                                                                                               | `not-found.tsx`, gallery                                                        | P1-14, P3-01 |
+| Content quality    | "Drop-sholder", "Long Pantare", "Keedlee", duplicate team roles (two CEOs), duplicate case studies, deadlines in May 2025.                                                                                                          | `src/db/data.tsx`                                                               | P1-11, P3-09 |
 
 ### 7.2 Hierarchy and usability
 
@@ -321,26 +321,26 @@ Issues:
 
 > Route existence was verified against the live demo and the source. "Exists" means the route resolves; it does not mean the page is complete.
 
-| # | Page | Route | Status | Implementation / evidence | UI | Functional | Responsive | SEO | Key recommendation |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | Home | `/` | Exists | 7 sections; live 200 | Strong | Partial (dead CTAs, dead cards) | Code-level OK, risks | 3 H1s, 16.2 MB images | Fix anchors, card links, one H1 |
-| 2 | About Company | `/about` | Exists | 6 sections + partners + CTA | Strong | Partial (dead CTA) | OK | Basic | Replace certificate assets, fix team data |
-| 3 | Services | — | **Missing** | `/merchandising` is the closest analogue | — | — | — | — | Create `/services` index |
-| 4 | Service Details | — | **Missing** | No service data model or dynamic route | — | — | — | — | Add typed services + `[slug]` |
-| 5 | Products | — | **Missing** | Products only appear as home slider and gallery categories | — | — | — | — | Create `/products` index |
-| 6 | Product Details | `/gallery/[slug]` | **Partial** | Gallery category detail acts as product detail | Fair | Works | OK | **Root metadata inherited** | Create real product model/routes, add metadata |
-| 7 | Manufacturing Process | — | **Partial** | `MerchandisingProcess` section only | Fair | Static | Risk at 768–1024 | — | Create `/manufacturing-process` page |
-| 8 | Sustainability | — | **Partial** | Text inside values/capabilities | Fair | Static | OK | — | Create `/sustainability` page |
-| 9 | Quality Control | — | **Partial** | Text inside values/merchandising copy | Fair | Static | OK | — | Create `/quality-control` page |
-| 10 | Certifications | — | **Partial** | Section on About only | Fair | Modal works | OK | — | Create `/certifications` page with licensed demo certificates |
-| 11 | Clients & Partners | `/customers` | Exists | Featured customers, slider, duplicate case studies | Fair | Static | OK | Basic | Replace placeholder logos, dedupe cases |
-| 12 | Gallery | `/gallery`, `/gallery/[slug]` | Exists | Category grid + modal preview | Good | Works | OK | Detail pages inherit root meta | Add metadata, empty state, keyboard polish |
-| 13 | Blog | `/blog` | **Missing** | `src/app/blog/index.tsx` is 0 bytes; live 404 | — | — | — | — | Build real `/blog/page.tsx` |
-| 14 | Blog Details | `/blog/[slug]` | **Missing** | `src/app/blog/[slug].tsx` is 0 bytes; live 404 | — | — | — | — | Build `[slug]/page.tsx` with content source |
-| 15 | Career | `/career` | Exists | Hero, benefits, jobs, hiring, culture | Good | Partial (dead Apply links, stale deadlines) | OK | Basic | Wire applications or remove fake jobs |
-| 16 | Contact | `/contact` | Exists | Hero, contacts, map, EmailJS form | Good | **Partial/Blocked** (no env config) | OK | Basic | Make form work, fix hero anchor |
-| 17 | Privacy Policy | — | **Missing** | No route | — | — | — | — | Add `/privacy-policy` (required with forms) |
-| 18 | Custom 404 | `not-found.tsx` | Exists | Plain red heading, no links | Poor | Static | OK | No metadata | Add navigation, search, branding |
+| #   | Page                  | Route                         | Status      | Implementation / evidence                                  | UI     | Functional                                  | Responsive           | SEO                            | Key recommendation                                            |
+| --- | --------------------- | ----------------------------- | ----------- | ---------------------------------------------------------- | ------ | ------------------------------------------- | -------------------- | ------------------------------ | ------------------------------------------------------------- |
+| 1   | Home                  | `/`                           | Exists      | 7 sections; live 200                                       | Strong | Partial (dead CTAs, dead cards)             | Code-level OK, risks | 3 H1s, 16.2 MB images          | Fix anchors, card links, one H1                               |
+| 2   | About Company         | `/about`                      | Exists      | 6 sections + partners + CTA                                | Strong | Partial (dead CTA)                          | OK                   | Basic                          | Replace certificate assets, fix team data                     |
+| 3   | Services              | —                             | **Missing** | `/merchandising` is the closest analogue                   | —      | —                                           | —                    | —                              | Create `/services` index                                      |
+| 4   | Service Details       | —                             | **Missing** | No service data model or dynamic route                     | —      | —                                           | —                    | —                              | Add typed services + `[slug]`                                 |
+| 5   | Products              | —                             | **Missing** | Products only appear as home slider and gallery categories | —      | —                                           | —                    | —                              | Create `/products` index                                      |
+| 6   | Product Details       | `/gallery/[slug]`             | **Partial** | Gallery category detail acts as product detail             | Fair   | Works                                       | OK                   | **Root metadata inherited**    | Create real product model/routes, add metadata                |
+| 7   | Manufacturing Process | —                             | **Partial** | `MerchandisingProcess` section only                        | Fair   | Static                                      | Risk at 768–1024     | —                              | Create `/manufacturing-process` page                          |
+| 8   | Sustainability        | —                             | **Partial** | Text inside values/capabilities                            | Fair   | Static                                      | OK                   | —                              | Create `/sustainability` page                                 |
+| 9   | Quality Control       | —                             | **Partial** | Text inside values/merchandising copy                      | Fair   | Static                                      | OK                   | —                              | Create `/quality-control` page                                |
+| 10  | Certifications        | —                             | **Partial** | Section on About only                                      | Fair   | Modal works                                 | OK                   | —                              | Create `/certifications` page with licensed demo certificates |
+| 11  | Clients & Partners    | `/customers`                  | Exists      | Featured customers, slider, duplicate case studies         | Fair   | Static                                      | OK                   | Basic                          | Replace placeholder logos, dedupe cases                       |
+| 12  | Gallery               | `/gallery`, `/gallery/[slug]` | Exists      | Category grid + modal preview                              | Good   | Works                                       | OK                   | Detail pages inherit root meta | Add metadata, empty state, keyboard polish                    |
+| 13  | Blog                  | `/blog`                       | **Missing** | `src/app/blog/index.tsx` is 0 bytes; live 404              | —      | —                                           | —                    | —                              | Build real `/blog/page.tsx`                                   |
+| 14  | Blog Details          | `/blog/[slug]`                | **Missing** | `src/app/blog/[slug].tsx` is 0 bytes; live 404             | —      | —                                           | —                    | —                              | Build `[slug]/page.tsx` with content source                   |
+| 15  | Career                | `/career`                     | Exists      | Hero, benefits, jobs, hiring, culture                      | Good   | Partial (dead Apply links, stale deadlines) | OK                   | Basic                          | Wire applications or remove fake jobs                         |
+| 16  | Contact               | `/contact`                    | Exists      | Hero, contacts, map, EmailJS form                          | Good   | **Partial/Blocked** (no env config)         | OK                   | Basic                          | Make form work, fix hero anchor                               |
+| 17  | Privacy Policy        | —                             | **Missing** | No route                                                   | —      | —                                           | —                    | —                              | Add `/privacy-policy` (required with forms)                   |
+| 18  | Custom 404            | `not-found.tsx`               | Exists      | Plain red heading, no links                                | Poor   | Static                                      | OK                   | No metadata                    | Add navigation, search, branding                              |
 
 **Page count:** 7 complete routes, 2 partial implementations, 9 missing/placeholder routes.
 
@@ -348,30 +348,30 @@ Issues:
 
 ## 9. Functionality Audit
 
-| Feature | Expected | Actual | Status | Evidence |
-|---|---|---|---|---|
-| Desktop navigation | All main pages reachable | 7 links work; Products/Blog absent | Partial | `src/db/data.tsx`, live 200s |
-| Mobile navigation | Accessible menu | Pointer-only dropdown; no keyboard handler, no `aria-expanded`; stays mounted after navigation | Partial | `Navbar.tsx:21-52` |
-| Dropdown menus | Sub-menus | Only mobile hamburger; no desktop dropdowns | N/A | — |
-| CTA buttons | Resolve somewhere | `#services`, `#contact-form`, `#valuesCommitment` dead | **Broken** | `Banner.tsx:48`, `ContactHero.tsx:14`, `AboutBanner.tsx:20` |
-| Service links | Navigate to service detail | Cards are non-interactive | **Missing** | `ShowcaseSection.tsx`, `ServicesCard.tsx` |
-| Product links | Navigate to product | Home slider cards non-interactive; gallery cards work | Partial | `ProductCategory.tsx:33-44` |
-| Gallery preview | Open/enlarge image | Modal works; no Escape/focus trap | Partial | `GalleryClient.tsx`, `Modal.tsx` |
-| Contact form | Send message | EmailJS env unresolved in live bundle; toast CSS absent | **Blocked** | live JS shows `m.env.NEXT_PUBLIC_EMAILJS_*` |
-| Form validation | Client + server | Client-only react-hook-form; weak email regex; no length/phone validation; no server validation | Partial | `ContactForm.tsx`, API routes |
-| Quote form | Send quote | Same EmailJS problem; no success state; no file upload despite type | **Blocked** | `RequestAQuote.tsx` |
-| Email links | `mailto:` | Generated correctly | Works | `ContactList.tsx` |
-| Phone links | `tel:` | Generated correctly, spaces stripped | Works | `ContactList.tsx` |
-| WhatsApp links | Consistent number | Footer uses `8801111111111`; forms use `8801878655537`; JSON-LD uses `+880187865537` | **Broken/inconsistent** | `data.tsx:561`, `RequestAQuote.tsx:143`, `layout.tsx:85` |
-| Social links | Real brand profiles | Generic facebook.com / instagram.com / linkedin.com homepages | Placeholder | `data.tsx:544-565` |
-| Search | Find products/blog | Absent | Missing | — |
-| Blog navigation | Blog index | 404 | **Broken** | live check |
-| Page transitions | Feedback | None | Missing | — |
-| Theme toggle | Light/dark | Toggles `data-theme`; dark UI partially broken; no `aria-pressed` | Partial | `ThemeToggle.tsx`, `layout.tsx:99-108` |
-| FAQ accordion | Expand/collapse | Works with `aria-expanded`/`aria-controls` | Works | `FAQ.tsx` |
-| Sliders | Autoplay/manual | Work; no pause control, 2 s partner autoplay | Partial | `Banner.tsx`, `PartnerSlide.tsx` |
-| Backend | Server actions/API | API routes exist but unused and incompatible with static export; no database | **N/A/Blocked** | `src/app/api/*` |
-| 404 | Helpful recovery | Static message only | Partial | `not-found.tsx` |
+| Feature            | Expected                   | Actual                                                                                          | Status                  | Evidence                                                    |
+| ------------------ | -------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------- | ----------------------------------------------------------- |
+| Desktop navigation | All main pages reachable   | 7 links work; Products/Blog absent                                                              | Partial                 | `src/db/data.tsx`, live 200s                                |
+| Mobile navigation  | Accessible menu            | Pointer-only dropdown; no keyboard handler, no `aria-expanded`; stays mounted after navigation  | Partial                 | `Navbar.tsx:21-52`                                          |
+| Dropdown menus     | Sub-menus                  | Only mobile hamburger; no desktop dropdowns                                                     | N/A                     | —                                                           |
+| CTA buttons        | Resolve somewhere          | `#services`, `#contact-form`, `#valuesCommitment` dead                                          | **Broken**              | `Banner.tsx:48`, `ContactHero.tsx:14`, `AboutBanner.tsx:20` |
+| Service links      | Navigate to service detail | Cards are non-interactive                                                                       | **Missing**             | `ShowcaseSection.tsx`, `ServicesCard.tsx`                   |
+| Product links      | Navigate to product        | Home slider cards non-interactive; gallery cards work                                           | Partial                 | `ProductCategory.tsx:33-44`                                 |
+| Gallery preview    | Open/enlarge image         | Modal works; no Escape/focus trap                                                               | Partial                 | `GalleryClient.tsx`, `Modal.tsx`                            |
+| Contact form       | Send message               | EmailJS env unresolved in live bundle; toast CSS absent                                         | **Blocked**             | live JS shows `m.env.NEXT_PUBLIC_EMAILJS_*`                 |
+| Form validation    | Client + server            | Client-only react-hook-form; weak email regex; no length/phone validation; no server validation | Partial                 | `ContactForm.tsx`, API routes                               |
+| Quote form         | Send quote                 | Same EmailJS problem; no success state; no file upload despite type                             | **Blocked**             | `RequestAQuote.tsx`                                         |
+| Email links        | `mailto:`                  | Generated correctly                                                                             | Works                   | `ContactList.tsx`                                           |
+| Phone links        | `tel:`                     | Generated correctly, spaces stripped                                                            | Works                   | `ContactList.tsx`                                           |
+| WhatsApp links     | Consistent number          | Footer uses `8801111111111`; forms use `8801878655537`; JSON-LD uses `+880187865537`            | **Broken/inconsistent** | `data.tsx:561`, `RequestAQuote.tsx:143`, `layout.tsx:85`    |
+| Social links       | Real brand profiles        | Generic facebook.com / instagram.com / linkedin.com homepages                                   | Placeholder             | `data.tsx:544-565`                                          |
+| Search             | Find products/blog         | Absent                                                                                          | Missing                 | —                                                           |
+| Blog navigation    | Blog index                 | 404                                                                                             | **Broken**              | live check                                                  |
+| Page transitions   | Feedback                   | None                                                                                            | Missing                 | —                                                           |
+| Theme toggle       | Light/dark                 | Toggles `data-theme`; dark UI partially broken; no `aria-pressed`                               | Partial                 | `ThemeToggle.tsx`, `layout.tsx:99-108`                      |
+| FAQ accordion      | Expand/collapse            | Works with `aria-expanded`/`aria-controls`                                                      | Works                   | `FAQ.tsx`                                                   |
+| Sliders            | Autoplay/manual            | Work; no pause control, 2 s partner autoplay                                                    | Partial                 | `Banner.tsx`, `PartnerSlide.tsx`                            |
+| Backend            | Server actions/API         | API routes exist but unused and incompatible with static export; no database                    | **N/A/Blocked**         | `src/app/api/*`                                             |
+| 404                | Helpful recovery           | Static message only                                                                             | Partial                 | `not-found.tsx`                                             |
 
 **Frontend demo vs server functionality:** the template has **no working server-side feature**. Contact/quote delivery depends entirely on a client-side third-party EmailJS account. The bundled `nodemailer` handlers are not called by any component and cannot be deployed alongside `output: "export"`.
 
@@ -381,14 +381,14 @@ Issues:
 
 > **Method limitation:** no browser automation or screenshot tooling was available, so this is a **code-level responsive risk assessment**, not a verified visual QA pass. No viewport result is claimed as "tested". The matrix below must be executed in Sprint 2.
 
-| Viewport | Structural assessment (from classes) | Risk |
-|---|---|---|
-| 375 px | Single-column grids; navbar shows logo + theme toggle; hero `min-h-[70vh]`; text `text-xl` | Low–medium. Hero pagination numbers and long headings may crowd; mobile dropdown width 208 px is fine. |
-| 390 px | Same as 375 | Low–medium |
-| 768 px | `md:` grids; merchandising process becomes horizontal; footer 3 columns; nav is still mobile until `lg` | **Medium–high**: 5-step process plus 4 × 20-unit connectors in a 768 px row is likely cramped; hero buttons are stacked at this range due to `sm:flex-col`. |
-| 1366 px | Desktop nav (`lg`), 4-column cards, 5-slide product carousel | Low |
-| 1440 px | Same | Low |
-| 1920 px | No max-width container on many sections (`p-5 md:p-10` only); hero image fills; text blocks span wide | **Medium**: line lengths become excessive; cards stretch; spacing looks sparse. |
+| Viewport | Structural assessment (from classes)                                                                    | Risk                                                                                                                                                        |
+| -------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 375 px   | Single-column grids; navbar shows logo + theme toggle; hero `min-h-[70vh]`; text `text-xl`              | Low–medium. Hero pagination numbers and long headings may crowd; mobile dropdown width 208 px is fine.                                                      |
+| 390 px   | Same as 375                                                                                             | Low–medium                                                                                                                                                  |
+| 768 px   | `md:` grids; merchandising process becomes horizontal; footer 3 columns; nav is still mobile until `lg` | **Medium–high**: 5-step process plus 4 × 20-unit connectors in a 768 px row is likely cramped; hero buttons are stacked at this range due to `sm:flex-col`. |
+| 1366 px  | Desktop nav (`lg`), 4-column cards, 5-slide product carousel                                            | Low                                                                                                                                                         |
+| 1440 px  | Same                                                                                                    | Low                                                                                                                                                         |
+| 1920 px  | No max-width container on many sections (`p-5 md:p-10` only); hero image fills; text blocks span wide   | **Medium**: line lengths become excessive; cards stretch; spacing looks sparse.                                                                             |
 
 Code-level issues affecting responsiveness:
 
@@ -408,37 +408,37 @@ Code-level issues affecting responsiveness:
 
 ### 11.1 Verified live-demo results (10 Dec 2026)
 
-| Check | Result |
-|---|---|
-| `/blog/`, `/products/`, `/services/`, `/privacy-policy/` | **404** |
-| `/sitemap.xml`, `/robots.txt` | **404** |
-| `/og-image.png` | **404** (but referenced by OG/Twitter tags) |
-| Homepage canonical | **None** |
-| Homepage robots meta | **None** (indexable by default) |
-| Homepage `<h1>` count | **3** |
-| Gallery detail `<title>` | `Textiles & Apparel` (root title, not product title) |
-| Gallery detail meta description | Root description, not page-specific |
-| Viewport meta | **Duplicated twice** |
-| OG site name | "Sarkar Textiles" |
+| Check                                                    | Result                                               |
+| -------------------------------------------------------- | ---------------------------------------------------- |
+| `/blog/`, `/products/`, `/services/`, `/privacy-policy/` | **404**                                              |
+| `/sitemap.xml`, `/robots.txt`                            | **404**                                              |
+| `/og-image.png`                                          | **404** (but referenced by OG/Twitter tags)          |
+| Homepage canonical                                       | **None**                                             |
+| Homepage robots meta                                     | **None** (indexable by default)                      |
+| Homepage `<h1>` count                                    | **3**                                                |
+| Gallery detail `<title>`                                 | `Textiles & Apparel` (root title, not product title) |
+| Gallery detail meta description                          | Root description, not page-specific                  |
+| Viewport meta                                            | **Duplicated twice**                                 |
+| OG site name                                             | "Sarkar Textiles"                                    |
 
 ### 11.2 Findings
 
-| Area | Finding | File | Related |
-|---|---|---|---|
-| Metadata base | No `metadataBase`; relative OG URLs require it. Live output happens to absolutise to the Vercel host, hard-coded. | `layout.tsx` | P1-06 |
-| OG/Twitter image | `/og-image.png` and `/apple-touch-icon.png` are missing → broken previews and 404 icon. | `layout.tsx:42,62` | P1-06 |
-| Canonicals | No canonical URL anywhere. With `trailingSlash: true`, canonical consistency matters. | all pages | P1-06 |
-| Titles | Inconsistent suffixes and spacing: "About -Textiles", "Home - Textiles", "Customer -Textiles", "Merchandising - Textiles". No shared `title.template`. | page metadata | P2-07 |
-| Descriptions | Only two unique descriptions across the whole site; most pages use "Ready made Garment Manufacturer (factory)". | 7 pages | P2-07 |
-| Dynamic metadata | Gallery detail has no `generateMetadata`; all 5 product pages share root metadata (verified). Unknown slugs render text with 200 instead of `notFound()`. | `gallery/[slug]/page.tsx` | P1-06 |
-| H1 hierarchy | 3 H1s on home (one per slide); other pages correctly use 1. | `Banner.tsx` + `BannerSection.tsx` | P1-03 |
-| Sitemap/robots | None. | project | P1-07 |
-| Structured data | One `Organization` JSON-LD with wrong phone (`+880187865537`), placeholder email `info@demo.com`, missing logo file, placeholder Facebook `yourpage`, and no `WebSite`/`BreadcrumbList`/`Product`. | `layout.tsx:72-93` | P1-06 |
-| Image alt | Present and mostly meaningful; partner logos use "Partner N"; decorative certificate/historical images get misleading alt. | multiple | P2-09 |
-| Internal linking | Nav omits Products/Blog; footer repeats the same 7 links; no related links or breadcrumbs. | `Navbar`, `Footer` | P2-13 |
-| URL structure | `/merchandising` for Services and `/customers` for Clients are non-obvious and reduce keyword clarity. | routes | P2-13 |
-| Indexability | No `noindex` on demo, but also no canonical/sitemap. Demo is indexable as-is. | — | P1-07 |
-| 404 | No metadata, no navigation. | `not-found.tsx` | P3-01 |
+| Area             | Finding                                                                                                                                                                                            | File                               | Related |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ------- |
+| Metadata base    | No `metadataBase`; relative OG URLs require it. Live output happens to absolutise to the Vercel host, hard-coded.                                                                                  | `layout.tsx`                       | P1-06   |
+| OG/Twitter image | `/og-image.png` and `/apple-touch-icon.png` are missing → broken previews and 404 icon.                                                                                                            | `layout.tsx:42,62`                 | P1-06   |
+| Canonicals       | No canonical URL anywhere. With `trailingSlash: true`, canonical consistency matters.                                                                                                              | all pages                          | P1-06   |
+| Titles           | Inconsistent suffixes and spacing: "About -Textiles", "Home - Textiles", "Customer -Textiles", "Merchandising - Textiles". No shared `title.template`.                                             | page metadata                      | P2-07   |
+| Descriptions     | Only two unique descriptions across the whole site; most pages use "Ready made Garment Manufacturer (factory)".                                                                                    | 7 pages                            | P2-07   |
+| Dynamic metadata | Gallery detail has no `generateMetadata`; all 5 product pages share root metadata (verified). Unknown slugs render text with 200 instead of `notFound()`.                                          | `gallery/[slug]/page.tsx`          | P1-06   |
+| H1 hierarchy     | 3 H1s on home (one per slide); other pages correctly use 1.                                                                                                                                        | `Banner.tsx` + `BannerSection.tsx` | P1-03   |
+| Sitemap/robots   | None.                                                                                                                                                                                              | project                            | P1-07   |
+| Structured data  | One `Organization` JSON-LD with wrong phone (`+880187865537`), placeholder email `info@demo.com`, missing logo file, placeholder Facebook `yourpage`, and no `WebSite`/`BreadcrumbList`/`Product`. | `layout.tsx:72-93`                 | P1-06   |
+| Image alt        | Present and mostly meaningful; partner logos use "Partner N"; decorative certificate/historical images get misleading alt.                                                                         | multiple                           | P2-09   |
+| Internal linking | Nav omits Products/Blog; footer repeats the same 7 links; no related links or breadcrumbs.                                                                                                         | `Navbar`, `Footer`                 | P2-13   |
+| URL structure    | `/merchandising` for Services and `/customers` for Clients are non-obvious and reduce keyword clarity.                                                                                             | routes                             | P2-13   |
+| Indexability     | No `noindex` on demo, but also no canonical/sitemap. Demo is indexable as-is.                                                                                                                      | —                                  | P1-07   |
+| 404              | No metadata, no navigation.                                                                                                                                                                        | `not-found.tsx`                    | P3-01   |
 
 **Positive:** Metadata API is used; every implemented page exports `metadata`; `lang="en"`; alt attributes are not empty; semantic `<section>`/`<article>`/`<blockquote>` are used in places; OG/Twitter cards are configured in principle.
 
@@ -448,18 +448,18 @@ Code-level issues affecting responsiveness:
 
 ### 12.1 Measured from the live demo (HTTP transfer, not Lighthouse)
 
-| Metric | Measured |
-|---|---|
-| Homepage referenced images | **18** |
-| Total referenced image bytes | **16.2 MB** |
-| Three hero images | 1.27 MB + 1.32 MB + 0.82 MB ≈ **3.4 MB** |
-| Capabilities image | **1.08 MB** (priority, below the hero) |
-| JS chunks | 22, **≈ 226 KB** uncompressed |
-| CSS | 2 files, **≈ 94 KB** uncompressed |
-| `loading="lazy"` images on home | 15 |
-| `sizes` attributes on home | 1 |
-| `fetchpriority="high"` | 0 (Next uses preload links instead) |
-| Homepage views | 200 |
+| Metric                          | Measured                                 |
+| ------------------------------- | ---------------------------------------- |
+| Homepage referenced images      | **18**                                   |
+| Total referenced image bytes    | **16.2 MB**                              |
+| Three hero images               | 1.27 MB + 1.32 MB + 0.82 MB ≈ **3.4 MB** |
+| Capabilities image              | **1.08 MB** (priority, below the hero)   |
+| JS chunks                       | 22, **≈ 226 KB** uncompressed            |
+| CSS                             | 2 files, **≈ 94 KB** uncompressed        |
+| `loading="lazy"` images on home | 15                                       |
+| `sizes` attributes on home      | 1                                        |
+| `fetchpriority="high"`          | 0 (Next uses preload links instead)      |
+| Homepage views                  | 200                                      |
 
 ### 12.2 Source-level image findings
 
@@ -481,12 +481,12 @@ Code-level issues affecting responsiveness:
 
 ### 12.4 Core Web Vitals risk (qualitative, no scores)
 
-| Metric | Risk | Reason |
-|---|---|---|
-| LCP | **High** | 1.27–1.35 MB hero images at full resolution; multiple priority candidates; no responsive srcset |
-| CLS | Medium | Image dimensions are mostly specified; Swiper/AOS can shift content; fonts use `next/font` swap |
-| INP | Low–medium | Modest JS (226 KB), but autoplay sliders + AOS observers + hover animations |
-| TBT | Low–medium | No heavy libraries beyond Swiper |
+| Metric | Risk       | Reason                                                                                          |
+| ------ | ---------- | ----------------------------------------------------------------------------------------------- |
+| LCP    | **High**   | 1.27–1.35 MB hero images at full resolution; multiple priority candidates; no responsive srcset |
+| CLS    | Medium     | Image dimensions are mostly specified; Swiper/AOS can shift content; fonts use `next/font` swap |
+| INP    | Low–medium | Modest JS (226 KB), but autoplay sliders + AOS observers + hover animations                     |
+| TBT    | Low–medium | No heavy libraries beyond Swiper                                                                |
 
 **Lighthouse was not run and no scores are claimed.** A Lighthouse CI budget should be introduced in Sprint 5 after image remediation.
 
@@ -498,35 +498,35 @@ Code-level issues affecting responsiveness:
 
 ### 13.1 Verified contrast failures (calculated from actual hex values)
 
-| Foreground / background | Ratio | Requirement | Result |
-|---|---|---|---|
-| `#00A9E9` primary text on `#FFFFFF` | **2.67:1** | 4.5:1 (normal) / 3:1 (large) | **Fails** |
-| White text on `#00A9E9` primary button | **2.67:1** | 4.5:1 | **Fails** |
-| `#10B981` accent on white | **2.54:1** | 4.5:1 | **Fails** |
-| `#EC4899` secondary on white | **3.53:1** | 4.5:1 | **Fails** |
-| White on `#EC4899` secondary | **3.53:1** | 4.5:1 | **Fails** |
-| `#4B5563` gray-600 on dark `#111827` | **2.35:1** | 4.5:1 | **Fails** |
-| `#374151` gray-700 on dark `#111827` | **1.72:1** | 4.5:1 | **Fails** |
+| Foreground / background                | Ratio      | Requirement                  | Result    |
+| -------------------------------------- | ---------- | ---------------------------- | --------- |
+| `#00A9E9` primary text on `#FFFFFF`    | **2.67:1** | 4.5:1 (normal) / 3:1 (large) | **Fails** |
+| White text on `#00A9E9` primary button | **2.67:1** | 4.5:1                        | **Fails** |
+| `#10B981` accent on white              | **2.54:1** | 4.5:1                        | **Fails** |
+| `#EC4899` secondary on white           | **3.53:1** | 4.5:1                        | **Fails** |
+| White on `#EC4899` secondary           | **3.53:1** | 4.5:1                        | **Fails** |
+| `#4B5563` gray-600 on dark `#111827`   | **2.35:1** | 4.5:1                        | **Fails** |
+| `#374151` gray-700 on dark `#111827`   | **1.72:1** | 4.5:1                        | **Fails** |
 
 Primary is used as text (`ServicesCard` titles, inline highlights) and as button background with white text. In dark mode, `text-gray-600/700` appears on `base-100` (#111827) in `SectionHeader`, `ServicesCard`, `CaseStudies` and job cards.
 
 ### 13.2 Confirmed source issues
 
-| Issue | File | Related |
-|---|---|---|
-| Modal has no `role="dialog"`, no `aria-modal`, no labelled title, no focus trap, no Escape handler, no focus return, no scroll lock | `modal/Modal.tsx` | P1-08 |
-| Mobile menu trigger is a `<div role="button" tabIndex={0}>` with no key handler, no `aria-expanded`/`aria-controls`, no accessible name | `Navbar.tsx:22-36` | P1-08 |
-| `SelectField` has no `<label>` and no `id`; placeholder is the only cue | `form/SelectField.tsx` | P1-08 |
-| Google Maps `<iframe>` has no `title` | `home/OfficeContacts.tsx:41` | P1-08 |
-| No skip-to-content link | `layout.tsx` | P1-08 |
-| FAQ button removes focus outline (`focus:outline-none`) without a visible replacement | `merchandising/FAQ.tsx:34` | P2-06 |
-| Gallery thumbnails/`role="button"` divs do not call `preventDefault()` on Space (page scrolls) and lack `aria-pressed` | `gallery/GalleryClient.tsx:74-88` | P2-06 |
-| Partner logo alt text is "Partner 1..9" | `UI/PartnerSlide.tsx:47` | P2-09 |
-| Theme toggle has no `aria-pressed`; emoji-only label is generic | `UI/ThemeToggle.tsx:21-29` | P2-06 |
-| Nav links lack `aria-current="page"` | `Navbar.tsx` | P2-05 |
-| No `prefers-reduced-motion` handling for ken-burns, autoplay, AOS or hover transforms | `globals.css`, sliders | P2-06 |
-| SVG attributes use invalid hyphenated props (`stroke-linecap`, etc.) → React warnings | `Navbar.tsx:30-32` | P2-05 |
-| Inputs hard-code `text-black`, breaking dark-mode readability | `form/InputField.tsx:39,48` | P1-04 |
+| Issue                                                                                                                                   | File                              | Related |
+| --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ------- |
+| Modal has no `role="dialog"`, no `aria-modal`, no labelled title, no focus trap, no Escape handler, no focus return, no scroll lock     | `modal/Modal.tsx`                 | P1-08   |
+| Mobile menu trigger is a `<div role="button" tabIndex={0}>` with no key handler, no `aria-expanded`/`aria-controls`, no accessible name | `Navbar.tsx:22-36`                | P1-08   |
+| `SelectField` has no `<label>` and no `id`; placeholder is the only cue                                                                 | `form/SelectField.tsx`            | P1-08   |
+| Google Maps `<iframe>` has no `title`                                                                                                   | `home/OfficeContacts.tsx:41`      | P1-08   |
+| No skip-to-content link                                                                                                                 | `layout.tsx`                      | P1-08   |
+| FAQ button removes focus outline (`focus:outline-none`) without a visible replacement                                                   | `merchandising/FAQ.tsx:34`        | P2-06   |
+| Gallery thumbnails/`role="button"` divs do not call `preventDefault()` on Space (page scrolls) and lack `aria-pressed`                  | `gallery/GalleryClient.tsx:74-88` | P2-06   |
+| Partner logo alt text is "Partner 1..9"                                                                                                 | `UI/PartnerSlide.tsx:47`          | P2-09   |
+| Theme toggle has no `aria-pressed`; emoji-only label is generic                                                                         | `UI/ThemeToggle.tsx:21-29`        | P2-06   |
+| Nav links lack `aria-current="page"`                                                                                                    | `Navbar.tsx`                      | P2-05   |
+| No `prefers-reduced-motion` handling for ken-burns, autoplay, AOS or hover transforms                                                   | `globals.css`, sliders            | P2-06   |
+| SVG attributes use invalid hyphenated props (`stroke-linecap`, etc.) → React warnings                                                   | `Navbar.tsx:30-32`                | P2-05   |
+| Inputs hard-code `text-black`, breaking dark-mode readability                                                                           | `form/InputField.tsx:39,48`       | P1-04   |
 
 ### 13.3 Potential risks requiring browser verification
 
@@ -541,21 +541,21 @@ Primary is used as text (`ServicesCard` titles, inline highlights) and as button
 
 ## 14. Security Audit
 
-| Area | Finding | Severity | Related |
-|---|---|---|---|
-| Secrets in client bundle | `next.config.ts` `env` exposes `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_SECURE`, `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_RECEIVER` to the browser. Next's `env` option is specifically for browser-available variables. | **P0** | P0-03 |
-| Server-only secrets | `EMAIL_PASS` is read in Route Handlers via `process.env`; the `env` block is unnecessary and dangerous. | P0 | P0-03 |
-| Hard-coded credentials | None found. Phone/email values are demo data, not credentials. | — | — |
-| Form validation | API routes accept arbitrary JSON with no schema, length limits or type checks. | P1 | P1-12 |
-| Email HTML injection | User values are interpolated directly into HTML email templates (`fullName`, `message`, etc.), enabling markup injection into the recipient's mail client. | P1 | P1-12 |
-| Rate limiting / abuse | No rate limiting, captcha, honeypot or origin checks; EmailJS public key is abusable by design. | P1 | P1-12 |
-| CSRF | Not applicable to the unused JSON handlers, but no origin checks either. | P2 | P1-12 |
-| Unsafe HTML | `dangerouslySetInnerHTML` is used only for a static theme script and `JSON.stringify(jsonLd)` — no user input. Acceptable. | Pass | — |
-| External URLs | Google Maps embed, generic social links, WhatsApp. No `sandbox` on iframe; `referrerPolicy` set. | P2 | P2-12 |
-| Dependency security | Next 15.0.3 predates multiple 15.x security patches. Static export reduces exposure but the shipped pack should be patched. | P1 | §5 |
-| Privacy | Contact/quote forms collect name, email, phone, WhatsApp, LinkedIn and message, but there is no privacy policy page or consent notice. | P1 | P0-05 |
-| Headers | Static export; no CSP, HSTS, X-Content-Type-Options or Referrer-Policy defined in the repo (host-dependent). | P2 | P2-12 |
-| Client storage | Theme in `localStorage` only. No sensitive data. | Pass | — |
+| Area                     | Finding                                                                                                                                                                                                      | Severity | Related |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ------- |
+| Secrets in client bundle | `next.config.ts` `env` exposes `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_SECURE`, `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_RECEIVER` to the browser. Next's `env` option is specifically for browser-available variables. | **P0**   | P0-03   |
+| Server-only secrets      | `EMAIL_PASS` is read in Route Handlers via `process.env`; the `env` block is unnecessary and dangerous.                                                                                                      | P0       | P0-03   |
+| Hard-coded credentials   | None found. Phone/email values are demo data, not credentials.                                                                                                                                               | —        | —       |
+| Form validation          | API routes accept arbitrary JSON with no schema, length limits or type checks.                                                                                                                               | P1       | P1-12   |
+| Email HTML injection     | User values are interpolated directly into HTML email templates (`fullName`, `message`, etc.), enabling markup injection into the recipient's mail client.                                                   | P1       | P1-12   |
+| Rate limiting / abuse    | No rate limiting, captcha, honeypot or origin checks; EmailJS public key is abusable by design.                                                                                                              | P1       | P1-12   |
+| CSRF                     | Not applicable to the unused JSON handlers, but no origin checks either.                                                                                                                                     | P2       | P1-12   |
+| Unsafe HTML              | `dangerouslySetInnerHTML` is used only for a static theme script and `JSON.stringify(jsonLd)` — no user input. Acceptable.                                                                                   | Pass     | —       |
+| External URLs            | Google Maps embed, generic social links, WhatsApp. No `sandbox` on iframe; `referrerPolicy` set.                                                                                                             | P2       | P2-12   |
+| Dependency security      | Next 15.0.3 predates multiple 15.x security patches. Static export reduces exposure but the shipped pack should be patched.                                                                                  | P1       | §5      |
+| Privacy                  | Contact/quote forms collect name, email, phone, WhatsApp, LinkedIn and message, but there is no privacy policy page or consent notice.                                                                       | P1       | P0-05   |
+| Headers                  | Static export; no CSP, HSTS, X-Content-Type-Options or Referrer-Policy defined in the repo (host-dependent).                                                                                                 | P2       | P2-12   |
+| Client storage           | Theme in `localStorage` only. No sensitive data.                                                                                                                                                             | Pass     | —       |
 
 **Immediate action:** remove the `env` block from `next.config.ts`, rename any client-visible EmailJS keys with `NEXT_PUBLIC_` only where genuinely public, keep SMTP credentials server-side only, and rotate any credentials that were ever present in deployed builds.
 
@@ -567,18 +567,18 @@ Primary is used as text (`ServicesCard` titles, inline highlights) and as button
 
 ### 15.1 Verified asset findings
 
-| Asset group | Files | Verification | License status | Risk |
-|---|---|---|---|---|
-| "Certifications" | `src/assets/image/ST&A Document/*.jpg` (4) | **Visually inspected.** `ERC.jpg` is a photograph of a page of the **US Constitution/Articles of Confederation**. `Department of textile.jpg` is an **Australian Military Forces Certificate of Discharge (1945)**. `Fire License.jpg` and `NCCI.jpg` are **early-20th-century Russian railway documents**. None is a textile certification or fire license. | Unknown archival scans; almost certainly not the author's. | **P0** — misleading claims + copyright |
-| Client logos | `src/assets/image/client/1..9.jpg` | Inspected `1.jpg` ("FRIENDS — SLOGAN HERE") and `2.jpg` ("HUB LOGO — TAGLINE GOES HERE"). These are generic logo templates, not client brands. | Unknown; likely stock logo templates. | **P0/P1** — trademark/licensing |
-| Team portraits | `src/assets/image/team/1..4.jpg` | Inspected `1.jpg`: professional stock-style portrait of a real person. | No model release or license record. | **P1** |
-| Testimonial/culture portraits | `src/assets/image/1.jpg` | Same person repeated for three different testimonial identities ("Fatima", "Rahul", "Anika"). | Unknown; fabricated testimonials. | **P1** |
-| Product photos | `src/assets/image/product/**` (13) | Not individually verified. Multi-megapixel commercial-looking product shots. | Unknown. | **P1** |
-| Hero/banner photos | `src/assets/image/banner/*` (7) | Not individually verified. | Unknown. `docs/index.html` claims "Images from Unsplash" but no source/license list exists. | **P1** |
-| Preview screenshots | `public/screenshots/*` | Generated from the demo; 8 MB JPG. | Author-owned if it depicts only licensed assets; currently depicts the unlicensed logos/photos. | **P1** |
-| Icons | `react-icons` | Package dependencies; license varies by icon set (Font Awesome, Bootstrap Icons, etc.). | Must be attributed/verified per set. | **P2** |
-| Fonts | Google Fonts (Rubik, Montserrat, Playfair Display); Geist files | Google Fonts are generally OFL/Apache, but keep the license notices. | Likely OK; record versions/licenses. | **P3** |
-| Demo company info | "Sarkar Textiles", real-looking phone/email, "since 2023", job ads, certifications | Fictional/template content. Phone `+880 1878655537` and email `rhshuvo121@gmail.com` look real. | Misleading if published as a real company. | **P1** |
+| Asset group                   | Files                                                                              | Verification                                                                                                                                                                                                                                                                                                                                                 | License status                                                                                  | Risk                                   |
+| ----------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | -------------------------------------- |
+| "Certifications"              | `src/assets/image/ST&A Document/*.jpg` (4)                                         | **Visually inspected.** `ERC.jpg` is a photograph of a page of the **US Constitution/Articles of Confederation**. `Department of textile.jpg` is an **Australian Military Forces Certificate of Discharge (1945)**. `Fire License.jpg` and `NCCI.jpg` are **early-20th-century Russian railway documents**. None is a textile certification or fire license. | Unknown archival scans; almost certainly not the author's.                                      | **P0** — misleading claims + copyright |
+| Client logos                  | `src/assets/image/client/1..9.jpg`                                                 | Inspected `1.jpg` ("FRIENDS — SLOGAN HERE") and `2.jpg` ("HUB LOGO — TAGLINE GOES HERE"). These are generic logo templates, not client brands.                                                                                                                                                                                                               | Unknown; likely stock logo templates.                                                           | **P0/P1** — trademark/licensing        |
+| Team portraits                | `src/assets/image/team/1..4.jpg`                                                   | Inspected `1.jpg`: professional stock-style portrait of a real person.                                                                                                                                                                                                                                                                                       | No model release or license record.                                                             | **P1**                                 |
+| Testimonial/culture portraits | `src/assets/image/1.jpg`                                                           | Same person repeated for three different testimonial identities ("Fatima", "Rahul", "Anika").                                                                                                                                                                                                                                                                | Unknown; fabricated testimonials.                                                               | **P1**                                 |
+| Product photos                | `src/assets/image/product/**` (13)                                                 | Not individually verified. Multi-megapixel commercial-looking product shots.                                                                                                                                                                                                                                                                                 | Unknown.                                                                                        | **P1**                                 |
+| Hero/banner photos            | `src/assets/image/banner/*` (7)                                                    | Not individually verified.                                                                                                                                                                                                                                                                                                                                   | Unknown. `docs/index.html` claims "Images from Unsplash" but no source/license list exists.     | **P1**                                 |
+| Preview screenshots           | `public/screenshots/*`                                                             | Generated from the demo; 8 MB JPG.                                                                                                                                                                                                                                                                                                                           | Author-owned if it depicts only licensed assets; currently depicts the unlicensed logos/photos. | **P1**                                 |
+| Icons                         | `react-icons`                                                                      | Package dependencies; license varies by icon set (Font Awesome, Bootstrap Icons, etc.).                                                                                                                                                                                                                                                                      | Must be attributed/verified per set.                                                            | **P2**                                 |
+| Fonts                         | Google Fonts (Rubik, Montserrat, Playfair Display); Geist files                    | Google Fonts are generally OFL/Apache, but keep the license notices.                                                                                                                                                                                                                                                                                         | Likely OK; record versions/licenses.                                                            | **P3**                                 |
+| Demo company info             | "Sarkar Textiles", real-looking phone/email, "since 2023", job ads, certifications | Fictional/template content. Phone `+880 1878655537` and email `rhshuvo121@gmail.com` look real.                                                                                                                                                                                                                                                              | Misleading if published as a real company.                                                      | **P1**                                 |
 
 ### 15.2 Concrete licensing actions
 
@@ -596,17 +596,17 @@ Primary is used as text (`ServicesCard` titles, inline highlights) and as button
 
 ### 16.1 README.md
 
-| Issue | Evidence | Impact |
-|---|---|---|
-| First ~160 lines entirely commented out | `README.md:1-162` | Buyers see a half-broken document |
-| Wrong folder structure | Mentions `app/components/`, `app/(sections)/`, `app/head.tsx`, `/data/` — none exist | Buyers cannot customize |
-| Wrong config filenames | Says `next.config.mjs`, `postcss.config.js`; actual files are `.ts` and `.mjs` | Confusion |
-| Unlisted dependencies | Claims Framer Motion and Lucide React are used; neither is installed | Inaccurate |
-| Deployment contradiction | Says `npm run start` and Node/SSR hosting while `output: "export"` | Broken instructions |
-| Missing env setup | No `.env.example`, no EmailJS/SMTP variable names | Forms cannot be configured |
-| Authentication of completeness | Claims "SEO-friendly with `head.tsx`" and "custom 404" | Partly false |
-| Version mismatch | Docs say `v1.0.0`; `package.json` says `0.1.0`; dates differ (2024 vs 2025) | Release confusion |
-| No licensing section for assets | Only a generic resale restriction | Marketplace non-compliance |
+| Issue                                   | Evidence                                                                             | Impact                            |
+| --------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------- |
+| First ~160 lines entirely commented out | `README.md:1-162`                                                                    | Buyers see a half-broken document |
+| Wrong folder structure                  | Mentions `app/components/`, `app/(sections)/`, `app/head.tsx`, `/data/` — none exist | Buyers cannot customize           |
+| Wrong config filenames                  | Says `next.config.mjs`, `postcss.config.js`; actual files are `.ts` and `.mjs`       | Confusion                         |
+| Unlisted dependencies                   | Claims Framer Motion and Lucide React are used; neither is installed                 | Inaccurate                        |
+| Deployment contradiction                | Says `npm run start` and Node/SSR hosting while `output: "export"`                   | Broken instructions               |
+| Missing env setup                       | No `.env.example`, no EmailJS/SMTP variable names                                    | Forms cannot be configured        |
+| Authentication of completeness          | Claims "SEO-friendly with `head.tsx`" and "custom 404"                               | Partly false                      |
+| Version mismatch                        | Docs say `v1.0.0`; `package.json` says `0.1.0`; dates differ (2024 vs 2025)          | Release confusion                 |
+| No licensing section for assets         | Only a generic resale restriction                                                    | Marketplace non-compliance        |
 
 ### 16.2 docs/index.html
 
@@ -638,25 +638,25 @@ A ~40-line HTML stub that:
 
 > Requirement type is classified as **Official** (published Envato/ThemeForest requirements or review criteria; verify current wording at submission time) or **Recommended** (this audit's engineering/commercial recommendation). Approval is never guaranteed.
 
-| Requirement | Type | Status | Evidence |
-|---|---|---|---|
-| Complete, functional item with no broken links or placeholder actions | Official | **Fail** | Dead anchors, `href="#"`, empty blog, 404 pages |
-| All pages/features shown in preview are included | Official | **Fail** | Products/Services/Blog/Privacy missing |
-| Licensed assets and permissions for images, logos, fonts, icons | Official | **Fail** | Historical documents, "SLOGAN HERE" logos, stock portraits, no register |
-| Documentation included and accurate | Official | **Fail** | README partly commented out; docs stub describes Pages Router |
-| Item support policy | Official | **Fail** | No support policy file; README section only |
-| Changelog | Official | **Fail** | No CHANGELOG; version mismatch |
-| Responsive design and browser compatibility | Official | **Unverified/Partial** | Code-level risks; no browser matrix |
-| Code quality and maintainability | Official | **Fail** | Broken lint, dead code, static/client mix |
-| Preview images and item description | Official | **Partial** | Screenshots exist but 8 MB and depict unlicensed assets |
-| No PHP/remote dependency for core features | Official | **Fail** | Forms require EmailJS credentials; no working default |
-| Original, non-infringing content | Official | **Fail** | Certificates/logos/portraits |
-| Config-driven buyer customization | Recommended | **Fail** | Hard-coded brand across files |
-| Accessibility (WCAG 2.1 AA intent) | Recommended | **Fail** | Contrast, modal, nav, motion |
-| Core Web Vitals discipline | Recommended | **High risk** | 16.2 MB homepage images |
-| Automated tests / CI | Recommended | **Fail** | None |
-| Security headers / secret hygiene | Recommended | **Fail** | SMTP secret exposure |
-| Clean ZIP with `template/`, `documentation/`, `license/` | Recommended (packaging convention) | **Fail** | No packaging, no license folder |
+| Requirement                                                           | Type                               | Status                 | Evidence                                                                |
+| --------------------------------------------------------------------- | ---------------------------------- | ---------------------- | ----------------------------------------------------------------------- |
+| Complete, functional item with no broken links or placeholder actions | Official                           | **Fail**               | Dead anchors, `href="#"`, empty blog, 404 pages                         |
+| All pages/features shown in preview are included                      | Official                           | **Fail**               | Products/Services/Blog/Privacy missing                                  |
+| Licensed assets and permissions for images, logos, fonts, icons       | Official                           | **Fail**               | Historical documents, "SLOGAN HERE" logos, stock portraits, no register |
+| Documentation included and accurate                                   | Official                           | **Fail**               | README partly commented out; docs stub describes Pages Router           |
+| Item support policy                                                   | Official                           | **Fail**               | No support policy file; README section only                             |
+| Changelog                                                             | Official                           | **Fail**               | No CHANGELOG; version mismatch                                          |
+| Responsive design and browser compatibility                           | Official                           | **Unverified/Partial** | Code-level risks; no browser matrix                                     |
+| Code quality and maintainability                                      | Official                           | **Fail**               | Broken lint, dead code, static/client mix                               |
+| Preview images and item description                                   | Official                           | **Partial**            | Screenshots exist but 8 MB and depict unlicensed assets                 |
+| No PHP/remote dependency for core features                            | Official                           | **Fail**               | Forms require EmailJS credentials; no working default                   |
+| Original, non-infringing content                                      | Official                           | **Fail**               | Certificates/logos/portraits                                            |
+| Config-driven buyer customization                                     | Recommended                        | **Fail**               | Hard-coded brand across files                                           |
+| Accessibility (WCAG 2.1 AA intent)                                    | Recommended                        | **Fail**               | Contrast, modal, nav, motion                                            |
+| Core Web Vitals discipline                                            | Recommended                        | **High risk**          | 16.2 MB homepage images                                                 |
+| Automated tests / CI                                                  | Recommended                        | **Fail**               | None                                                                    |
+| Security headers / secret hygiene                                     | Recommended                        | **Fail**               | SMTP secret exposure                                                    |
+| Clean ZIP with `template/`, `documentation/`, `license/`              | Recommended (packaging convention) | **Fail**               | No packaging, no license folder                                         |
 
 **Assessment:** the item is **not submission-ready**. The highest-risk rejection causes are the non-functional forms, missing pages, inaccurate documentation, and unlicensed/misleading assets — not the visual design.
 
@@ -665,6 +665,7 @@ A ~40-line HTML stub that:
 ## 18. Critical Issues (P0)
 
 ### P0-01 — Static export conflicts with POST Route Handlers
+
 - **Severity:** P0 — Critical blocker
 - **Files:** `next.config.ts:4`, `src/app/api/contact/route.ts`, `src/app/api/quote/route.ts`
 - **Current problem:** The project sets `output: "export"` while shipping two POST Route Handlers. Next.js static export does not support runtime POST Route Handlers. Neither handler is called by any component, so they add risk without value.
@@ -673,6 +674,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** A clean clone builds successfully; no Route Handlers exist in the static-export build; `dist/out` contains all pages; README deployment instructions match the chosen model.
 
 ### P0-02 — ESLint toolchain cannot run; build lint step fails
+
 - **Severity:** P0 — Critical blocker
 - **Files:** `package.json`, `package-lock.json`, `.eslintrc.json`, `eslint.config.mts`
 - **Current problem:** `.eslintrc.json` extends `next/core-web-vitals`/`next/typescript`, but `eslint-config-next` is not installed. `eslint.config.mts` imports `typescript-eslint` and `eslint-plugin-react`, also not installed, and uses an invalid `plugins: { js }` / `extends` composition. Two configs coexist.
@@ -681,6 +683,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** `npm ci`, `npm run lint` and `npm run typecheck` pass with zero errors from a clean clone; one ESLint config exists; `next build` completes its lint phase.
 
 ### P0-03 — SMTP credentials are exposed to the browser
+
 - **Severity:** P0 — Critical security
 - **Files:** `next.config.ts:10-17`
 - **Current problem:** The `env` block forwards `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_SECURE`, `EMAIL_USER`, `EMAIL_PASS` and `EMAIL_RECEIVER` to the client. Next's `env` config is for browser-available values.
@@ -689,6 +692,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Built client JS contains no SMTP/secret values; a grep for `EMAIL_PASS` in `.next/static` or `out/` returns nothing; `.env.example` lists only intended public keys.
 
 ### P0-04 — "Certifications" are unrelated historical documents
+
 - **Severity:** P0 — Legal/claims blocker
 - **Files:** `src/db/data.tsx:395-412`, `src/assets/image/ST&A Document/*.jpg`
 - **Current problem:** Visually verified: `ERC.jpg` is a US Constitution page; `Department of textile.jpg` is a 1945 Australian military discharge; `Fire License.jpg` and `NCCI.jpg` are Russian railway documents. The About page presents them as company certifications.
@@ -697,6 +701,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** No `ST&A Document` files shipped; no claim of certification uses a non-certificate image; each demo certificate is labelled "Sample" and has a license record.
 
 ### P0-05 — Required pages missing; blog routes are empty and misnamed
+
 - **Severity:** P0 — Completeness blocker
 - **Files:** `src/app/blog/index.tsx`, `src/app/blog/[slug].tsx`, `src/db/data.tsx`, routes
 - **Current problem:** Both blog files are **0 bytes** and are not App Router routes (`index.tsx`/`[slug].tsx` instead of `page.tsx`). Live `/blog/` returns 404. Services, Service Details, Products, Product Details, Manufacturing Process, Sustainability, Quality Control, Certifications and Privacy Policy have no routes.
@@ -705,6 +710,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** All 18 required pages return 200; every nav/footer link resolves; no 0-byte route files; sitemap lists every route.
 
 ### P0-06 — Contact and quote forms do not work out of the box
+
 - **Severity:** P0 — Functional blocker
 - **Files:** `src/components/Modules/contact/ContactForm.tsx`, `src/components/Modules/merchandising/RequestAQuote.tsx`, `src/app/layout.tsx`, project root
 - **Current problem:** The live JS bundle contains literal `process.env.NEXT_PUBLIC_EMAILJS_*` references, i.e. the values were undefined at build time, so `emailjs.sendForm` throws "user ID is required". There is no `.env.example`, no documentation of the six EmailJS variables, and `react-toastify` CSS is never imported (verified absent from the live CSS), so success/error messages are unstyled/invisible. `isSubmitting` also never becomes useful because the EmailJS promise rejects immediately.
@@ -713,6 +719,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** With documented keys, both forms deliver a test email; without keys, the UI shows a clear setup notice rather than an unhandled failure; toasts are styled; `.env.example` is committed (`!.env.example` in `.gitignore`).
 
 ### P0-07 — Unlicensed/placeholder brand assets and no license register
+
 - **Severity:** P0 — Legal blocker
 - **Files:** `src/assets/image/client/*.jpg`, `src/assets/image/team/*.jpg`, `src/assets/image/1.jpg`, `public/screenshots/*`
 - **Current problem:** Client logos are generic logo templates with "SLOGAN HERE"/"TAGLINE GOES HERE"; team photos are stock portraits of real people reused for different identities; no license, source or model-release records exist.
@@ -725,6 +732,7 @@ A ~40-line HTML stub that:
 ## 19. High Priority Issues (P1)
 
 ### P1-01 — AOS is initialized only on the homepage
+
 - **Severity:** P1
 - **Files:** `src/app/page.tsx:17`, `src/components/UI/AOSComponent.tsx`, all components using `data-aos`
 - **Current problem:** `AOS.init()` runs only when `<AOSComponent />` mounts on `/`. Every other page uses `data-aos` attributes but never initializes AOS. Once the AOS CSS is loaded by visiting the homepage, subsequent client-side navigation to pages with `[data-aos]` elements can leave them at `opacity: 0` because AOS is not observing newly mounted nodes.
@@ -733,6 +741,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Navigate home → about → career → gallery via client links; every section is visible without resize/refresh; reduced-motion users see no entrance animations.
 
 ### P1-02 — Dead anchors, dead buttons and non-clickable cards
+
 - **Severity:** P1
 - **Files:** `src/components/Modules/home/Banner.tsx:48`, `src/components/Modules/contact/ContactHero.tsx:14`, `src/components/Modules/about/AboutBanner.tsx:20`, `src/components/Modules/career/JobOpenings.tsx:37`, `src/components/Modules/home/ProductCategory.tsx`, `src/components/UI/ProductCategoriesCard.tsx`
 - **Current problem:** `#services`, `#contact-form` and `#valuesCommitment` targets do not exist (verified in source and live HTML); "Apply Now" is `href="#"`; product/service cards look clickable but have no link or handler.
@@ -741,6 +750,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** A link crawler reports zero dead internal links/anchors; every element with `cursor-pointer` performs an action; Job "Apply Now" opens a documented application flow.
 
 ### P1-03 — Homepage contains three `<h1>` elements
+
 - **Severity:** P1
 - **Files:** `src/components/Modules/home/Banner.tsx:31-56`, `src/components/UI/BannerSection.tsx:42-49`
 - **Current problem:** `BannerSection` always renders `<h1>`, and the Swiper renders all three slides, so the live homepage has 3 H1s (verified).
@@ -749,6 +759,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Live homepage HTML contains exactly one `<h1>`; heading order descends without skipped levels.
 
 ### P1-04 — Dark mode is broken and text contrast fails WCAG AA
+
 - **Severity:** P1
 - **Files:** `tailwind.config.ts`, `src/app/globals.css`, `src/components/UI/ThemeToggle.tsx`, `src/components/form/InputField.tsx`, `SectionHeader.tsx`, `ServicesCard.tsx`, `CaseStudies.tsx`, `FAQ.tsx`
 - **Current problem:** No `dark:` variants exist. Hard-coded `text-gray-600/700`, `bg-white`, `text-black` and static brand hex values do not respond to `data-theme="dark"`; `darkMode: "class"` is unused. Calculated contrast: primary/white 2.67:1, accent/white 2.54:1, secondary/white 3.53:1, gray-700 on dark 1.72:1. Inputs become black text on a dark field.
@@ -757,6 +768,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** All body/button text meets 4.5:1 (large text 3:1) in both themes; form fields readable in both; no hard-coded gray/black/white in components; visual regression snapshots for light/dark.
 
 ### P1-05 — Images are unoptimized multi-megapixel originals
+
 - **Severity:** P1
 - **Files:** `next.config.ts:6-8`, `src/assets/image/**`, `BannerSection.tsx`, `Capabilities.tsx`, `Culture.tsx`
 - **Current problem:** `images.unoptimized: true` serves originals (up to 7990×5327) to 200–400 px cards; the homepage transfers **16.2 MB** of images (measured). Multiple images are marked `priority`; only one has `sizes`.
@@ -765,6 +777,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Homepage image payload < 2.5 MB on first load (target, own budget); no source image exceeds 2560 px on the long edge; exactly one prioritized LCP image; `sizes` on all responsive images; visual quality acceptable at 2× DPR.
 
 ### P1-06 — SEO baseline is incomplete and OG assets 404
+
 - **Severity:** P1
 - **Files:** `src/app/layout.tsx:26-64`, `src/app/gallery/[slug]/page.tsx`, all page metadata
 - **Current problem:** No `metadataBase`; `/og-image.png` and `/apple-touch-icon.png` do not exist (live 404); no canonical URLs; gallery detail pages inherit the root title/description (verified); JSON-LD has wrong phone, `info@demo.com`, missing logo, placeholder Facebook; duplicate viewport meta.
@@ -773,6 +786,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Every route has a unique title/description/canonical; OG image returns 200 and renders; Rich Results Test passes for Organization/WebSite/Breadcrumb; one viewport meta per page.
 
 ### P1-07 — No sitemap or robots.txt
+
 - **Severity:** P1
 - **Files:** project root / `public/`
 - **Current problem:** `/sitemap.xml` and `/robots.txt` both return 404 (verified).
@@ -781,6 +795,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Both URLs return 200 in the export; sitemap contains every indexable route once; robots references the sitemap and allows indexing (except optional staging).
 
 ### P1-08 — Modal, mobile navigation and form labelling are inaccessible
+
 - **Severity:** P1
 - **Files:** `src/components/modal/Modal.tsx`, `src/components/UI/Navbar.tsx`, `src/components/form/SelectField.tsx`, `src/components/Modules/home/OfficeContacts.tsx`, `src/app/layout.tsx`
 - **Current problem:** Modal lacks dialog semantics, focus trap, Escape, focus return and scroll lock. Mobile menu trigger is a div with no keyboard handler or `aria-expanded`, and the menu stays open after navigation. Select has no label. Google Maps iframe has no title. No skip link.
@@ -789,6 +804,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Modal is fully keyboard operable and focus returns to the trigger; menu opens/closes with Enter/Space/Escape and reports state; every select has a label; axe reports no critical/serious issues on these components.
 
 ### P1-09 — Documentation is inaccurate and internally contradictory
+
 - **Severity:** P1
 - **Files:** `README.md`, `docs/index.html`
 - **Current problem:** README's first 162 lines are commented out; it documents non-existent folders/files, claims Framer Motion/Lucide, recommends `npm start` with static export, omits env setup, and conflicts with `docs/index.html`, which describes a Pages Router.
@@ -797,6 +813,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** A new user can clone → install → configure → build → deploy using only the docs; every path/command in the docs exists; no commented-out documentation blocks.
 
 ### P1-10 — Brand and contact configuration is hard-coded and inconsistent
+
 - **Severity:** P1
 - **Files:** `src/app/layout.tsx`, `src/components/UI/Navbar.tsx`, `Footer.tsx`, `src/db/data.tsx`, `globals.css`
 - **Current problem:** Names "Textiles", "Textiles & Apparel" and "Sarkar Textiles" coexist; phone numbers differ (`+880187865537`, `+880 1878655537`); emails differ (`info@demo.com`, `rhshuvo121@gmail.com`); WhatsApp numbers differ (`8801111111111` vs `8801878655537`); social links point to platform homepages; author credit is hard-coded.
@@ -805,6 +822,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Changing one config file updates brand, contact, footer, JSON-LD and metadata; a repository-wide grep finds no hard-coded brand/contact values outside config/content.
 
 ### P1-11 — Demo content is stale, duplicated or contradictory
+
 - **Severity:** P1
 - **Files:** `src/db/data.tsx`
 - **Current problem:** Job deadlines are May 2025; team has two CEOs and duplicate roles; bios mention "Aminul"/"Farzana" who are not in the list; the same product and case study appear twice; the same portrait is used for three testimonial names; contact phone is duplicated.
@@ -813,6 +831,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** No duplicate entities; no past-dated openings; names/bios/photos align; no duplicate phone entries; demo data is clearly labelled.
 
 ### P1-12 — Form/API handling lacks validation, rate limiting and safe email rendering
+
 - **Severity:** P1
 - **Files:** `src/app/api/contact/route.ts`, `src/app/api/quote/route.ts`, `ContactForm.tsx`, `RequestAQuote.tsx`
 - **Current problem:** API handlers accept unvalidated JSON; user values are interpolated into HTML emails; no rate limit/honeypot/captcha; client email regex `/^\S+@\S+$/` is weak; errors only `console.error`; API routes are unused.
@@ -821,6 +840,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Invalid payloads return 400 with field errors; email content is escaped; repeated submissions are throttled; forms show inline success/error states; no unhandled promise rejections.
 
 ### P1-13 — Dependency and client-bundle hygiene
+
 - **Severity:** P1
 - **Files:** `package.json`, `src/db/data.tsx`, `src/components/UI/Navbar.tsx`, `Footer.tsx`, 31 `"use client"` files
 - **Current problem:** `emailjs-com` is deprecated and `@emailjs/browser` duplicates it; `zod`, `@hookform/resolvers`, `dotenv`, `react-star-ratings` are unused; `nodemailer` exists only for dead routes. A 763-line `data.tsx` with JSX icons and all image imports is pulled into client components via `navLinks`.
@@ -829,6 +849,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** `npm ls` shows no extraneous/deprecated direct dependencies; client graph does not include product/team image modules for the navbar; `"use client"` only on components with interactivity.
 
 ### P1-14 — No loading/error states, no tests and no CI
+
 - **Severity:** P1
 - **Files:** project-wide
 - **Current problem:** No `loading.tsx`, `error.tsx`, global error boundary, tests or GitHub Actions. Unknown gallery slugs render a paragraph, not `notFound()`. No automated link, a11y or asset checks.
@@ -841,6 +862,7 @@ A ~40-line HTML stub that:
 ## 20. Medium Priority Issues (P2)
 
 ### P2-01 — Tailwind/daisyUI theme configuration is inconsistent
+
 - **Severity:** P2
 - **Files:** `tailwind.config.ts:41-105`, `src/app/globals.css`
 - **Current problem:** `darkMode: "class"` is unused (theme is set via `data-theme`); static `colors.primary/secondary/accent` override daisyUI tokens, so dark-theme values never apply; `lightBg`, `lightText`, `darkBg`, `darkText` are not valid daisyUI theme keys; content includes non-existent `./src/pages`.
@@ -849,6 +871,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Changing a token updates both themes consistently; no invalid theme keys; build emits no unknown-content warnings; dark theme brand colors match config.
 
 ### P2-02 — Dead CSS and undefined animation utilities
+
 - **Severity:** P2
 - **Files:** `src/app/globals.css`, `CertificationsSection.tsx:20`, `Capabilities.tsx:39-57`, `BannerSection.tsx:43`, `CTA.tsx:13-14`
 - **Current problem:** `@keyframes kenBurns` is declared twice; `bg-grid-pattern`, `animate-fadeIn`, `animate-fade-in`, `animate-slide-up` and `animate-[float...]` are not defined; preloader CSS is unused.
@@ -857,6 +880,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** No duplicate keyframes; every animation/utility class used in JSX exists; unused preloader styles removed.
 
 ### P2-03 — Font loading is heavy and inconsistent
+
 - **Severity:** P2
 - **Files:** `src/app/layout.tsx:4-23`, `src/app/fonts/*`, `globals.css`
 - **Current problem:** Three Google families with 9 weights; unused Geist files; body does not set `font-rubik`/`font-montserrat`, so default UI text uses the system font.
@@ -865,6 +889,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Font payload ≤ 2 families/6 weights; body uses the brand font; no unused font files.
 
 ### P2-04 — Visual inconsistency and interaction-affordance debt
+
 - **Severity:** P2
 - **Files:** `PolymorphicButton.tsx`, `SectionHeader.tsx`, section components
 - **Current problem:** Two button systems; outline variant invisible on light backgrounds; off-brand gradient; cards with hover lift but no action; inconsistent heading typography and section spacing; image aspect ratios vary.
@@ -873,6 +898,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** All CTAs use one Button API; no invisible variant on any background; headings/padding follow tokens; cards without links have no pointer/hover affordance.
 
 ### P2-05 — Navbar markup and state handling
+
 - **Severity:** P2
 - **Files:** `src/components/UI/Navbar.tsx`
 - **Current problem:** SVG props are hyphenated (`stroke-linecap`, `stroke-linejoin`, `stroke-width`) causing React warnings; mobile trigger is a div; no `aria-current`; no `aria-expanded`; menu does not close on route change; no active-state announcement.
@@ -881,6 +907,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** No React attribute warnings; menu state announced; active link marked; menu closes after navigation and Escape.
 
 ### P2-06 — Remaining accessibility details
+
 - **Severity:** P2
 - **Files:** `FAQ.tsx`, `GalleryClient.tsx`, `ThemeToggle.tsx`, `globals.css`
 - **Current problem:** `focus:outline-none` without replacement; Space key scrolls on gallery thumbnails; no `aria-pressed` on theme toggle; no reduced-motion media query; autoplay sliders cannot be paused.
@@ -889,6 +916,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Keyboard-only pass; `prefers-reduced-motion` disables transforms/autoplay; focus always visible.
 
 ### P2-07 — Page metadata quality
+
 - **Severity:** P2
 - **Files:** all `page.tsx` metadata blocks
 - **Current problem:** Inconsistent title suffixes; two unique descriptions reused across 7 pages; no per-page OG/Twitter; `viewport` exported inside `metadata` (deprecated in Next 15); duplicate viewport meta in output.
@@ -897,6 +925,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Unique metadata per page; one viewport meta; no Next metadata warnings.
 
 ### P2-08 — Dead components, unused assets and package bloat
+
 - **Severity:** P2
 - **Files:** `components/UI/Loading.tsx`, `ServicesCard.tsx`, `Modules/contact/CallUs.tsx`, `UI/SectionTitle.tsx`, `utils/slugify.ts`, `src/assets/image/product/*.zip`, `src/assets/image/banner/investor-relations.jpg`, `src/app/fonts/*`, `public/screenshots/*`, `public/favicon.ico`
 - **Current problem:** Unused components/utils/assets; 280 KB ZIP; 8 MB preview screenshot; 168 KB favicon; unused fonts.
@@ -905,6 +934,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** No unreferenced source files; favicon < 20 KB; preview image < 1 MB; no archives inside `src/assets`.
 
 ### P2-09 — Alt text quality and demo labelling
+
 - **Severity:** P2
 - **Files:** `PartnerSlide.tsx:47`, `CompanyOverview.tsx:46`, `BannerSection.tsx:26`
 - **Current problem:** Partner logos use "Partner 1"; generic "Textile manufacturing process step N"; banner alt mirrors the heading rather than describing the image.
@@ -913,6 +943,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Alt text is meaningful and non-duplicative; decorative images are empty-alt.
 
 ### P2-10 — Package metadata and repository hygiene
+
 - **Severity:** P2
 - **Files:** `package.json`, `.gitignore`
 - **Current problem:** Version `0.1.0` vs docs `v1.0.0`; no `engines`/`packageManager`; no `typecheck` script; `.env*` also ignores `.env.example`; Prettier script without dependency; git history has messages like "FACT:login button".
@@ -921,6 +952,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** `package.json` metadata matches docs; `npm ci` works on declared Node; `.env.example` is tracked; `npm run format` works.
 
 ### P2-11 — Missing legal/support files and hard-coded author credit
+
 - **Severity:** P2
 - **Files:** root, `Footer.tsx`, `globals.css:1-10`
 - **Current problem:** No `LICENSE`, `CHANGELOG.md`, support policy or asset license file; footer says "Designed By Ripon"; CSS header asserts a ThemeForest license without a license text.
@@ -929,6 +961,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** All four files exist and are accurate; credit can be disabled without code edits.
 
 ### P2-12 — No security headers or privacy handling
+
 - **Severity:** P2
 - **Files:** project/host config, `ContactForm.tsx`, `RequestAQuote.tsx`
 - **Current problem:** No CSP/HSTS/X-Content-Type-Options/Referrer-Policy; Google Maps third-party embed; forms collect personal data without a privacy notice or policy page.
@@ -937,6 +970,7 @@ A ~40-line HTML stub that:
 - **Acceptance criteria:** Security headers verified on the demo; privacy page exists; forms link to it and state data usage.
 
 ### P2-13 — Information architecture and URL naming
+
 - **Severity:** P2
 - **Files:** `src/db/data.tsx:190-198`, routes
 - **Current problem:** Navigation omits Products/Blog; `/merchandising` doubles as Services; `/customers` doubles as Clients & Partners; footer repeats the same links; no breadcrumbs; `SectionTitle` (with breadcrumbs) is unused.
@@ -949,6 +983,7 @@ A ~40-line HTML stub that:
 ## 21. Low Priority Issues (P3)
 
 ### P3-01 — Minimal 404 page
+
 - **Severity:** P3
 - **Files:** `src/app/not-found.tsx`
 - **Problem:** Plain red heading, no navigation, no branding, no metadata.
@@ -957,6 +992,7 @@ A ~40-line HTML stub that:
 - **Acceptance:** 404 renders branded page with working links; returns 404 status.
 
 ### P3-02 — Icon and manifest assets
+
 - **Severity:** P3
 - **Files:** `public/favicon.ico`, `src/app/favicon.ico`, `layout.tsx`
 - **Problem:** Duplicate favicons; no manifest, apple touch icon or theme-color.
@@ -965,6 +1001,7 @@ A ~40-line HTML stub that:
 - **Acceptance:** All icon URLs return 200; one favicon source; manifest valid.
 
 ### P3-03 — Theme hydration and flash
+
 - **Severity:** P3
 - **Files:** `src/app/layout.tsx:96-108`, `ThemeToggle.tsx`
 - **Problem:** Server HTML has no `data-theme`; an inline script mutates it before hydration, with no `suppressHydrationWarning`; toggle initial state is always "light" until effect runs.
@@ -973,6 +1010,7 @@ A ~40-line HTML stub that:
 - **Acceptance:** No hydration warnings; no theme flash on reload.
 
 ### P3-04 — Empty env/config stubs
+
 - **Severity:** P3
 - **Files:** `src/config/envConfig.ts`
 - **Problem:** Exports `{}` and is unused; implies a configuration layer that does not exist.
@@ -981,6 +1019,7 @@ A ~40-line HTML stub that:
 - **Acceptance:** No empty config modules; env access centralised.
 
 ### P3-05 — Type and naming debt
+
 - **Severity:** P3
 - **Files:** `src/types/index.ts`, `tsconfig.json`, `WhyChouseUs.tsx`
 - **Problem:** `Job` declared twice; unused types (`TGetTouch`, `Testimonial`, `Banner`, `Milestone`, etc.); `types: ["node","next"]`; `target: ES2017`; component filename typo `WhyChouseUs`; folder casing inconsistent.
@@ -989,6 +1028,7 @@ A ~40-line HTML stub that:
 - **Acceptance:** No duplicate interfaces; unused types removed; naming lint passes.
 
 ### P3-06 — Export/trailing-slash and deployment documentation mismatch
+
 - **Severity:** P3
 - **Files:** `next.config.ts`, `README.md`
 - **Problem:** `trailingSlash: true` but links omit slashes; README describes SSR/`next start` for an export build.
@@ -997,6 +1037,7 @@ A ~40-line HTML stub that:
 - **Acceptance:** One documented deployment path; canonical URLs match generated URLs.
 
 ### P3-07 — No search
+
 - **Severity:** P3
 - **Files:** project
 - **Problem:** No way to search products/blog.
@@ -1005,6 +1046,7 @@ A ~40-line HTML stub that:
 - **Acceptance:** Search returns matching products/posts or the feature is explicitly absent from the sales copy.
 
 ### P3-08 — Modal/gallery implementation polish
+
 - **Severity:** P3
 - **Files:** `Modal.tsx`, `GalleryClient.tsx`
 - **Problem:** Nested `role="button"` divs, `aria-current` misuse for thumbnails, no zoom, background scroll not locked.
@@ -1013,6 +1055,7 @@ A ~40-line HTML stub that:
 - **Acceptance:** All thumbnails are buttons; modal scroll locked; keyboard navigation complete.
 
 ### P3-09 — Copywriting and content polish
+
 - **Severity:** P3
 - **Files:** `src/db/data.tsx`, various
 - **Problem:** Typos and inconsistencies ("Drop-sholder", "Long Pantare", "conteof", inconsistent capitalization, duplicate headings like "Product Categories").
@@ -1021,6 +1064,7 @@ A ~40-line HTML stub that:
 - **Acceptance:** No spelling errors; consistent terminology.
 
 ### P3-10 — Release/versioning and CI absence
+
 - **Severity:** P3
 - **Files:** repository
 - **Problem:** No tags, changelog, release process or CI; version mismatch.
@@ -1129,7 +1173,12 @@ export const site = {
   name: "Atelier Textiles",
   legalName: "Atelier Textiles Demo Ltd.",
   tagline: "Knit garments, made responsibly.",
-  logo: { src: "/brand/logo.svg", width: 160, height: 40, alt: "Atelier Textiles" },
+  logo: {
+    src: "/brand/logo.svg",
+    width: 160,
+    height: 40,
+    alt: "Atelier Textiles",
+  },
   contact: {
     phone: "+1 555 0100",
     whatsapp: "+15550100",
@@ -1137,7 +1186,9 @@ export const site = {
     address: "Demo address, City",
     hours: "Mon–Fri, 9:00–18:00",
   },
-  social: [{ label: "LinkedIn", href: "https://example.com", icon: "linkedin" }],
+  social: [
+    { label: "LinkedIn", href: "https://example.com", icon: "linkedin" },
+  ],
   seo: {
     url: "https://example.com",
     titleTemplate: "%s | Atelier Textiles",
@@ -1165,18 +1216,18 @@ export const homeSections = [
 
 ### 22.4 Buyer customization surface
 
-| Buyer need | Where to change | Must not require |
-|---|---|---|
-| Company name / logo | `config/site.ts` + `public/brand/*` | Component edits |
-| Colors / typography | `config/theme.ts` + `styles/tokens.css` | Tailwind class edits |
-| Contact / social | `config/site.ts` | Editing footer/form components |
-| Navigation | `config/navigation.ts` | Editing Header/Footer |
-| Homepage sections/order | `config/home.ts` | Editing `page.tsx` |
-| Page copy/images | `content/**` | Editing JSX |
-| Products/services/blog | `content/*.ts` | Editing components |
-| SEO defaults | `config/site.ts` `seo` | Editing layout |
-| Header/footer style | Variant prop in `(site)/layout.tsx` | Copying components |
-| Forms | `lib/forms.ts` + `.env.example` | Rewriting form components |
+| Buyer need              | Where to change                         | Must not require               |
+| ----------------------- | --------------------------------------- | ------------------------------ |
+| Company name / logo     | `config/site.ts` + `public/brand/*`     | Component edits                |
+| Colors / typography     | `config/theme.ts` + `styles/tokens.css` | Tailwind class edits           |
+| Contact / social        | `config/site.ts`                        | Editing footer/form components |
+| Navigation              | `config/navigation.ts`                  | Editing Header/Footer          |
+| Homepage sections/order | `config/home.ts`                        | Editing `page.tsx`             |
+| Page copy/images        | `content/**`                            | Editing JSX                    |
+| Products/services/blog  | `content/*.ts`                          | Editing components             |
+| SEO defaults            | `config/site.ts` `seo`                  | Editing layout                 |
+| Header/footer style     | Variant prop in `(site)/layout.tsx`     | Copying components             |
+| Forms                   | `lib/forms.ts` + `.env.example`         | Rewriting form components      |
 
 ### 22.5 Variants and theming
 
@@ -1195,9 +1246,11 @@ export const homeSections = [
 > Sequence is based on actual blockers. Sprint 1 must precede all UI work because the build model and toolchain are unproven.
 
 ### Sprint 1 — Technical foundation
+
 **Objectives:** Make the project build, lint and typecheck reproducibly; remove security exposure; establish one deployment model.
 
 **Tasks**
+
 1. Choose static export (recommended) and delete `src/app/api/**` + `nodemailer`, or remove `output: "export"` and wire the APIs. Do not leave both.
 2. Remove the `env` block from `next.config.ts`; rotate exposed credentials.
 3. Install/fix ESLint (`eslint-config-next`, flat-config packages), delete the duplicate config, add `typecheck` script.
@@ -1211,9 +1264,11 @@ export const homeSections = [
 **Dependencies:** None. **Acceptance:** clean clone → `npm ci` → `npm run lint` → `npm run typecheck` → `npm run build` all pass; no secrets in client output; README deploy path matches the build; CI green.
 
 ### Sprint 2 — UI/UX, responsive and accessibility foundation
+
 **Objectives:** Fix user-visible defects before adding pages.
 
 **Tasks**
+
 1. Fix AOS initialization globally (layout provider + refresh on route change) or replace it.
 2. Fix dead anchors/CTAs; make products/services cards real links.
 3. Enforce one H1 per page.
@@ -1228,9 +1283,11 @@ export const homeSections = [
 **Dependencies:** Sprint 1. **Acceptance:** viewport matrix shows no horizontal scroll/clipping; AA contrast in light/dark; keyboard pass for nav/modal/forms; no dead CTAs; one H1 per route.
 
 ### Sprint 3 — Reusable, configuration-driven architecture
+
 **Objectives:** Make the template rebrandable from config/content.
 
 **Tasks**
+
 1. Split `src/db/data.tsx` into typed `content/*` modules + `config/site.ts`, `navigation.ts`, `theme.ts`, `home.ts`.
 2. Implement `Container`, `Section`, `Button`, `Card`, `Breadcrumbs`, `EmptyState`.
 3. Add header/footer variants and a homepage section registry.
@@ -1243,9 +1300,11 @@ export const homeSections = [
 **Dependencies:** Sprints 1–2. **Acceptance:** rebranding 8 values (name, logo, 3 colors, 2 fonts, contact) requires only config/assets; no brand/contact literals outside config/content; typecheck passes.
 
 ### Sprint 4 — Missing pages and functionality
+
 **Objectives:** Complete the 18-page product and working interactions.
 
 **Tasks**
+
 1. Build `/services`, `/services/[slug]`, `/products`, `/products/[slug]`, `/manufacturing`, `/sustainability`, `/quality`, `/certifications`, `/clients`, `/blog`, `/blog/[slug]`, `/legal/privacy`.
 2. Convert empty `blog/*.tsx` into real `page.tsx` routes with content and `generateStaticParams`.
 3. Add Products and Blog to navigation/footer; add breadcrumbs; add 404 recovery.
@@ -1258,9 +1317,11 @@ export const homeSections = [
 **Dependencies:** Sprint 3 (content/config). **Acceptance:** all 18 pages 200; every link/anchor resolves; forms deliver with keys and show clear setup state without keys; blog index/detail work; unknown slugs 404.
 
 ### Sprint 5 — SEO, accessibility and performance
+
 **Objectives:** Meet professional quality bars.
 
 **Tasks**
+
 1. Add `metadataBase`, OG image, canonical helper, per-page metadata, dynamic metadata, sitemap/robots/manifest.
 2. Correct JSON-LD and social links; one viewport meta.
 3. Optimize images: resize/re-encode, responsive variants, `sizes`, one priority LCP, lazy sliders; remove unused assets.
@@ -1274,9 +1335,11 @@ export const homeSections = [
 **Dependencies:** Sprint 4. **Acceptance:** unique metadata per route; OG/sitemap/robots 200; no critical axe issues; LCP image < 300 KB; homepage image payload < 2.5 MB; reduced motion respected.
 
 ### Sprint 6 — Documentation and licensing
+
 **Objectives:** Make the item legally and practically sellable.
 
 **Tasks**
+
 1. Replace certification/client/team/testimonial assets with licensed or original demo assets; label samples.
 2. Create `LICENSES.md` + `docs/asset-licenses.md`; record fonts/icons.
 3. Rewrite README and documentation around the real structure; add `.env.example`, customization, forms, deployment, troubleshooting.
@@ -1288,9 +1351,11 @@ export const homeSections = [
 **Dependencies:** Asset replacements can start after Sprint 4; final docs after Sprints 1–5 stabilize. **Acceptance:** every asset licensed and listed; docs verified by a clean-install walkthrough; no misleading claims; support/license/changelog present.
 
 ### Sprint 7 — Testing and marketplace packaging
+
 **Objectives:** Prove quality and package for submission.
 
 **Tasks**
+
 1. Add Vitest/RTL unit tests, Playwright smoke/e2e at 3 viewports, axe checks, link crawler, asset-size checks.
 2. Run cross-browser matrix (Chromium/Firefox/WebKit).
 3. Produce preview images/screenshots at required dimensions; optimize them.
@@ -1308,17 +1373,17 @@ export const homeSections = [
 
 ### 24.1 Test pyramid
 
-| Level | Tooling (recommended) | Coverage |
-|---|---|---|
-| Static | ESLint, `tsc --noEmit`, Prettier | All source |
-| Unit | Vitest | `lib/seo`, `lib/forms`, slugify, content validators |
-| Component | Vitest + React Testing Library | Button, Card, Modal, Navbar, form fields, FAQ |
-| E2E | Playwright | All 18 routes, navigation, forms (mocked provider), gallery modal, theme toggle, 404 |
-| Accessibility | axe-core (Playwright), manual keyboard + screen reader | Every page, light/dark |
-| Visual | Playwright screenshots | Home, About, Products, Contact at 6 widths |
-| Performance | Lighthouse CI (own budgets) | Home/product/blog/contact mobile + desktop |
-| Link/asset | Custom crawler | Internal links, anchors, missing assets, oversized files |
-| Build | GitHub Actions | Clean install, lint, typecheck, build, export output |
+| Level         | Tooling (recommended)                                  | Coverage                                                                             |
+| ------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Static        | ESLint, `tsc --noEmit`, Prettier                       | All source                                                                           |
+| Unit          | Vitest                                                 | `lib/seo`, `lib/forms`, slugify, content validators                                  |
+| Component     | Vitest + React Testing Library                         | Button, Card, Modal, Navbar, form fields, FAQ                                        |
+| E2E           | Playwright                                             | All 18 routes, navigation, forms (mocked provider), gallery modal, theme toggle, 404 |
+| Accessibility | axe-core (Playwright), manual keyboard + screen reader | Every page, light/dark                                                               |
+| Visual        | Playwright screenshots                                 | Home, About, Products, Contact at 6 widths                                           |
+| Performance   | Lighthouse CI (own budgets)                            | Home/product/blog/contact mobile + desktop                                           |
+| Link/asset    | Custom crawler                                         | Internal links, anchors, missing assets, oversized files                             |
+| Build         | GitHub Actions                                         | Clean install, lint, typecheck, build, export output                                 |
 
 ### 24.2 Viewport matrix (required)
 
@@ -1352,6 +1417,7 @@ export const homeSections = [
 ## 25. Final Submission Checklist
 
 ### Build & tooling
+
 - [ ] Clean clone installs with declared Node/npm versions.
 - [ ] `npm run lint`, `npm run typecheck`, `npm run build` pass.
 - [ ] One build model documented (static export or server), no conflicting API routes.
@@ -1360,6 +1426,7 @@ export const homeSections = [
 - [ ] `package.json` version matches docs/changelog.
 
 ### Pages & functionality
+
 - [ ] All 18 required pages exist and return 200.
 - [ ] Blog index + detail routes work (no 0-byte/wrong-name files).
 - [ ] Products/Services indexes and details work.
@@ -1370,12 +1437,14 @@ export const homeSections = [
 - [ ] 404 and error states are branded with recovery links.
 
 ### Content
+
 - [ ] One consistent demo identity (name, phone, email, WhatsApp, social).
 - [ ] No past-dated jobs, duplicate people/products or contradictory bios.
 - [ ] Demo content labelled as demo; no real-company claims.
 - [ ] Copy proofread; no typos.
 
 ### Assets & licensing
+
 - [ ] Certificates are genuine demo/sample certificates, clearly labelled.
 - [ ] Client logos are original/licensed; no "SLOGAN HERE".
 - [ ] Team/testimonial portraits licensed with releases; one identity per person.
@@ -1384,6 +1453,7 @@ export const homeSections = [
 - [ ] Preview screenshots depict only licensed assets.
 
 ### SEO
+
 - [ ] `metadataBase`, unique title/description/canonical per page.
 - [ ] OG image returns 200; Twitter cards valid.
 - [ ] One H1 per page; logical heading order.
@@ -1393,6 +1463,7 @@ export const homeSections = [
 - [ ] No duplicate viewport meta.
 
 ### Performance
+
 - [ ] Source images resized/compressed; responsive variants + `sizes`.
 - [ ] One prioritized LCP image; below-fold lazy.
 - [ ] Fonts reduced; unused font files removed.
@@ -1400,6 +1471,7 @@ export const homeSections = [
 - [ ] Defined image/JS budgets pass in CI.
 
 ### Accessibility
+
 - [ ] WCAG AA contrast in light and dark.
 - [ ] Keyboard-only navigation passes.
 - [ ] Modal focus trap/Escape/focus return.
@@ -1410,6 +1482,7 @@ export const homeSections = [
 - [ ] axe: no critical issues.
 
 ### Security & privacy
+
 - [ ] No secrets in client bundles (grep `out/`/`.next/static`).
 - [ ] SMTP credentials server-only or removed.
 - [ ] Form validation, rate limiting/honeypot, escaped email HTML.
@@ -1417,6 +1490,7 @@ export const homeSections = [
 - [ ] Security headers documented/configured.
 
 ### Documentation & packaging
+
 - [ ] README rewritten; no commented-out sections.
 - [ ] `docs/` accurate; install → configure → build → deploy verified.
 - [ ] `.env.example` committed and documented.
@@ -1431,35 +1505,35 @@ export const homeSections = [
 
 ### A.1 Commands / checks performed
 
-| Check | Method | Result |
-|---|---|---|
-| Source inventory | `find src public docs -type f` | 134 tracked files; 63 TSX |
-| Empty files | `find ... -size 0` | `blog/index.tsx`, `blog/[slug].tsx` (0 bytes) |
-| Dependency presence | `package-lock.json` inspection | `eslint-config-next`, `typescript-eslint`, `eslint-plugin-react`, `prettier` absent |
-| Unused imports | Repository grep | `@emailjs/browser`, `@hookform/resolvers`, `dotenv`, `react-star-ratings`, `zod` = 0 uses |
-| Deprecated package | lockfile metadata | `emailjs-com` deprecated in favour of `@emailjs/browser` |
-| Image dimensions | JPEG SOF parsing | Largest 7990×5327; multiple 6000 px+ files |
-| Asset weight | `du`/file sizes | `src/assets` 67 MB; `public` 11 MB |
-| Public assets | `ls public` | favicon + 3 screenshots only; no OG/apple/robots/sitemap |
-| Live routes | HTTP GET | 7 routes 200; `/blog`, `/products`, `/services`, `/privacy-policy`, `/sitemap.xml`, `/robots.txt`, `/og-image.png` = 404 |
-| Live metadata | HTML parse | No canonical; 3 H1s on home; gallery detail uses root title/description; duplicate viewport meta |
-| Live images | HEAD `content-length` | 18 images, 16.2 MB total on homepage |
-| Live JS | chunk sum | 22 chunks, ≈226 KB uncompressed |
-| Live CSS | stylesheet search | No `Toastify` classes; AOS CSS absent on Contact |
-| Live form config | chunk search | `process.env.NEXT_PUBLIC_EMAILJS_*` left unresolved |
-| Contrast | WCAG relative-luminance calculation | primary/white 2.67:1; accent/white 2.54:1; secondary/white 3.53:1; gray-700/dark 1.72:1 |
-| Visual assets | Image inspection | Certificates are unrelated historical documents; client logos contain "SLOGAN HERE"/"TAGLINE GOES HERE" |
+| Check               | Method                              | Result                                                                                                                   |
+| ------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Source inventory    | `find src public docs -type f`      | 134 tracked files; 63 TSX                                                                                                |
+| Empty files         | `find ... -size 0`                  | `blog/index.tsx`, `blog/[slug].tsx` (0 bytes)                                                                            |
+| Dependency presence | `package-lock.json` inspection      | `eslint-config-next`, `typescript-eslint`, `eslint-plugin-react`, `prettier` absent                                      |
+| Unused imports      | Repository grep                     | `@emailjs/browser`, `@hookform/resolvers`, `dotenv`, `react-star-ratings`, `zod` = 0 uses                                |
+| Deprecated package  | lockfile metadata                   | `emailjs-com` deprecated in favour of `@emailjs/browser`                                                                 |
+| Image dimensions    | JPEG SOF parsing                    | Largest 7990×5327; multiple 6000 px+ files                                                                               |
+| Asset weight        | `du`/file sizes                     | `src/assets` 67 MB; `public` 11 MB                                                                                       |
+| Public assets       | `ls public`                         | favicon + 3 screenshots only; no OG/apple/robots/sitemap                                                                 |
+| Live routes         | HTTP GET                            | 7 routes 200; `/blog`, `/products`, `/services`, `/privacy-policy`, `/sitemap.xml`, `/robots.txt`, `/og-image.png` = 404 |
+| Live metadata       | HTML parse                          | No canonical; 3 H1s on home; gallery detail uses root title/description; duplicate viewport meta                         |
+| Live images         | HEAD `content-length`               | 18 images, 16.2 MB total on homepage                                                                                     |
+| Live JS             | chunk sum                           | 22 chunks, ≈226 KB uncompressed                                                                                          |
+| Live CSS            | stylesheet search                   | No `Toastify` classes; AOS CSS absent on Contact                                                                         |
+| Live form config    | chunk search                        | `process.env.NEXT_PUBLIC_EMAILJS_*` left unresolved                                                                      |
+| Contrast            | WCAG relative-luminance calculation | primary/white 2.67:1; accent/white 2.54:1; secondary/white 3.53:1; gray-700/dark 1.72:1                                  |
+| Visual assets       | Image inspection                    | Certificates are unrelated historical documents; client logos contain "SLOGAN HERE"/"TAGLINE GOES HERE"                  |
 
 ### A.2 Not run (and why)
 
-| Check | Reason |
-|---|---|
+| Check                                    | Reason                                                            |
+| ---------------------------------------- | ----------------------------------------------------------------- |
 | `npm ci`, `npm run build`, `npm run dev` | `node_modules` absent; dependency installation prohibited by task |
-| Lighthouse / Core Web Vitals scores | No browser tooling; prohibited to install |
-| axe-core | Not installed; no browser runtime |
-| Viewport screenshots / cross-browser | No browser automation |
-| Form submission / email delivery | No credentials; cannot test third-party account |
-| Screen reader | No assistive-technology session |
+| Lighthouse / Core Web Vitals scores      | No browser tooling; prohibited to install                         |
+| axe-core                                 | Not installed; no browser runtime                                 |
+| Viewport screenshots / cross-browser     | No browser automation                                             |
+| Form submission / email delivery         | No credentials; cannot test third-party account                   |
+| Screen reader                            | No assistive-technology session                                   |
 
 ### A.3 Interpretation notes
 

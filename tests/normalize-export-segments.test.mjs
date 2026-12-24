@@ -1,5 +1,12 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  stat,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -30,11 +37,11 @@ async function createExportFixture(t) {
   await writeFile(path.join(outDir, "index.html"), "<html>home</html>");
   await writeFile(
     path.join(outDir, "about", "index.html"),
-    "<html>about</html>"
+    "<html>about</html>",
   );
   await writeFile(
     path.join(outDir, "about", "__next.seg", "index.txt"),
-    "segment-payload"
+    "segment-payload",
   );
 
   return outDir;
@@ -54,7 +61,7 @@ test("fails clearly when out/ does not exist", async (t) => {
       assert.match(error.message, /Static export directory not found/);
       assert.match(error.message, /npm run build/);
       return true;
-    }
+    },
   );
 });
 
@@ -69,7 +76,7 @@ test("fails clearly when out/ is not a directory", async (t) => {
       normalizeExportSegments(outFile, {
         expectedHtmlRoutes: EXPECTED_ROUTES,
       }),
-    /not a directory/
+    /not a directory/,
   );
 });
 
@@ -93,9 +100,12 @@ test("normalizes nested segment files, reports each move and verifies routes", a
   assert.deepEqual(reported, result.moves);
   assert.equal(
     await readFile(path.join(outDir, "about", "__next.seg.index.txt"), "utf8"),
-    "segment-payload"
+    "segment-payload",
   );
-  assert.equal(await pathExists(path.join(outDir, "about", "__next.seg")), false);
+  assert.equal(
+    await pathExists(path.join(outDir, "about", "__next.seg")),
+    false,
+  );
 });
 
 test("is safe to run repeatedly (idempotent second run)", async (t) => {
@@ -114,7 +124,7 @@ test("is safe to run repeatedly (idempotent second run)", async (t) => {
   assert.equal(second.verifiedRoutes, 2);
   assert.equal(
     await readFile(path.join(outDir, "about", "__next.seg.index.txt"), "utf8"),
-    "segment-payload"
+    "segment-payload",
   );
 });
 
@@ -133,16 +143,16 @@ test("never overwrites an existing flat destination and leaves source intact", a
       assert.match(error.message, /Collision detected/);
       assert.match(error.message, /refusing to overwrite existing file/);
       return true;
-    }
+    },
   );
 
   assert.equal(await readFile(destination, "utf8"), "existing-file");
   assert.equal(
     await readFile(
       path.join(outDir, "about", "__next.seg", "index.txt"),
-      "utf8"
+      "utf8",
     ),
-    "segment-payload"
+    "segment-payload",
   );
 });
 
@@ -162,13 +172,16 @@ test("detects an in-run route/path collision before writing anything", async (t)
       assert.ok(error instanceof NormalizationError);
       assert.match(error.message, /Route\/path collision detected/);
       return true;
-    }
+    },
   );
 
   assert.equal(await pathExists(path.join(outDir, "__next.a.x.txt")), false);
   assert.equal(await pathExists(path.join(outDir, "__next.a")), true);
   assert.equal(await pathExists(path.join(outDir, "__next.a.x")), true);
-  assert.equal(await pathExists(path.join(outDir, "about", "__next.seg")), true);
+  assert.equal(
+    await pathExists(path.join(outDir, "about", "__next.seg")),
+    true,
+  );
 });
 
 test("fails before modifying anything when expected HTML routes are missing", async (t) => {
@@ -184,12 +197,15 @@ test("fails before modifying anything when expected HTML routes are missing", as
       assert.match(error.message, /missing expected HTML route file/);
       assert.match(error.message, /missing\/index\.html/);
       return true;
-    }
+    },
   );
 
-  assert.equal(await pathExists(path.join(outDir, "about", "__next.seg")), true);
+  assert.equal(
+    await pathExists(path.join(outDir, "about", "__next.seg")),
+    true,
+  );
   assert.equal(
     await pathExists(path.join(outDir, "about", "__next.seg.index.txt")),
-    false
+    false,
   );
 });

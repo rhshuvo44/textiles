@@ -66,14 +66,14 @@ verification, are in [`EMAILJS-SETUP.md`](EMAILJS-SETUP.md).
 
 ## 3. Static hosting configuration
 
-| Setting | Value |
-|---|---|
-| Install command | `npm ci` |
-| Build command | `npm run build` |
-| Output directory | `out` |
-| Runtime | none (static HTML/CSS/JS/assets) |
-| Node.js | 26.15.1 (26.x) |
-| npm | 12.2.3 |
+| Setting          | Value                            |
+| ---------------- | -------------------------------- |
+| Install command  | `npm ci`                         |
+| Build command    | `npm run build`                  |
+| Output directory | `out`                            |
+| Runtime          | none (static HTML/CSS/JS/assets) |
+| Node.js          | 26.15.1 (26.x)                   |
+| npm              | 12.2.3                           |
 
 ### Vercel (intended settings; dashboard NOT VERIFIED)
 

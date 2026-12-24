@@ -3,11 +3,7 @@ import Footer from "@/components/UI/Footer";
 import Navbar from "@/components/UI/Navbar";
 import JsonLd from "@/components/seo/JsonLd";
 import { montserrat, playfair, rubik } from "@/config/fonts";
-import {
-  baseMetadata,
-  organizationJsonLd,
-  websiteJsonLd,
-} from "@/lib/seo";
+import { baseMetadata, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";

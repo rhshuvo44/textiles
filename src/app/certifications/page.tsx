@@ -34,7 +34,10 @@ export default function CertificationsPage() {
           title="No certifications published yet"
           description="The site owner has not added verified certification documents yet. When confirmed documents are available, they will be listed on this page with their issuer and scope."
           action={{ label: "Contact Us", href: "/contact/" }}
-          secondaryAction={{ label: "View Quality Control", href: "/quality-control/" }}
+          secondaryAction={{
+            label: "View Quality Control",
+            href: "/quality-control/",
+          }}
         />
       </ContentSection>
     </>

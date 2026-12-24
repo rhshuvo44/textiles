@@ -34,9 +34,7 @@ const JobOpenings = () => {
             >
               <div className="card-body flex flex-col md:flex-row justify-between items-center gap-4">
                 <div>
-                  <h3 className="card-title text-lg md:text-xl">
-                    {job.title}
-                  </h3>
+                  <h3 className="card-title text-lg md:text-xl">{job.title}</h3>
                   <p className="text-base-content/70">
                     {job.department} • {job.location}
                   </p>

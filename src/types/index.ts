@@ -51,7 +51,6 @@ export interface ModalProps {
   ariaLabel?: string;
 }
 
-
 export interface CaseStudy {
   title: string;
   description: string;
@@ -68,8 +67,6 @@ export type FormData = {
   subject: string;
   message: string;
 };
-
-
 
 export interface Banner {
   src: string | StaticImageData;
@@ -103,7 +100,6 @@ export interface Milestone {
   title: string;
   description: string;
 }
-
 
 export interface Culture {
   image: string | StaticImageData;

@@ -103,8 +103,8 @@ export default function PrivacyPolicyPage() {
           <div className="min-w-0 max-w-3xl">
             <p className="font-rubik text-base leading-relaxed text-base-content/80">
               This Privacy Policy describes how {siteConfig.legalName}{" "}
-              (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;)
-              handles personal information collected through this website.
+              (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) handles
+              personal information collected through this website.
             </p>
             <p className="mt-3 font-rubik text-sm text-base-content/70">
               Last updated:{" "}
@@ -139,9 +139,9 @@ export default function PrivacyPolicyPage() {
               </p>
               <p className={sectionBodyClassName}>
                 We may also receive basic technical information that browsers
-                and hosting providers commonly process when you visit a
-                website, such as your IP address, browser type, device type, and
-                the pages you access.
+                and hosting providers commonly process when you visit a website,
+                such as your IP address, browser type, device type, and the
+                pages you access.
               </p>
               <p className={sectionBodyClassName}>
                 Please do not send sensitive personal, financial, or
@@ -149,8 +149,8 @@ export default function PrivacyPolicyPage() {
               </p>
               <OwnerNote>
                 Confirm whether hosting logs, analytics, or other tracking tools
-                are enabled, and describe them here if they are. Confirm that the
-                form fields listed above match the final forms you publish.
+                are enabled, and describe them here if they are. Confirm that
+                the form fields listed above match the final forms you publish.
               </OwnerNote>
             </section>
 
@@ -190,9 +190,9 @@ export default function PrivacyPolicyPage() {
               </p>
               <OwnerNote>
                 Confirm the legal bases for processing that apply to your
-                business (for example consent, legitimate interests, or
-                contract performance) and ensure the list of purposes matches
-                how you actually use inquiries and customer data.
+                business (for example consent, legitimate interests, or contract
+                performance) and ensure the list of purposes matches how you
+                actually use inquiries and customer data.
               </OwnerNote>
             </section>
 
@@ -236,8 +236,8 @@ export default function PrivacyPolicyPage() {
                 4. Third-Party Services
               </h2>
               <p className={sectionBodyClassName}>
-                We rely on selected third-party services to operate this
-                website and respond to inquiries:
+                We rely on selected third-party services to operate this website
+                and respond to inquiries:
               </p>
               <ul className={sectionListClassName}>
                 <li>
@@ -322,8 +322,8 @@ export default function PrivacyPolicyPage() {
               </p>
               <OwnerNote>
                 Describe any additional safeguards you have in place, such as
-                restricted access to inquiry inboxes, email account security,
-                or secure document storage, and review them regularly.
+                restricted access to inquiry inboxes, email account security, or
+                secure document storage, and review them regularly.
               </OwnerNote>
             </section>
 

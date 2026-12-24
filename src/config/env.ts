@@ -15,9 +15,7 @@ const contactForm = {
 
 const requestQuote = {
   serviceId: trim(process.env.NEXT_PUBLIC_EMAILJS_REQUEST_A_QUOTE_SERVICE_ID),
-  templateId: trim(
-    process.env.NEXT_PUBLIC_EMAILJS_REQUEST_A_QUOTE_TEMPLATE_ID
-  ),
+  templateId: trim(process.env.NEXT_PUBLIC_EMAILJS_REQUEST_A_QUOTE_TEMPLATE_ID),
   publicKey: trim(process.env.NEXT_PUBLIC_EMAILJS_REQUEST_A_QUOTE_PUBLIC_KEY),
 };
 
@@ -25,13 +23,15 @@ export const emailJsConfig = {
   contactForm: {
     ...contactForm,
     isConfigured: Boolean(
-      contactForm.serviceId && contactForm.templateId && contactForm.publicKey
+      contactForm.serviceId && contactForm.templateId && contactForm.publicKey,
     ),
   },
   requestQuote: {
     ...requestQuote,
     isConfigured: Boolean(
-      requestQuote.serviceId && requestQuote.templateId && requestQuote.publicKey
+      requestQuote.serviceId &&
+      requestQuote.templateId &&
+      requestQuote.publicKey,
     ),
   },
 } as const;

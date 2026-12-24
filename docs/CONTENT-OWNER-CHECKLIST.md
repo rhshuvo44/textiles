@@ -12,24 +12,24 @@ certification information.
 These values and behaviors are present in the current codebase and were confirmed by
 reading the source on 2026-12-24:
 
-| Area | Current repository value | Source |
-|---|---|---|
-| Site name | `Textiles` | `src/config/site.ts` |
-| Legal name | `Sarkar Textiles` | `src/config/site.ts` |
-| Site title / description | `Textiles & Apparel` / `Premium textile and apparel solutions for businesses and individuals.` | `src/config/site.ts` |
-| Site URL | `https://textiles.vercel.app` | `src/config/site.ts` |
-| Author metadata | `Ripon Hossain Shuvo`, short name `Ripon`, `@rhshuvo44` | `src/config/site.ts` |
-| Contact email | `rhshuvo121@gmail.com` | `src/config/site.ts` |
-| Phone numbers | `+880 1878655537` listed twice in `contact.phones` (the privacy page de-duplicates for display) | `src/config/site.ts`, `src/app/privacy-policy/page.tsx` |
-| WhatsApp | `+880 1878655537` / `https://wa.me/8801878655537` | `src/config/site.ts` |
-| Address | `13 No, New Market, Dhaka -1200, Bangladesh` | `src/config/site.ts` |
-| Office hours | `Sat - Thu: 8:00 AM - 7:00 PM` | `src/config/site.ts` |
-| Map embed | Google Maps embed URL with a Narayanganj place label (`JGM5+VWX, Narayanganj`) | `src/config/site.ts` |
-| Social links shown | WhatsApp only (placeholder Facebook/Instagram/LinkedIn were removed earlier) | `src/config/social.ts` |
-| README author contact | `rhshuvo44@gmail.com` and `https://ripon.vercel.app` | `README.md` |
-| Forms | Contact form (`/contact/`) and request-a-quote form (`/merchandising/`) use client-side EmailJS; no server/API routes exist | `src/components/Modules/contact/ContactForm.tsx`, `src/components/Modules/merchandising/RequestAQuote.tsx`, `next.config.ts` |
-| Privacy page status | Editable template with "Owner confirmation required" notes in all 8 sections; effective date placeholder `[Owner to confirm effective date]` | `src/app/privacy-policy/page.tsx`, [`PRIVACY-POLICY-OWNER-REVIEW.md`](PRIVACY-POLICY-OWNER-REVIEW.md) |
-| Certifications, clients, team, careers | Empty data arrays/empty states; audit states earlier placeholder/fabricated content was removed | `src/content/about.tsx`, `src/content/customers.ts`, `src/content/careers.ts`, `src/app/certifications/page.tsx` |
+| Area                                   | Current repository value                                                                                                                     | Source                                                                                                                       |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Site name                              | `Textiles`                                                                                                                                   | `src/config/site.ts`                                                                                                         |
+| Legal name                             | `Sarkar Textiles`                                                                                                                            | `src/config/site.ts`                                                                                                         |
+| Site title / description               | `Textiles & Apparel` / `Premium textile and apparel solutions for businesses and individuals.`                                               | `src/config/site.ts`                                                                                                         |
+| Site URL                               | `https://textiles.vercel.app`                                                                                                                | `src/config/site.ts`                                                                                                         |
+| Author metadata                        | `Ripon Hossain Shuvo`, short name `Ripon`, `@rhshuvo44`                                                                                      | `src/config/site.ts`                                                                                                         |
+| Contact email                          | `rhshuvo121@gmail.com`                                                                                                                       | `src/config/site.ts`                                                                                                         |
+| Phone numbers                          | `+880 1878655537` listed twice in `contact.phones` (the privacy page de-duplicates for display)                                              | `src/config/site.ts`, `src/app/privacy-policy/page.tsx`                                                                      |
+| WhatsApp                               | `+880 1878655537` / `https://wa.me/8801878655537`                                                                                            | `src/config/site.ts`                                                                                                         |
+| Address                                | `13 No, New Market, Dhaka -1200, Bangladesh`                                                                                                 | `src/config/site.ts`                                                                                                         |
+| Office hours                           | `Sat - Thu: 8:00 AM - 7:00 PM`                                                                                                               | `src/config/site.ts`                                                                                                         |
+| Map embed                              | Google Maps embed URL with a Narayanganj place label (`JGM5+VWX, Narayanganj`)                                                               | `src/config/site.ts`                                                                                                         |
+| Social links shown                     | WhatsApp only (placeholder Facebook/Instagram/LinkedIn were removed earlier)                                                                 | `src/config/social.ts`                                                                                                       |
+| README author contact                  | `rhshuvo44@gmail.com` and `https://ripon.vercel.app`                                                                                         | `README.md`                                                                                                                  |
+| Forms                                  | Contact form (`/contact/`) and request-a-quote form (`/merchandising/`) use client-side EmailJS; no server/API routes exist                  | `src/components/Modules/contact/ContactForm.tsx`, `src/components/Modules/merchandising/RequestAQuote.tsx`, `next.config.ts` |
+| Privacy page status                    | Editable template with "Owner confirmation required" notes in all 8 sections; effective date placeholder `[Owner to confirm effective date]` | `src/app/privacy-policy/page.tsx`, [`PRIVACY-POLICY-OWNER-REVIEW.md`](PRIVACY-POLICY-OWNER-REVIEW.md)                        |
+| Certifications, clients, team, careers | Empty data arrays/empty states; audit states earlier placeholder/fabricated content was removed                                              | `src/content/about.tsx`, `src/content/customers.ts`, `src/content/careers.ts`, `src/app/certifications/page.tsx`             |
 
 ---
 
@@ -106,14 +106,14 @@ reading the source on 2026-12-24:
 
 ## 3. Sign-off record (to be completed by the owner)
 
-| Item | Decision / final value | Owner | Date |
-|---|---|---|---|
-| Legal entity and address | | | |
-| Primary contact email / support channel | | | |
-| Final production URL | | | |
-| Phone / WhatsApp / hours | | | |
-| Business claims reviewed | | | |
-| Privacy policy legally reviewed | | | |
-| Asset licenses completed | | | |
-| EmailJS configured and tested | | | |
-| Marketplace license/support policy finalized | | | |
+| Item                                         | Decision / final value | Owner | Date |
+| -------------------------------------------- | ---------------------- | ----- | ---- |
+| Legal entity and address                     |                        |       |      |
+| Primary contact email / support channel      |                        |       |      |
+| Final production URL                         |                        |       |      |
+| Phone / WhatsApp / hours                     |                        |       |      |
+| Business claims reviewed                     |                        |       |      |
+| Privacy policy legally reviewed              |                        |       |      |
+| Asset licenses completed                     |                        |       |      |
+| EmailJS configured and tested                |                        |       |      |
+| Marketplace license/support policy finalized |                        |       |      |

@@ -9,16 +9,16 @@ from this repository/session. No real email was sent during Sprint 6.1.
 
 ## 1. What the code verifies
 
-| Area | Implementation in repository |
-|---|---|
-| SDK | `@emailjs/browser` `5.0.3` |
-| Config reader | `src/config/env.ts` |
-| Env variable names | Six `NEXT_PUBLIC_EMAILJS_*` variables listed below; `.env.example` matches exactly |
+| Area                    | Implementation in repository                                                                                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SDK                     | `@emailjs/browser` `5.0.3`                                                                                                                                                                  |
+| Config reader           | `src/config/env.ts`                                                                                                                                                                         |
+| Env variable names      | Six `NEXT_PUBLIC_EMAILJS_*` variables listed below; `.env.example` matches exactly                                                                                                          |
 | Missing config behavior | `isConfigured` is `false` when any of the three values for a form is empty/missing; submitting that form shows error toast `Email service is not configured yet.` and does not call EmailJS |
-| Send call | `emailjs.sendForm(serviceId, templateId, form, publicKey)` with the actual form DOM element |
-| Success behavior | Contact: resets form and shows `Message sent successfully!`; Quote: resets form and shows `Message sent successfully!` |
-| Failure behavior | Logs the error to console and shows `Failed to send message.` |
-| Static export | The app has no server/API routes; EmailJS runs entirely in the browser |
+| Send call               | `emailjs.sendForm(serviceId, templateId, form, publicKey)` with the actual form DOM element                                                                                                 |
+| Success behavior        | Contact: resets form and shows `Message sent successfully!`; Quote: resets form and shows `Message sent successfully!`                                                                      |
+| Failure behavior        | Logs the error to console and shows `Failed to send message.`                                                                                                                               |
+| Static export           | The app has no server/API routes; EmailJS runs entirely in the browser                                                                                                                      |
 
 ### 1.1 Exact environment variables
 
@@ -49,31 +49,31 @@ fields. Confirm your templates reference the exact field names you want to recei
 
 **Contact form** (`ContactForm.tsx`):
 
-| Field `name` | Required | Input type |
-|---|---|---|
-| `fullName` | Yes | text |
-| `email` | Yes (pattern `/^\S+@\S+$/i`) | email |
-| `phone` | Yes | tel |
-| `whatsapp` | No | tel |
-| `linkedin` | No | text |
-| `subject` | Yes (`SelectField` always applies required validation; error `-- Select Subject -- is required`) | select (`subjects` from `src/content/contact.ts`) |
-| `message` | Yes | textarea |
+| Field `name` | Required                                                                                         | Input type                                        |
+| ------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| `fullName`   | Yes                                                                                              | text                                              |
+| `email`      | Yes (pattern `/^\S+@\S+$/i`)                                                                     | email                                             |
+| `phone`      | Yes                                                                                              | tel                                               |
+| `whatsapp`   | No                                                                                               | tel                                               |
+| `linkedin`   | No                                                                                               | text                                              |
+| `subject`    | Yes (`SelectField` always applies required validation; error `-- Select Subject -- is required`) | select (`subjects` from `src/content/contact.ts`) |
+| `message`    | Yes                                                                                              | textarea                                          |
 
 **Request-a-quote form** (`RequestAQuote.tsx`):
 
-| Field `name` | Required | Input type |
-|---|---|---|
-| `name` | Yes | text |
-| `company` | No | text |
-| `email` | Yes (pattern `/^\S+@\S+$/i`) | email |
-| `phone` | Yes | tel |
-| `whatsapp` | No | tel |
-| `category` | Yes (`SelectField` required validation) | select (`styles`) |
-| `quantity` | Yes | number |
-| `fabric` | Yes (`SelectField` required validation) | select (`fabrics`) |
-| `yarn` | Yes (`SelectField` required validation) | select (`yarns`) |
-| `ratio` | Yes | number |
-| `GSM` | Yes | number |
+| Field `name` | Required                                | Input type         |
+| ------------ | --------------------------------------- | ------------------ |
+| `name`       | Yes                                     | text               |
+| `company`    | No                                      | text               |
+| `email`      | Yes (pattern `/^\S+@\S+$/i`)            | email              |
+| `phone`      | Yes                                     | tel                |
+| `whatsapp`   | No                                      | tel                |
+| `category`   | Yes (`SelectField` required validation) | select (`styles`)  |
+| `quantity`   | Yes                                     | number             |
+| `fabric`     | Yes (`SelectField` required validation) | select (`fabrics`) |
+| `yarn`       | Yes (`SelectField` required validation) | select (`yarns`)   |
+| `ratio`      | Yes                                     | number             |
+| `GSM`        | Yes                                     | number             |
 
 > Note: `SelectField` applies required validation to every select field in
 > `src/components/form/SelectField.tsx`; the browser regression tests confirm the
@@ -106,6 +106,7 @@ were **not performed** during verification.
 
    On Windows `cmd`, use `copy .env.example .env.local`; in PowerShell use
    `Copy-Item .env.example .env.local`.
+
 6. In the EmailJS dashboard, restrict the public key to allowed origins/domains
    (for example your production domain and, if desired, `http://localhost:3000`) and
    enable appropriate spam/rate protections. **Dashboard configuration is NOT VERIFIED**
@@ -164,12 +165,12 @@ approved sending a real test email.
 
 **Record the result here after verification:**
 
-| Check | Result | Date | Tester |
-|---|---|---|---|
-| Contact form real delivery | NOT VERIFIED | | |
-| Quote form real delivery | NOT VERIFIED | | |
-| EmailJS origin restriction/spam settings | NOT VERIFIED | | |
-| Production environment variables configured | NOT VERIFIED | | |
+| Check                                       | Result       | Date | Tester |
+| ------------------------------------------- | ------------ | ---- | ------ |
+| Contact form real delivery                  | NOT VERIFIED |      |        |
+| Quote form real delivery                    | NOT VERIFIED |      |        |
+| EmailJS origin restriction/spam settings    | NOT VERIFIED |      |        |
+| Production environment variables configured | NOT VERIFIED |      |        |
 
 ---
 

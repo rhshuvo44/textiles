@@ -9,22 +9,22 @@ listed as an owner action in [`CONTENT-OWNER-CHECKLIST.md`](CONTENT-OWNER-CHECKL
 
 ## 1. Where things live
 
-| What to change | File(s) |
-|---|---|
-| Brand name, legal name, title, description, URL, locale, OG image metadata, author, contact details, WhatsApp/map URL, social links | `src/config/site.ts` |
-| Contact cards (address, phone, email, WhatsApp, hours labels/icons) | `src/config/contact.ts` |
-| Social links shown in footer/UI | `src/config/social.ts`, `src/config/site.ts` (`social`) |
-| Primary navigation and footer link groups | `src/config/navigation.ts` |
-| Google Fonts loaders and CSS variables | `src/config/fonts.ts` |
-| EmailJS environment variable mapping | `src/config/env.ts`, `.env.example` |
-| Colors, dark/light theme tokens, radii, brand text tokens | `src/app/globals.css` |
-| Structured page content (demo data) | `src/content/*.ts`, `src/content/*.tsx` |
-| Page structure, static route copy, page-level sections | `src/app/**/page.tsx`, `src/components/Modules/**` |
-| Shared UI (navbar, theme toggle, footer, modals, form fields) | `src/components/UI/**`, `src/components/modal/**`, `src/components/form/**` |
-| Next.js static-export settings | `next.config.ts` |
-| TypeScript compiler options | `tsconfig.json` |
-| ESLint flat config | `eslint.config.mjs` |
-| PostCSS / Tailwind / daisyUI plugin setup | `postcss.config.mjs`, `src/app/globals.css` |
+| What to change                                                                                                                      | File(s)                                                                     |
+| ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Brand name, legal name, title, description, URL, locale, OG image metadata, author, contact details, WhatsApp/map URL, social links | `src/config/site.ts`                                                        |
+| Contact cards (address, phone, email, WhatsApp, hours labels/icons)                                                                 | `src/config/contact.ts`                                                     |
+| Social links shown in footer/UI                                                                                                     | `src/config/social.ts`, `src/config/site.ts` (`social`)                     |
+| Primary navigation and footer link groups                                                                                           | `src/config/navigation.ts`                                                  |
+| Google Fonts loaders and CSS variables                                                                                              | `src/config/fonts.ts`                                                       |
+| EmailJS environment variable mapping                                                                                                | `src/config/env.ts`, `.env.example`                                         |
+| Colors, dark/light theme tokens, radii, brand text tokens                                                                           | `src/app/globals.css`                                                       |
+| Structured page content (demo data)                                                                                                 | `src/content/*.ts`, `src/content/*.tsx`                                     |
+| Page structure, static route copy, page-level sections                                                                              | `src/app/**/page.tsx`, `src/components/Modules/**`                          |
+| Shared UI (navbar, theme toggle, footer, modals, form fields)                                                                       | `src/components/UI/**`, `src/components/modal/**`, `src/components/form/**` |
+| Next.js static-export settings                                                                                                      | `next.config.ts`                                                            |
+| TypeScript compiler options                                                                                                         | `tsconfig.json`                                                             |
+| ESLint flat config                                                                                                                  | `eslint.config.mjs`                                                         |
+| PostCSS / Tailwind / daisyUI plugin setup                                                                                           | `postcss.config.mjs`, `src/app/globals.css`                                 |
 
 There is **no** `src/config/theme.ts` or `tailwind.config.ts` in the current project:
 the theme is configured CSS-first in `src/app/globals.css`.
@@ -180,7 +180,7 @@ review before publishing or removing the template notice.
 - Changing `next.config.ts`: keep `output: "export"` and `images.unoptimized: true`
   unless you intentionally change the deployment model; there are no API routes.
 - Changing `tsconfig.json`: keep `strict: true`, `noEmit: true`, and `skipLibCheck:
-  true` (currently retained to avoid checking dependency declaration files; do not
+true` (currently retained to avoid checking dependency declaration files; do not
   change it without verifying `npm run typecheck` and `npm run build`). Run
   `npm run typecheck` (which runs `next typegen && tsc --noEmit`) after changes.
 - Linting uses ESLint 9 with `eslint.config.mjs`. ESLint 10 is not adopted because

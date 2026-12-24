@@ -11,18 +11,18 @@ TypeScript, Tailwind CSS and daisyUI.
 
 ## Tech stack
 
-| Technology | Version |
-|---|---|
-| Next.js (App Router) | 16.5.3 |
-| React / React DOM | 19.3.1 |
-| TypeScript | 6.0.3 (strict) |
-| Tailwind CSS | 4.3.5 |
-| daisyUI | 5.8.3 |
-| Swiper | 14.5.0 |
-| React Hook Form | 7.94.0 |
-| EmailJS (`@emailjs/browser`) | 5.0.3 |
-| Node.js | 26.15.1 LTS |
-| npm | 12.2.3 |
+| Technology                   | Version        |
+| ---------------------------- | -------------- |
+| Next.js (App Router)         | 16.5.3         |
+| React / React DOM            | 19.3.1         |
+| TypeScript                   | 6.0.3 (strict) |
+| Tailwind CSS                 | 4.3.5          |
+| daisyUI                      | 5.8.3          |
+| Swiper                       | 14.5.0         |
+| React Hook Form              | 7.94.0         |
+| EmailJS (`@emailjs/browser`) | 5.0.3          |
+| Node.js                      | 26.15.1 LTS    |
+| npm                          | 12.2.3         |
 
 ---
 
@@ -89,16 +89,16 @@ the forms display an error toast; the rest of the site works normally.
 
 ## Scripts
 
-| Script | Description |
-|---|---|
-| `npm run dev` | Start the development server (Next.js 16, Turbopack default) |
-| `npm run build` | Create the production static export in `out/` |
-| `npm start` | Serve the built `out/` directory locally with `serve` |
-| `npm run lint` | Run ESLint 9 with the flat config in `eslint.config.mjs` |
-| `npm run typecheck` | Run `next typegen && tsc --noEmit` (generates route types for clean checkouts before type-checking) |
-| `npm test` | Run the regression tests with Node's built-in test runner (requires a prior `npm run build`; see below) |
-| `npm run format` | Format the repository with Prettier |
-| `npm run format:check` | Check formatting without writing changes |
+| Script                 | Description                                                                                             |
+| ---------------------- | ------------------------------------------------------------------------------------------------------- |
+| `npm run dev`          | Start the development server (Next.js 16, Turbopack default)                                            |
+| `npm run build`        | Create the production static export in `out/`                                                           |
+| `npm start`            | Serve the built `out/` directory locally with `serve`                                                   |
+| `npm run lint`         | Run ESLint 9 with the flat config in `eslint.config.mjs`                                                |
+| `npm run typecheck`    | Run `next typegen && tsc --noEmit` (generates route types for clean checkouts before type-checking)     |
+| `npm test`             | Run the regression tests with Node's built-in test runner (requires a prior `npm run build`; see below) |
+| `npm run format`       | Format the repository with Prettier                                                                     |
+| `npm run format:check` | Check formatting without writing changes                                                                |
 
 ---
 

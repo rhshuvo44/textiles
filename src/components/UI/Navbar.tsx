@@ -40,7 +40,10 @@ const Navbar = () => {
     };
 
     const handlePointerDown = (event: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
         setOpenOnPath(null);
       }
     };
@@ -63,7 +66,9 @@ const Navbar = () => {
         <button
           type="button"
           className="btn btn-ghost px-2 lg:hidden"
-          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
           onClick={toggleMenu}

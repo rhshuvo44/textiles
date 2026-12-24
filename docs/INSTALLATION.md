@@ -7,11 +7,11 @@
 
 ## 1. Requirements
 
-| Requirement | Version / note |
-|---|---|
-| Node.js | **26.15.1** (LTS), pinned in `.nvmrc` and `.node-version`; `engines.node` is `>=26.15.1 <27` |
-| npm | **12.2.3**, declared in `packageManager`; `engines.npm` is `>=12.2.3 <13` |
-| Shell | Any shell that can run npm scripts; Windows users see the shell/PATH note below |
+| Requirement                  | Version / note                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Node.js                      | **26.15.1** (LTS), pinned in `.nvmrc` and `.node-version`; `engines.node` is `>=26.15.1 <27`                                          |
+| npm                          | **12.2.3**, declared in `packageManager`; `engines.npm` is `>=12.2.3 <13`                                                             |
+| Shell                        | Any shell that can run npm scripts; Windows users see the shell/PATH note below                                                       |
 | Browser for regression tests | A locally installed Chromium-based browser (Chrome, Edge, Chromium) for `npm test`; no Playwright/Vitest/Jest dependency is installed |
 
 Install dependencies from the lockfile with `npm ci` rather than `npm install` unless
@@ -98,16 +98,16 @@ commands from the shell that resolves the pinned versions. Do not treat older
 
 ## 4. Scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Starts the Next.js development server |
-| `npm run build` | Runs `next build` (static export to `out/`) then `node scripts/normalize-export-segments.mjs` |
-| `npm start` | Serves the built `out/` directory with `serve out` |
-| `npm run lint` | Runs ESLint 9 with `eslint.config.mjs` |
-| `npm run typecheck` | Runs `next typegen && tsc --noEmit` (generates missing `.next/types` first for clean checkouts) |
-| `npm test` | Runs Node's built-in test runner on the three regression test files |
-| `npm run format` | Writes Prettier formatting |
-| `npm run format:check` | Checks Prettier formatting |
+| Command                | What it does                                                                                    |
+| ---------------------- | ----------------------------------------------------------------------------------------------- |
+| `npm run dev`          | Starts the Next.js development server                                                           |
+| `npm run build`        | Runs `next build` (static export to `out/`) then `node scripts/normalize-export-segments.mjs`   |
+| `npm start`            | Serves the built `out/` directory with `serve out`                                              |
+| `npm run lint`         | Runs ESLint 9 with `eslint.config.mjs`                                                          |
+| `npm run typecheck`    | Runs `next typegen && tsc --noEmit` (generates missing `.next/types` first for clean checkouts) |
+| `npm test`             | Runs Node's built-in test runner on the three regression test files                             |
+| `npm run format`       | Writes Prettier formatting                                                                      |
+| `npm run format:check` | Checks Prettier formatting                                                                      |
 
 ---
 
@@ -171,11 +171,11 @@ the system Chromium-based browser for UI tests — no new test dependencies were
 
 ### Test files
 
-| File | Tests | What is covered |
-|---|---:|---|
-| `tests/normalize-export-segments.test.mjs` | 7 | Missing/non-directory `out/`; flattening and move reporting; repeat-run idempotence; refusal to overwrite existing destination; in-run collision detection before writes; missing expected route failure before writes |
-| `tests/static-export.test.mjs` | 5 | All 34 expected HTML routes exist; root assets/metadata files exist (`404.html`, `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, `favicon.ico`, `og-image.jpg`); web manifest JSON has required fields; no nested `__next.*` directories remain and flat segment files exist; no backend `api/` directory |
-| `tests/ui-regression.test.mjs` | 5 | Mobile navigation opens, closes on Escape, closes after navigation, active link state; theme toggle/persistence across reload and navigation; gallery modal opens, thumbnail switches image, Escape closes, body scroll restored, focus restored, close button works; contact form required/email validation without success toast; quote form required/email validation without success toast |
+| File                                       | Tests | What is covered                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------------ | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/normalize-export-segments.test.mjs` |     7 | Missing/non-directory `out/`; flattening and move reporting; repeat-run idempotence; refusal to overwrite existing destination; in-run collision detection before writes; missing expected route failure before writes                                                                                                                                                                         |
+| `tests/static-export.test.mjs`             |     5 | All 34 expected HTML routes exist; root assets/metadata files exist (`404.html`, `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, `favicon.ico`, `og-image.jpg`); web manifest JSON has required fields; no nested `__next.*` directories remain and flat segment files exist; no backend `api/` directory                                                                                 |
+| `tests/ui-regression.test.mjs`             |     5 | Mobile navigation opens, closes on Escape, closes after navigation, active link state; theme toggle/persistence across reload and navigation; gallery modal opens, thumbnail switches image, Escape closes, body scroll restored, focus restored, close button works; contact form required/email validation without success toast; quote form required/email validation without success toast |
 
 Browser tests use a tiny Chrome DevTools Protocol client over Node's built-in
 WebSocket and `fetch`, served from `out/` by an in-process HTTP server. External Google

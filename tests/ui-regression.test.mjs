@@ -43,14 +43,14 @@ function findBrowser() {
       for (const root of roots) {
         candidates.push(
           path.join(root, "Google", "Chrome", "Application", "chrome.exe"),
-          path.join(root, "Microsoft", "Edge", "Application", "msedge.exe")
+          path.join(root, "Microsoft", "Edge", "Application", "msedge.exe"),
         );
       }
     } else if (process.platform === "darwin") {
       candidates.push(
         "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
         "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
-        "/Applications/Chromium.app/Contents/MacOS/Chromium"
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
       );
     } else {
       candidates.push(
@@ -58,7 +58,7 @@ function findBrowser() {
         "/usr/bin/google-chrome-stable",
         "/usr/bin/chromium",
         "/usr/bin/chromium-browser",
-        "/usr/bin/microsoft-edge"
+        "/usr/bin/microsoft-edge",
       );
     }
 
@@ -119,8 +119,8 @@ class CdpClient {
         if (message.error) {
           pending.reject(
             new Error(
-              `${message.error.message} (${message.error.code ?? "CDP error"})`
-            )
+              `${message.error.message} (${message.error.code ?? "CDP error"})`,
+            ),
           );
         } else {
           pending.resolve(message.result);
@@ -177,7 +177,7 @@ class CdpClient {
 async function startStaticServer() {
   assert.ok(
     existsSync(path.join(outDir, "index.html")),
-    'Static export output not found in "out/". Run "npm run build" before "npm test".'
+    'Static export output not found in "out/". Run "npm run build" before "npm test".',
   );
 
   server = http.createServer(async (request, response) => {
@@ -200,7 +200,9 @@ async function startStaticServer() {
       }
 
       if (!fileStats?.isFile()) {
-        response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+        response.writeHead(404, {
+          "content-type": "text/plain; charset=utf-8",
+        });
         response.end("Not found");
         return;
       }
@@ -243,7 +245,7 @@ async function launchBrowser() {
       `--user-data-dir=${userDataDir}`,
       "about:blank",
     ],
-    { stdio: ["ignore", "ignore", "pipe"] }
+    { stdio: ["ignore", "ignore", "pipe"] },
   );
 
   let stderr = "";
@@ -258,7 +260,7 @@ async function launchBrowser() {
   while (Date.now() < deadline) {
     if (browserProcess.exitCode !== null) {
       throw new Error(
-        `Browser exited early with code ${browserProcess.exitCode}: ${stderr}`
+        `Browser exited early with code ${browserProcess.exitCode}: ${stderr}`,
       );
     }
     if (existsSync(portFile)) {
@@ -283,7 +285,7 @@ async function launchBrowser() {
       const response = await fetch(`http://127.0.0.1:${port}/json/list`);
       const targets = await response.json();
       target = targets.find(
-        (entry) => entry.type === "page" && entry.webSocketDebuggerUrl
+        (entry) => entry.type === "page" && entry.webSocketDebuggerUrl,
       );
       if (target) break;
     } catch {
@@ -325,7 +327,7 @@ async function evaluate(expression) {
     throw new Error(
       result.exceptionDetails.exception?.description ??
         result.exceptionDetails.text ??
-        "Browser evaluation failed"
+        "Browser evaluation failed",
     );
   }
   return result.result.value;
@@ -343,7 +345,7 @@ async function waitFor(expression, label = expression, timeout = 7000) {
     await sleep(60);
   }
   throw new Error(
-    `Timed out waiting for ${label}${lastError ? ` (${lastError.message})` : ""}`
+    `Timed out waiting for ${label}${lastError ? ` (${lastError.message})` : ""}`,
   );
 }
 
@@ -357,13 +359,15 @@ async function setViewport(width, height, mobile = false) {
 }
 
 async function navigate(pathname) {
-  const loadEvent = cdp.waitForEvent("Page.loadEventFired", 10000).catch(() => null);
+  const loadEvent = cdp
+    .waitForEvent("Page.loadEventFired", 10000)
+    .catch(() => null);
   await cdp.send("Page.navigate", { url: `${baseUrl}${pathname}` });
   await loadEvent;
   await waitFor(
     "document.readyState === 'complete'",
     `document ready on ${pathname}`,
-    10000
+    10000,
   );
   await sleep(200);
 }
@@ -384,7 +388,11 @@ async function clickUntil(selector, predicate, label, timeout = 7000) {
   while (Date.now() < deadline) {
     try {
       if (await evaluate(predicate)) return;
-      if (await evaluate(`Boolean(document.querySelector(${JSON.stringify(selector)}))`)) {
+      if (
+        await evaluate(
+          `Boolean(document.querySelector(${JSON.stringify(selector)}))`,
+        )
+      ) {
         await click(selector);
       }
     } catch {
@@ -429,7 +437,9 @@ async function selectFirstRealOption(selector) {
 }
 
 async function dismissToastsIfAny() {
-  await evaluate(`document.querySelectorAll(".Toastify__toast").forEach((toast) => toast.remove())`);
+  await evaluate(
+    `document.querySelectorAll(".Toastify__toast").forEach((toast) => toast.remove())`,
+  );
 }
 
 before(async () => {
@@ -465,46 +475,43 @@ test(
       'button[aria-label="Open navigation menu"], button[aria-label="Close navigation menu"]';
     await waitFor(
       `document.querySelector(${JSON.stringify(toggle)})?.getAttribute("aria-expanded") === "false"`,
-      "mobile menu initially closed"
+      "mobile menu initially closed",
     );
 
     await clickUntil(
       toggle,
       `document.querySelector(${JSON.stringify(toggle)})?.getAttribute("aria-expanded") === "true"`,
-      "mobile menu opens"
+      "mobile menu opens",
     );
     await waitFor(
       `getComputedStyle(document.querySelector("#mobile-navigation")).display !== "none"`,
-      "mobile menu visible"
+      "mobile menu visible",
     );
 
     await evaluate(
-      `document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))`
+      `document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))`,
     );
     await waitFor(
       `document.querySelector(${JSON.stringify(toggle)})?.getAttribute("aria-expanded") === "false"`,
-      "mobile menu closes on Escape"
+      "mobile menu closes on Escape",
     );
 
     await clickUntil(
       toggle,
       `document.querySelector(${JSON.stringify(toggle)})?.getAttribute("aria-expanded") === "true"`,
-      "mobile menu reopens"
+      "mobile menu reopens",
     );
     await click('#mobile-navigation a[href="/about/"]');
-    await waitFor(
-      `location.pathname === "/about/"`,
-      "navigation to /about/"
-    );
+    await waitFor(`location.pathname === "/about/"`, "navigation to /about/");
     await waitFor(
       `document.querySelector(${JSON.stringify(toggle)})?.getAttribute("aria-expanded") === "false"`,
-      "mobile menu closes after navigation"
+      "mobile menu closes after navigation",
     );
     await waitFor(
       `document.querySelector('#mobile-navigation a[href="/about/"]')?.getAttribute("aria-current") === "page"`,
-      "active mobile navigation link"
+      "active mobile navigation link",
     );
-  }
+  },
 );
 
 test(
@@ -520,39 +527,39 @@ test(
     const themeToggle = 'button[aria-label^="Switch to"]';
     await waitFor(
       `Boolean(document.querySelector(${JSON.stringify(themeToggle)}))`,
-      "theme toggle present"
+      "theme toggle present",
     );
     const initialTheme = await evaluate(
-      `document.documentElement.getAttribute("data-theme")`
+      `document.documentElement.getAttribute("data-theme")`,
     );
     const nextTheme = initialTheme === "dark" ? "light" : "dark";
 
     await clickUntil(
       themeToggle,
       `document.documentElement.getAttribute("data-theme") === ${JSON.stringify(nextTheme)}`,
-      "theme toggles"
+      "theme toggles",
     );
     assert.equal(
       await evaluate(`localStorage.getItem("theme")`),
       nextTheme,
-      "toggled theme should be stored in localStorage"
+      "toggled theme should be stored in localStorage",
     );
 
     await navigate("/");
     assert.equal(
       await evaluate(`document.documentElement.getAttribute("data-theme")`),
       nextTheme,
-      "theme should persist after reload"
+      "theme should persist after reload",
     );
 
     await navigate("/about/");
     assert.equal(
       await evaluate(`document.documentElement.getAttribute("data-theme")`),
       nextTheme,
-      "theme should persist on another route"
+      "theme should persist on another route",
     );
     await evaluate(`localStorage.removeItem("theme")`);
-  }
+  },
 );
 
 test(
@@ -566,74 +573,74 @@ test(
     const triggerSelector = 'button[aria-haspopup="dialog"]';
     await waitFor(
       `Boolean(document.querySelector(${JSON.stringify(triggerSelector)}))`,
-      "gallery trigger present"
+      "gallery trigger present",
     );
     await clickUntil(
       triggerSelector,
       `Boolean(document.querySelector('[role="dialog"]'))`,
-      "gallery modal opens"
+      "gallery modal opens",
     );
     await waitFor(
       `document.body.style.overflow === "hidden"`,
-      "body scroll locked while modal open"
+      "body scroll locked while modal open",
     );
     assert.match(
       await evaluate(
-        `document.querySelector('[role="dialog"]').getAttribute("aria-label")`
+        `document.querySelector('[role="dialog"]').getAttribute("aria-label")`,
       ),
-      /image gallery/
+      /image gallery/,
     );
 
     const thumbnails = await evaluate(
-      `document.querySelectorAll('[role="dialog"] button[aria-pressed]').length`
+      `document.querySelectorAll('[role="dialog"] button[aria-pressed]').length`,
     );
     assert.ok(thumbnails >= 2, "Expected at least two gallery thumbnails");
     const firstImageBefore = await evaluate(
-      `document.querySelector('[role="dialog"] img').getAttribute("src")`
+      `document.querySelector('[role="dialog"] img').getAttribute("src")`,
     );
     await evaluate(
-      `document.querySelectorAll('[role="dialog"] button[aria-pressed]')[1].click()`
+      `document.querySelectorAll('[role="dialog"] button[aria-pressed]')[1].click()`,
     );
     await waitFor(
       `document.querySelectorAll('[role="dialog"] button[aria-pressed]')[1].getAttribute("aria-pressed") === "true"`,
-      "second thumbnail selected"
+      "second thumbnail selected",
     );
     const firstImageAfter = await evaluate(
-      `document.querySelector('[role="dialog"] img').getAttribute("src")`
+      `document.querySelector('[role="dialog"] img').getAttribute("src")`,
     );
     assert.notEqual(
       firstImageAfter,
       firstImageBefore,
-      "Main gallery image should change after thumbnail selection"
+      "Main gallery image should change after thumbnail selection",
     );
 
     await evaluate(
-      `document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))`
+      `document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))`,
     );
     await waitFor(
       `!document.querySelector('[role="dialog"]')`,
-      "gallery modal closes on Escape"
+      "gallery modal closes on Escape",
     );
     await waitFor(
       `document.body.style.overflow === ""`,
-      "body scroll restored after Escape"
+      "body scroll restored after Escape",
     );
     await waitFor(
       `document.activeElement?.getAttribute("aria-haspopup") === "dialog"`,
-      "focus returns to gallery trigger"
+      "focus returns to gallery trigger",
     );
 
     await clickUntil(
       triggerSelector,
       `Boolean(document.querySelector('[role="dialog"]'))`,
-      "gallery modal reopens"
+      "gallery modal reopens",
     );
     await click('[role="dialog"] button[aria-label="Close dialog"]');
     await waitFor(
       `!document.querySelector('[role="dialog"]')`,
-      "gallery modal closes via close button"
+      "gallery modal closes via close button",
     );
-  }
+  },
 );
 
 test(
@@ -650,16 +657,16 @@ test(
     const alerts = `${form} [role="alert"]`;
     await waitFor(
       `Boolean(document.querySelector(${JSON.stringify(submit)}))`,
-      "contact form present"
+      "contact form present",
     );
 
     await clickUntil(
       submit,
       `document.querySelectorAll(${JSON.stringify(alerts)}).length >= 5`,
-      "contact required-field errors"
+      "contact required-field errors",
     );
     const emptyErrors = await evaluate(
-      `Array.from(document.querySelectorAll(${JSON.stringify(alerts)})).map((node) => node.textContent.trim())`
+      `Array.from(document.querySelectorAll(${JSON.stringify(alerts)})).map((node) => node.textContent.trim())`,
     );
     for (const expected of [
       "Name is required",
@@ -670,7 +677,7 @@ test(
     ]) {
       assert.ok(
         emptyErrors.includes(expected),
-        `Missing contact validation error: ${expected}`
+        `Missing contact validation error: ${expected}`,
       );
     }
 
@@ -683,17 +690,17 @@ test(
     await clickUntil(
       submit,
       `Array.from(document.querySelectorAll(${JSON.stringify(alerts)})).some((node) => node.textContent.includes("Invalid email address"))`,
-      "contact invalid-email error"
+      "contact invalid-email error",
     );
     const contactSuccessToasts = await evaluate(
-      `document.querySelectorAll(".Toastify__toast--success").length`
+      `document.querySelectorAll(".Toastify__toast--success").length`,
     );
     assert.equal(
       contactSuccessToasts,
       0,
-      "Invalid contact form must not show a success toast"
+      "Invalid contact form must not show a success toast",
     );
-  }
+  },
 );
 
 test(
@@ -710,16 +717,16 @@ test(
     const alerts = `${form} [role="alert"]`;
     await waitFor(
       `Boolean(document.querySelector(${JSON.stringify(submit)}))`,
-      "quote form present"
+      "quote form present",
     );
 
     await clickUntil(
       submit,
       `document.querySelectorAll(${JSON.stringify(alerts)}).length >= 9`,
-      "quote required-field errors"
+      "quote required-field errors",
     );
     const emptyErrors = await evaluate(
-      `Array.from(document.querySelectorAll(${JSON.stringify(alerts)})).map((node) => node.textContent.trim())`
+      `Array.from(document.querySelectorAll(${JSON.stringify(alerts)})).map((node) => node.textContent.trim())`,
     );
     for (const expected of [
       "Name is required",
@@ -734,7 +741,7 @@ test(
     ]) {
       assert.ok(
         emptyErrors.includes(expected),
-        `Missing quote validation error: ${expected}`
+        `Missing quote validation error: ${expected}`,
       );
     }
 
@@ -751,15 +758,15 @@ test(
     await clickUntil(
       submit,
       `Array.from(document.querySelectorAll(${JSON.stringify(alerts)})).some((node) => node.textContent.includes("Invalid email address"))`,
-      "quote invalid-email error"
+      "quote invalid-email error",
     );
     const quoteSuccessToasts = await evaluate(
-      `document.querySelectorAll(".Toastify__toast--success").length`
+      `document.querySelectorAll(".Toastify__toast--success").length`,
     );
     assert.equal(
       quoteSuccessToasts,
       0,
-      "Invalid quote form must not show a success toast"
+      "Invalid quote form must not show a success toast",
     );
-  }
+  },
 );

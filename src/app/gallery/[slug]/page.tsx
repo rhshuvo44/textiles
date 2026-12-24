@@ -1,4 +1,3 @@
-
 import Breadcrumbs from "@/components/UI/Breadcrumbs";
 import GalleryClient from "@/components/Modules/gallery/GalleryClient";
 import { productGallery } from "@/content";
@@ -24,9 +23,7 @@ export async function generateMetadata({
   params,
 }: GalleryPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = productGallery.find(
-    (item) => slugify(item.title) === slug
-  );
+  const product = productGallery.find((item) => slugify(item.title) === slug);
 
   if (!product) {
     return {
@@ -47,9 +44,7 @@ export async function generateMetadata({
 export default async function GalleryPage({ params }: GalleryPageProps) {
   const { slug } = await params;
 
-  const product = productGallery.find(
-    (item) => slugify(item.title) === slug
-  );
+  const product = productGallery.find((item) => slugify(item.title) === slug);
 
   if (!product) {
     notFound();

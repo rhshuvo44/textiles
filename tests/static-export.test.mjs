@@ -11,7 +11,7 @@ const outDir = path.resolve(import.meta.dirname, "..", "out");
 function requireBuildOutput() {
   assert.ok(
     existsSync(path.join(outDir, "index.html")),
-    'Static export output not found in "out/". Run "npm run build" before running this test.'
+    'Static export output not found in "out/". Run "npm run build" before running this test.',
   );
 }
 
@@ -79,7 +79,7 @@ test("static export manifest is valid JSON with required app fields", async () =
   requireBuildOutput();
 
   const manifest = JSON.parse(
-    await readFile(path.join(outDir, "manifest.webmanifest"), "utf8")
+    await readFile(path.join(outDir, "manifest.webmanifest"), "utf8"),
   );
   assert.equal(typeof manifest.name, "string");
   assert.ok(Array.isArray(manifest.icons) && manifest.icons.length > 0);
@@ -94,7 +94,7 @@ test("static export has no nested __next.* directories and keeps flat segment fi
   const flatSegmentCount = await findFlatSegmentFiles(outDir);
   assert.ok(
     flatSegmentCount > 0,
-    "Expected flat dotted __next.* segment files after normalization"
+    "Expected flat dotted __next.* segment files after normalization",
   );
 });
 

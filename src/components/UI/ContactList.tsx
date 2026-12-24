@@ -27,7 +27,7 @@ const ContactList = ({ variant = "simple" }: Props) => {
                     <span key={v} className="block">
                       {v}
                     </span>
-                  )
+                  ),
                 )
               ) : type === "email" ? (
                 <a
@@ -58,7 +58,7 @@ const ContactList = ({ variant = "simple" }: Props) => {
                       </a>
                     ) : (
                       <p key={v}>{v}</p>
-                    )
+                    ),
                   )
                 ) : type === "email" ? (
                   <a href={`mailto:${value}`} className="block">

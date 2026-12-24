@@ -41,7 +41,9 @@ const ProductCategory = () => {
         <Swiper
           aria-label="Product categories carousel"
           autoplay={
-            prefersReducedMotion ? false : { delay: 3500, disableOnInteraction: false }
+            prefersReducedMotion
+              ? false
+              : { delay: 3500, disableOnInteraction: false }
           }
           loop={true}
           modules={[A11y, Autoplay]}

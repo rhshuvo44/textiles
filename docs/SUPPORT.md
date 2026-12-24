@@ -9,15 +9,15 @@ launch.
 
 ## 1. What is verified in the repository
 
-| Item | Current repository value | Source |
-|---|---|---|
-| Site contact email | `rhshuvo121@gmail.com` | `src/config/site.ts` |
-| Phone / WhatsApp | `+880 1878655537` (phone listed twice in config) | `src/config/site.ts` |
-| README author email | `rhshuvo44@gmail.com` | `README.md` |
-| Author | Ripon Hossain Shuvo (`@rhshuvo44`, `https://ripon.vercel.app`) | `src/config/site.ts`, `README.md` |
-| Licensing statement | "not licensed for redistribution" until marketplace terms are finalised | `README.md` |
-| Public issue tracker | No repository URL or issue process is documented in the files reviewed | — |
-| Security reporting channel | README says to report security issues privately to the maintainer, without naming a specific address | `README.md` |
+| Item                       | Current repository value                                                                             | Source                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------- |
+| Site contact email         | `rhshuvo121@gmail.com`                                                                               | `src/config/site.ts`              |
+| Phone / WhatsApp           | `+880 1878655537` (phone listed twice in config)                                                     | `src/config/site.ts`              |
+| README author email        | `rhshuvo44@gmail.com`                                                                                | `README.md`                       |
+| Author                     | Ripon Hossain Shuvo (`@rhshuvo44`, `https://ripon.vercel.app`)                                       | `src/config/site.ts`, `README.md` |
+| Licensing statement        | "not licensed for redistribution" until marketplace terms are finalised                              | `README.md`                       |
+| Public issue tracker       | No repository URL or issue process is documented in the files reviewed                               | —                                 |
+| Security reporting channel | README says to report security issues privately to the maintainer, without naming a specific address | `README.md`                       |
 
 ### Contact-detail discrepancy (owner decision required)
 
@@ -65,16 +65,16 @@ npm run build
 npm test
 ```
 
-| Problem | Where to look |
-|---|---|
-| Installation, environment, build errors, Windows PATH mismatch | [`INSTALLATION.md`](INSTALLATION.md) |
-| Static deployment, hosting settings, post-deploy checks | [`DEPLOYMENT.md`](DEPLOYMENT.md) |
-| Branding, colors, fonts, content, routes, forms | [`CUSTOMIZATION.md`](CUSTOMIZATION.md) |
-| EmailJS service/template/public key configuration and form errors | [`EMAILJS-SETUP.md`](EMAILJS-SETUP.md) |
-| Required owner confirmations (contact details, legal, content claims) | [`CONTENT-OWNER-CHECKLIST.md`](CONTENT-OWNER-CHECKLIST.md) |
-| Privacy policy template items | [`PRIVACY-POLICY-OWNER-REVIEW.md`](PRIVACY-POLICY-OWNER-REVIEW.md) |
-| Asset license status and unused assets | [`ASSET-LICENSE-REGISTER.md`](ASSET-LICENSE-REGISTER.md), [`UNUSED-ASSET-REPORT.md`](UNUSED-ASSET-REPORT.md) |
-| Historical audit findings and roadmap | [`themeforest-audit.md`](themeforest-audit.md) |
+| Problem                                                               | Where to look                                                                                                |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Installation, environment, build errors, Windows PATH mismatch        | [`INSTALLATION.md`](INSTALLATION.md)                                                                         |
+| Static deployment, hosting settings, post-deploy checks               | [`DEPLOYMENT.md`](DEPLOYMENT.md)                                                                             |
+| Branding, colors, fonts, content, routes, forms                       | [`CUSTOMIZATION.md`](CUSTOMIZATION.md)                                                                       |
+| EmailJS service/template/public key configuration and form errors     | [`EMAILJS-SETUP.md`](EMAILJS-SETUP.md)                                                                       |
+| Required owner confirmations (contact details, legal, content claims) | [`CONTENT-OWNER-CHECKLIST.md`](CONTENT-OWNER-CHECKLIST.md)                                                   |
+| Privacy policy template items                                         | [`PRIVACY-POLICY-OWNER-REVIEW.md`](PRIVACY-POLICY-OWNER-REVIEW.md)                                           |
+| Asset license status and unused assets                                | [`ASSET-LICENSE-REGISTER.md`](ASSET-LICENSE-REGISTER.md), [`UNUSED-ASSET-REPORT.md`](UNUSED-ASSET-REPORT.md) |
+| Historical audit findings and roadmap                                 | [`themeforest-audit.md`](themeforest-audit.md)                                                               |
 
 ### Common issues
 
@@ -111,13 +111,13 @@ npm test
 
 ## 5. Final policy record (to be completed by owner)
 
-| Field | Owner value |
-|---|---|
-| Support email / channel | |
-| Support hours / response target | |
-| Scope of support | |
-| Support duration / updates | |
-| Security reporting channel | |
-| License / redistribution terms | |
-| Marketplace item support terms | |
-| Effective date | |
+| Field                           | Owner value |
+| ------------------------------- | ----------- |
+| Support email / channel         |             |
+| Support hours / response target |             |
+| Scope of support                |             |
+| Support duration / updates      |             |
+| Security reporting channel      |             |
+| License / redistribution terms  |             |
+| Marketplace item support terms  |             |
+| Effective date                  |             |

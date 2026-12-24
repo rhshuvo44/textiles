@@ -7,11 +7,7 @@ type CardProps = HTMLAttributes<HTMLDivElement> & {
 /**
  * Shared daisyUI card surface. Extra classes control elevation and spacing.
  */
-export default function Card({
-  children,
-  className = "",
-  ...rest
-}: CardProps) {
+export default function Card({ children, className = "", ...rest }: CardProps) {
   return (
     <div className={`card bg-base-100 ${className}`} {...rest}>
       {children}

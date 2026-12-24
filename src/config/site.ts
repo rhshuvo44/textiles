@@ -17,13 +17,7 @@ export const siteConfig = {
   ogImageWidth: 1200,
   ogImageHeight: 630,
   ogImageAlt: "Sewing machines and pink fabric in a textile workspace",
-  keywords: [
-    "Textiles",
-    "Apparel",
-    "Fashion",
-    "Clothing",
-    "Online Store",
-  ],
+  keywords: ["Textiles", "Apparel", "Fashion", "Clothing", "Online Store"],
   author: {
     name: "Ripon Hossain Shuvo",
     shortName: "Ripon",

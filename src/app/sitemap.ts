@@ -34,17 +34,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: absoluteUrl(path),
   }));
 
-  const serviceRoutes: MetadataRoute.Sitemap = serviceDetails.map((service) => ({
-    url: absoluteUrl(`/services/${service.slug}/`),
-  }));
+  const serviceRoutes: MetadataRoute.Sitemap = serviceDetails.map(
+    (service) => ({
+      url: absoluteUrl(`/services/${service.slug}/`),
+    }),
+  );
 
-  const productRoutes: MetadataRoute.Sitemap = productGallery.map((product) => ({
-    url: absoluteUrl(`/products/${getProductSlug(product)}/`),
-  }));
+  const productRoutes: MetadataRoute.Sitemap = productGallery.map(
+    (product) => ({
+      url: absoluteUrl(`/products/${getProductSlug(product)}/`),
+    }),
+  );
 
-  const galleryRoutes: MetadataRoute.Sitemap = productGallery.map((product) => ({
-    url: absoluteUrl(`/gallery/${slugify(product.title)}/`),
-  }));
+  const galleryRoutes: MetadataRoute.Sitemap = productGallery.map(
+    (product) => ({
+      url: absoluteUrl(`/gallery/${slugify(product.title)}/`),
+    }),
+  );
 
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: absoluteUrl(`/blog/${post.slug}/`),

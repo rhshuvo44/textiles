@@ -33,16 +33,16 @@ The page itself contains:
 
 ### 1.1 Repository facts the policy currently describes
 
-| Topic | What the code actually does | Source |
-|---|---|---|
-| Contact form fields | Name, email, phone, optional WhatsApp, optional LinkedIn, subject, message | `src/components/Modules/contact/ContactForm.tsx` |
-| Quote form fields | Name, company, email, phone, optional WhatsApp, product category, quantity, fabric, yarn, ratio, GSM | `src/components/Modules/merchandising/RequestAQuote.tsx` |
-| Email delivery | Client-side EmailJS when configured; otherwise error toast and no send | `src/config/env.ts`, both form components |
-| Theme preference | Stored in browser `localStorage` under key `theme`; applied to `data-theme` | `src/components/UI/ThemeToggle.tsx`, `src/app/layout.tsx` |
-| Analytics/advertising scripts | No analytics, advertising, or tag-manager scripts were found in `src/`, `next.config.ts`, or `package.json` during this review | Source inspection |
-| Google Maps | Contact page embeds a Google Maps URL from `siteConfig.contact.mapEmbedUrl` | `src/config/site.ts`, contact components |
-| Social links | Only WhatsApp is configured in `src/config/social.ts` | `src/config/social.ts` |
-| Backend/API | Static export only; no API routes or server-side database | `next.config.ts` |
+| Topic                         | What the code actually does                                                                                                    | Source                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| Contact form fields           | Name, email, phone, optional WhatsApp, optional LinkedIn, subject, message                                                     | `src/components/Modules/contact/ContactForm.tsx`          |
+| Quote form fields             | Name, company, email, phone, optional WhatsApp, product category, quantity, fabric, yarn, ratio, GSM                           | `src/components/Modules/merchandising/RequestAQuote.tsx`  |
+| Email delivery                | Client-side EmailJS when configured; otherwise error toast and no send                                                         | `src/config/env.ts`, both form components                 |
+| Theme preference              | Stored in browser `localStorage` under key `theme`; applied to `data-theme`                                                    | `src/components/UI/ThemeToggle.tsx`, `src/app/layout.tsx` |
+| Analytics/advertising scripts | No analytics, advertising, or tag-manager scripts were found in `src/`, `next.config.ts`, or `package.json` during this review | Source inspection                                         |
+| Google Maps                   | Contact page embeds a Google Maps URL from `siteConfig.contact.mapEmbedUrl`                                                    | `src/config/site.ts`, contact components                  |
+| Social links                  | Only WhatsApp is configured in `src/config/social.ts`                                                                          | `src/config/social.ts`                                    |
+| Backend/API                   | Static export only; no API routes or server-side database                                                                      | `next.config.ts`                                          |
 
 ### 1.2 Code/policy mismatch found during review
 

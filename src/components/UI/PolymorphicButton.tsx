@@ -5,7 +5,6 @@ import { AiOutlineLoading3Quarters } from "react-icons/ai";
 
 // The props for the button, making href and onClick optional
 
-
 const PolymorphicButton = forwardRef<
   HTMLButtonElement | HTMLAnchorElement,
   PolymorphicButtonProps
@@ -24,7 +23,7 @@ const PolymorphicButton = forwardRef<
       type = "submit",
       disabled = false,
     },
-    ref
+    ref,
   ) => {
     const baseClass =
       "relative inline-flex items-center gap-2 px-8 py-3 rounded-xl font-semibold transition-all duration-300 overflow-hidden group capitalize";
@@ -92,7 +91,7 @@ const PolymorphicButton = forwardRef<
         {buttonContent}
       </button>
     );
-  }
+  },
 );
 
 PolymorphicButton.displayName = "PolymorphicButton";

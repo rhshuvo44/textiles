@@ -3,9 +3,7 @@ import banner1 from "@/assets/image/banner/banner1.jpg";
 import banner2 from "@/assets/image/banner/banner2.jpg";
 import type { Banner, Capability, Service } from "@/types";
 import { BiGlobe, BiLeaf } from "react-icons/bi";
-import {
-  FaTruckLoading,
-} from "react-icons/fa";
+import { FaTruckLoading } from "react-icons/fa";
 import { FcFactory } from "react-icons/fc";
 import { GiClothes, GiCottonFlower } from "react-icons/gi";
 import { LuPackageCheck } from "react-icons/lu";

@@ -94,9 +94,7 @@ export default function GalleryClient({
 
               {/* Right: Details */}
               <div className="flex flex-col justify-center p-4">
-                <h2 className="text-2xl font-bold mb-4">
-                  {selectedSub.title}
-                </h2>
+                <h2 className="text-2xl font-bold mb-4">{selectedSub.title}</h2>
                 <p className="text-base">
                   A detailed look at our &quot;{selectedSub.title}&quot;
                   product. It reflects both quality and comfort, ideal for

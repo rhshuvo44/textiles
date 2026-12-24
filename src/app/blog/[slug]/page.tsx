@@ -106,8 +106,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   Sample article
                 </p>
                 <p className="mt-1 font-rubik text-sm leading-relaxed text-base-content/75">
-                  This post is editable demo content included with the
-                  template. Replace it with your own article before publishing.
+                  This post is editable demo content included with the template.
+                  Replace it with your own article before publishing.
                 </p>
               </div>
             </aside>

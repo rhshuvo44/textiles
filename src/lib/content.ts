@@ -19,7 +19,7 @@ export const getServiceBySlug = (slug: string): ServiceDetail | undefined =>
 
 export const getRelatedServices = (
   service: ServiceDetail,
-  limit = 3
+  limit = 3,
 ): ServiceDetail[] =>
   service.relatedSlugs
     .map((slug) => getServiceBySlug(slug))
@@ -32,10 +32,7 @@ export const getProductSlug = (product: Product): string =>
 export const getProductBySlug = (slug: string): Product | undefined =>
   productGallery.find((product) => getProductSlug(product) === slug);
 
-export const getRelatedProducts = (
-  slug: string,
-  limit = 4
-): Product[] =>
+export const getRelatedProducts = (slug: string, limit = 4): Product[] =>
   productGallery
     .filter((product) => getProductSlug(product) !== slug)
     .slice(0, limit);
@@ -45,14 +42,14 @@ export const getRelatedProducts = (
  * photos, so each style is shown once with all of its available images.
  */
 export const getProductStyleGroups = (
-  product: Product
+  product: Product,
 ): ProductStyleGroup[] => {
   const groups = new Map<string, ProductStyleGroup>();
 
   for (const sub of product.subCategory) {
     const title = sub.title.trim();
     const photos = (Array.isArray(sub.photo) ? sub.photo : [sub.photo]).filter(
-      Boolean
+      Boolean,
     );
     const existing = groups.get(title);
 
@@ -95,7 +92,7 @@ export const getProductStyleGroups = (
 export const getAllBlogPosts = (): BlogPost[] =>
   [...blogPosts].sort(
     (a, b) =>
-      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
   );
 
 export const getBlogPostBySlug = (slug: string): BlogPost | undefined =>

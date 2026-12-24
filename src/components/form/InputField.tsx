@@ -26,7 +26,7 @@ const InputField = <T extends Record<string, unknown>>({
   const inputId = id || (name as string);
   const errorId = `${inputId}-error`;
   const isRequired = Boolean(
-    validation && Object.prototype.hasOwnProperty.call(validation, "required")
+    validation && Object.prototype.hasOwnProperty.call(validation, "required"),
   );
 
   const fieldClassName =

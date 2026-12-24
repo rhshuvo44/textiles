@@ -42,7 +42,10 @@ export default function SustainabilityPage() {
         eyebrow="Responsibility"
         title="Sustainability"
         description="We aim to reduce our impact by focusing on eco-conscious materials, ethical production, and continuous improvement across our knitwear operations."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Sustainability" }]}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Sustainability" },
+        ]}
       />
 
       <ContentSection

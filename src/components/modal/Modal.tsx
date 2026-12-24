@@ -43,7 +43,7 @@ export default function Modal({
       if (event.key !== "Tab" || !dialog) return;
 
       const nodes = Array.from(
-        dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
       ).filter((node) => node.offsetParent !== null);
 
       if (nodes.length === 0) {
