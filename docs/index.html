@@ -42,7 +42,21 @@
     <h2>Build</h2>
     <p>To create the static production export in <code>out/</code> and preview it:</p>
     <code>npm run build &amp;&amp; npm start</code>
-    <p>The build uses Next.js 16.5.3, React 19.3.1, TypeScript 6.0.3 (strict), Tailwind CSS 4.3.5 and daisyUI 5.8.3. Lint with <code>npm run lint</code> and type-check with <code>npm run typecheck</code> (<code>next typegen &amp;&amp; tsc --noEmit</code>).</p>
+    <p>The build uses Next.js 16.5.3, React 19.3.1, TypeScript 6.0.3 (strict), Tailwind CSS 4.3.5 and daisyUI 5.8.3. Lint with <code>npm run lint</code>, type-check with <code>npm run typecheck</code> (<code>next typegen &amp;&amp; tsc --noEmit</code>), and run the regression tests with <code>npm test</code> after building. The build also runs <code>scripts/normalize-export-segments.mjs</code> to flatten nested export segments and verify expected routes.</p>
+
+    <h2>Documentation</h2>
+    <ul>
+      <li><a href="INSTALLATION.md">Installation and tests</a></li>
+      <li><a href="CUSTOMIZATION.md">Customization</a></li>
+      <li><a href="DEPLOYMENT.md">Deployment</a></li>
+      <li><a href="EMAILJS-SETUP.md">EmailJS setup</a></li>
+      <li><a href="SUPPORT.md">Support policy status</a></li>
+      <li><a href="PRIVACY-POLICY-OWNER-REVIEW.md">Privacy policy owner review</a></li>
+      <li><a href="CONTENT-OWNER-CHECKLIST.md">Content owner checklist</a></li>
+      <li><a href="ASSET-LICENSE-REGISTER.md">Asset license register</a></li>
+      <li><a href="UNUSED-ASSET-REPORT.md">Unused asset report</a></li>
+      <li><a href="themeforest-audit.md">Historical audit and roadmap</a></li>
+    </ul>
 
     <h2>Folder Structure</h2>
     <pre>
@@ -61,10 +75,11 @@ public/               → Static assets copied as-is
 out/                  → Generated static export (not committed)
     </pre>
 
-    <h2>Image & Font Licenses</h2>
-    <ul>
-      <li>Images from <a href="https://unsplash.com">Unsplash</a></li>
-      <li>Fonts from <a href="https://fonts.google.com">Google Fonts</a></li>
-    </ul>
+    <h2>Deployment</h2>
+    <p>The site is a fully static export. Deploy the contents of <code>out/</code> to a static host (for example Vercel, Netlify, GitHub Pages, S3, Cloudflare Pages or Nginx). On Vercel, use install command <code>npm ci</code>, build command <code>npm run build</code>, output directory <code>out</code>, and Node.js 26.15.1 with npm 12.2.3. No Node.js server is required at runtime.</p>
+
+    <h2>Image &amp; Font Licenses</h2>
+    <p><strong>UNVERIFIED:</strong> Asset provenance and licenses have not been confirmed. No image in this repository has a recorded source URL, author, or license. The previously stated "Images from Unsplash" claim was unverified and has been removed. Fonts are loaded via <code>next/font/google</code>; font license notices are not bundled in the repository.</p>
+    <p>Before distribution or commercial use, complete the <a href="ASSET-LICENSE-REGISTER.md">asset license register</a> and review the <a href="UNUSED-ASSET-REPORT.md">unused asset report</a>.</p>
   </body>
 </html>

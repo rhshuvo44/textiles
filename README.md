@@ -96,6 +96,7 @@ the forms display an error toast; the rest of the site works normally.
 | `npm start` | Serve the built `out/` directory locally with `serve` |
 | `npm run lint` | Run ESLint 9 with the flat config in `eslint.config.mjs` |
 | `npm run typecheck` | Run `next typegen && tsc --noEmit` (generates route types for clean checkouts before type-checking) |
+| `npm test` | Run the regression tests with Node's built-in test runner (requires a prior `npm run build`; see below) |
 | `npm run format` | Format the repository with Prettier |
 | `npm run format:check` | Check formatting without writing changes |
 
@@ -141,6 +142,10 @@ The GitHub Actions workflow reads `.nvmrc` (Node.js `26.15.1`) and installs npm
 `12.2.3` explicitly so CI matches local and Vercel builds. Deployment settings on
 hosted platforms are not stored in this repository and must be checked in each
 provider's dashboard. No Node.js server, database or server-side API is required.
+`npm run build` also runs `scripts/normalize-export-segments.mjs`, which flattens
+nested `__next.*` export segments, refuses to overwrite existing files, and verifies
+the expected HTML routes. Remote CI and hosting dashboards are not verified from the
+repository; see [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the full guide.
 
 > **Why there are no API routes:** Next.js static export cannot run request-time
 > POST Route Handlers. The former `src/app/api/*` Node handlers were unused by the
@@ -154,13 +159,28 @@ provider's dashboard. No Node.js server, database or server-side API is required
 
 ```text
 textiles/
-├── .github/workflows/ci.yml   # Install, lint, typecheck, build
+├── .github/workflows/ci.yml   # Install, lint, typecheck, build, regression tests
 ├── .node-version              # Node.js 26.15.1 (asdf/mise)
 ├── .nvmrc                     # Node.js 26.15.1 (nvm)
 ├── .env.example               # Documented environment variables
 ├── docs/
-│   ├── index.html
-│   └── themeforest-audit.md   # Technical audit and roadmap
+│   ├── ASSET-LICENSE-REGISTER.md      # Asset provenance/license register (owner action)
+│   ├── CONTENT-OWNER-CHECKLIST.md     # Verified facts vs owner-confirmed business/legal info
+│   ├── CUSTOMIZATION.md               # Configuration, theme, route and content guide
+│   ├── DEPLOYMENT.md                  # Static hosting and CI deployment guide
+│   ├── EMAILJS-SETUP.md               # Form env vars, EmailJS setup and manual checks
+│   ├── INSTALLATION.md                # Setup, scripts, tests and troubleshooting
+│   ├── PRIVACY-POLICY-OWNER-REVIEW.md # Privacy template owner/legal review checklist
+│   ├── SUPPORT.md                     # Support policy status and owner decisions
+│   ├── UNUSED-ASSET-REPORT.md         # Unreferenced asset inventory
+│   ├── index.html                     # Short HTML documentation overview
+│   └── themeforest-audit.md           # Historical technical audit and roadmap
+├── scripts/
+│   └── normalize-export-segments.mjs  # Flattens nested static-export segments and verifies routes
+├── tests/
+│   ├── normalize-export-segments.test.mjs
+│   ├── static-export.test.mjs
+│   └── ui-regression.test.mjs
 ├── public/                    # Static files copied as-is
 ├── src/
 │   ├── app/                   # App Router routes
@@ -200,6 +220,16 @@ textiles/
 
 - **Brand name, contact details and social links:** `src/config/site.ts`,
   `src/config/contact.ts`, `src/config/social.ts` and `src/config/navigation.ts`.
+  Confirm contact/legal values with [`docs/CONTENT-OWNER-CHECKLIST.md`](docs/CONTENT-OWNER-CHECKLIST.md).
+- **Documentation index:** installation ([`docs/INSTALLATION.md`](docs/INSTALLATION.md)),
+  customization ([`docs/CUSTOMIZATION.md`](docs/CUSTOMIZATION.md)), deployment
+  ([`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)), EmailJS setup
+  ([`docs/EMAILJS-SETUP.md`](docs/EMAILJS-SETUP.md)), support status
+  ([`docs/SUPPORT.md`](docs/SUPPORT.md)), privacy review
+  ([`docs/PRIVACY-POLICY-OWNER-REVIEW.md`](docs/PRIVACY-POLICY-OWNER-REVIEW.md)),
+  content owner checklist ([`docs/CONTENT-OWNER-CHECKLIST.md`](docs/CONTENT-OWNER-CHECKLIST.md)),
+  asset register ([`docs/ASSET-LICENSE-REGISTER.md`](docs/ASSET-LICENSE-REGISTER.md)) and
+  unused assets ([`docs/UNUSED-ASSET-REPORT.md`](docs/UNUSED-ASSET-REPORT.md)).
 - **Navigation and demo content:** `src/config/navigation.ts` and `src/content/**`.
 - **Colors and themes:** daisyUI light/dark theme tokens and `@theme` brand
   tokens in `src/app/globals.css` (Tailwind CSS v4 CSS-first configuration).
@@ -235,11 +265,17 @@ npm ci
 npm run lint
 npm run typecheck
 npm run build
+npm test
 ```
 
 `next build` performs type checking and verifies that every statically generated
 route can be exported. Linting runs separately through `npm run lint` (ESLint 9
-flat config) and is part of the same CI job.
+flat config) and is part of the same CI job. `npm test` runs the Node.js built-in
+test runner on the normalizer, static-export, and headless-browser UI regression
+tests; it requires a prior `npm run build` because the export tests inspect `out/`.
+See [`docs/INSTALLATION.md`](docs/INSTALLATION.md) for test coverage, browser
+requirements, and known gaps (no measured coverage percentage, no real EmailJS
+delivery, Chrome/Edge only).
 
 ---
 
@@ -255,6 +291,10 @@ flat config) and is part of the same CI job.
   deprecated dependencies removed, scripts fixed, `typecheck` added,
   `.env.example` added, CI workflow added, `loading.tsx`/`error.tsx` added.
 - See `docs/themeforest-audit.md` for the remaining work.
+- Sprint 6.1 (documentation and pre-commit stabilization): added the nine
+  documentation files under `docs/`, hardened `scripts/normalize-export-segments.mjs`,
+  added Node.js built-in regression tests (`npm test`), updated CI to run them, and
+  changed `typecheck` to run `next typegen && tsc --noEmit` for clean checkouts.
 
 ---
 
@@ -262,7 +302,10 @@ flat config) and is part of the same CI job.
 
 Licensing, support policy and asset attribution are still being finalised before
 marketplace submission. Until then, this repository is **not** licensed for
-redistribution. Contact the author for permission.
+redistribution. Contact the author for permission. Support policy status and the
+owner decisions still required are documented in [`docs/SUPPORT.md`](docs/SUPPORT.md);
+asset licensing status is in
+[`docs/ASSET-LICENSE-REGISTER.md`](docs/ASSET-LICENSE-REGISTER.md).
 
 - Author: Ripon Hossain Shuvo
 - Email: <rhshuvo44@gmail.com>

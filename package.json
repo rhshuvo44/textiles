@@ -13,6 +13,7 @@
     "start": "serve out",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/normalize-export-segments.test.mjs tests/static-export.test.mjs tests/ui-regression.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

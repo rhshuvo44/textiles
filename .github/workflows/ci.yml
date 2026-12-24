@@ -44,6 +44,9 @@ jobs:
       - name: Build (static export)
         run: npm run build
 
+      - name: Regression tests
+        run: npm test
+
       - name: Verify static export output
         run: |
           test -f out/index.html
