@@ -9,35 +9,39 @@ import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const pathname = usePathname();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // Store the route where the mobile menu was opened so navigation closes it
+  // without a route-change effect.
+  const [openOnPath, setOpenOnPath] = useState<string | null>(null);
+  const isMenuOpen = openOnPath === pathname;
   const headerRef = useRef<HTMLElement>(null);
 
   const isActive = (path: string) => {
-    const normalizedPath = pathname.replace(/\/$/, "");
-    const normalizedHref = path.replace(/\/$/, "");
+    // Keep the root route as "/" so it does not normalize to an empty string
+    // that matches every pathname via startsWith("/").
+    const normalizedPath = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
+    const normalizedHref = path === "/" ? "/" : path.replace(/\/$/, "");
 
     return normalizedHref === "/"
-      ? normalizedPath === ""
+      ? normalizedPath === "/"
       : normalizedPath === normalizedHref ||
           normalizedPath.startsWith(`${normalizedHref}/`);
   };
 
-  // Close the mobile menu after navigating to a new route.
-  useEffect(() => {
-    setIsMenuOpen(false);
-  }, [pathname]);
+  const closeMenu = () => setOpenOnPath(null);
+  const toggleMenu = () =>
+    setOpenOnPath((current) => (current === pathname ? null : pathname));
 
   // Escape closes the menu and clicking outside the header dismisses it.
   useEffect(() => {
     if (!isMenuOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsMenuOpen(false);
+      if (event.key === "Escape") setOpenOnPath(null);
     };
 
     const handlePointerDown = (event: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
-        setIsMenuOpen(false);
+        setOpenOnPath(null);
       }
     };
 
@@ -62,7 +66,7 @@ const Navbar = () => {
           aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
-          onClick={() => setIsMenuOpen((open) => !open)}
+          onClick={toggleMenu}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -90,7 +94,7 @@ const Navbar = () => {
             <li key={link.path} className="px-1">
               <Link
                 href={link.path}
-                onClick={() => setIsMenuOpen(false)}
+                onClick={closeMenu}
                 aria-current={isActive(link.path) ? "page" : undefined}
                 className={`
         transition-colors duration-300

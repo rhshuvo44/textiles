@@ -7,7 +7,7 @@ import { emailJsConfig } from "@/config/env";
 import { subjects } from "@/content";
 import { FormData } from "@/types";
 import emailjs from "@emailjs/browser";
-import { useRef } from "react";
+import type { FormEvent } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 
@@ -19,11 +19,7 @@ export default function ContactForm() {
     formState: { errors, isSubmitting },
   } = useForm<FormData>();
 
-  const form = useRef<HTMLFormElement>(null);
-
-  const onSubmit = async () => {
-    if (!form.current) return;
-
+  const onSubmit = async (form: HTMLFormElement) => {
     const { serviceId, templateId, publicKey, isConfigured } =
       emailJsConfig.contactForm;
 
@@ -33,7 +29,7 @@ export default function ContactForm() {
     }
 
     try {
-      await emailjs.sendForm(serviceId, templateId, form.current, publicKey);
+      await emailjs.sendForm(serviceId, templateId, form, publicKey);
       reset();
       toast.success("Message sent successfully!");
     } catch (error) {
@@ -42,12 +38,16 @@ export default function ContactForm() {
     }
   };
 
+  const onFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const form = event.currentTarget;
+    void handleSubmit(() => onSubmit(form))(event);
+  };
+
   return (
     <div id="contact-form" className="scroll-mt-24 p-5 md:p-10">
       <h2 className="sr-only">Contact form</h2>
       <form
-        ref={form}
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={onFormSubmit}
         aria-label="Contact form"
         className="p-4 space-y-4 bg-base-100 shadow-xl rounded-lg"
         data-aos="fade-up"

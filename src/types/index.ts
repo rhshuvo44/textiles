@@ -1,5 +1,5 @@
 import { StaticImageData } from "next/image";
-import { ReactNode } from "react";
+import { ReactElement, ReactNode } from "react";
 import { IconType } from "react-icons";
 export type TeamMember = {
   name: string;
@@ -129,18 +129,18 @@ export interface ContactInfo {
 export interface MissionVision {
   title: string;
   description: string;
-  icon: JSX.Element;
+  icon: ReactElement;
 }
 
 export interface Value {
   title: string;
-  icon: JSX.Element;
+  icon: ReactElement;
   description: string;
 }
 
 export interface Service {
   title: string;
-  icon: JSX.Element;
+  icon: ReactElement;
   description: string;
 }
 
@@ -247,7 +247,7 @@ export interface MerchandisingAbout {
 
 export interface Step {
   title: string;
-  icon: JSX.Element;
+  icon: ReactElement;
 }
 export interface BannerSectionProps {
   image: StaticImageData | string;

@@ -13,34 +13,48 @@ TypeScript, Tailwind CSS and daisyUI.
 
 | Technology | Version |
 |---|---|
-| Next.js (App Router) | 15.0.3 |
-| React / React DOM | 18.x |
-| TypeScript | 5.x (strict) |
-| Tailwind CSS | 3.4.x |
-| daisyUI | 4.12.x |
-| Swiper | 11.x |
-| React Hook Form | 7.x |
-| EmailJS (`@emailjs/browser`) | 4.x |
+| Next.js (App Router) | 16.5.3 |
+| React / React DOM | 19.3.1 |
+| TypeScript | 6.0.3 (strict) |
+| Tailwind CSS | 4.3.5 |
+| daisyUI | 5.8.3 |
+| Swiper | 14.5.0 |
+| React Hook Form | 7.94.0 |
+| EmailJS (`@emailjs/browser`) | 5.0.3 |
+| Node.js | 26.15.1 LTS |
+| npm | 12.2.3 |
 
 ---
 
 ## Requirements
 
-- **Node.js** `>= 18.18.0` (Node 20 LTS is recommended and used in CI)
-- **npm** `>= 9.0.0`
+- **Node.js** `26.15.1` (latest 26.x LTS; also recorded in `.nvmrc` and `.node-version`)
+- **npm** `12.2.3` (declared in `packageManager`)
+
+If your installed npm is older, upgrade it with the npm bundled with Node.js 26:
+
+```bash
+npm install -g npm@12.2.3
+```
 
 ---
 
 ## Installation
 
 ```bash
-# 1. Install dependencies from the lockfile
+# 0. Optional: if you use nvm, select the pinned Node.js version
+nvm use
+
+# 1. Make sure npm 12.2.3 is active
+npm --version
+
+# 2. Install dependencies from the lockfile
 npm ci
 
-# 2. Create your local environment file
+# 3. Create your local environment file
 cp .env.example .env.local
 
-# 3. Fill in the EmailJS values in .env.local (see below), then start development
+# 4. Fill in the EmailJS values in .env.local (see below), then start development
 npm run dev
 ```
 
@@ -77,11 +91,11 @@ the forms display an error toast; the rest of the site works normally.
 
 | Script | Description |
 |---|---|
-| `npm run dev` | Start the development server (Turbopack) |
+| `npm run dev` | Start the development server (Next.js 16, Turbopack default) |
 | `npm run build` | Create the production static export in `out/` |
 | `npm start` | Serve the built `out/` directory locally with `serve` |
-| `npm run lint` | Run ESLint (`next lint`) |
-| `npm run typecheck` | Run `tsc --noEmit` |
+| `npm run lint` | Run ESLint 9 with the flat config in `eslint.config.mjs` |
+| `npm run typecheck` | Run `next typegen && tsc --noEmit` (generates route types for clean checkouts before type-checking) |
 | `npm run format` | Format the repository with Prettier |
 | `npm run format:check` | Check formatting without writing changes |
 
@@ -107,18 +121,26 @@ npx serve out
 
 The only supported deployment model for this release is **static hosting**.
 
+- Build environment: Node.js `26.15.1`, npm `12.2.3`
+- Install command: `npm ci`
 - Build command: `npm run build`
 - Output directory: `out`
 - Runtime: none (HTML/CSS/JS assets only)
 
 Deploy the contents of `out/` to any static host, for example:
 
-- **Vercel** — import the repository, framework preset **Next.js**, build command
-  `npm run build`, output directory `out`.
+- **Vercel** — import the repository and use framework preset **Next.js**,
+  install command `npm ci`, build command `npm run build`, output directory `out`.
+  In Project Settings → General → Node.js Version, select the latest **26.x**
+  release (26.15.1) and make sure the build uses npm `12.2.3` (upgrade with
+  `npm install -g npm@12.2.3` if the Node.js image bundles an older npm).
 - **Netlify** — build command `npm run build`, publish directory `out`.
 - **GitHub Pages / S3 / Cloudflare Pages / Nginx** — upload the contents of `out/`.
 
-No Node.js server, database or server-side API is required.
+The GitHub Actions workflow reads `.nvmrc` (Node.js `26.15.1`) and installs npm
+`12.2.3` explicitly so CI matches local and Vercel builds. Deployment settings on
+hosted platforms are not stored in this repository and must be checked in each
+provider's dashboard. No Node.js server, database or server-side API is required.
 
 > **Why there are no API routes:** Next.js static export cannot run request-time
 > POST Route Handlers. The former `src/app/api/*` Node handlers were unused by the
@@ -133,6 +155,8 @@ No Node.js server, database or server-side API is required.
 ```text
 textiles/
 ├── .github/workflows/ci.yml   # Install, lint, typecheck, build
+├── .node-version              # Node.js 26.15.1 (asdf/mise)
+├── .nvmrc                     # Node.js 26.15.1 (nvm)
 ├── .env.example               # Documented environment variables
 ├── docs/
 │   ├── index.html
@@ -152,40 +176,36 @@ textiles/
 │   │   ├── not-found.tsx      # 404 page
 │   │   ├── layout.tsx         # Root layout, fonts, metadata
 │   │   ├── page.tsx           # Homepage
-│   │   └── globals.css
+│   │   └── globals.css        # Tailwind CSS v4 + daisyUI v5 theme tokens
 │   ├── assets/                # Images imported by components
 │   ├── components/
 │   │   ├── Modules/           # Page-specific sections
 │   │   ├── UI/                # Shared UI components
 │   │   ├── form/              # Form field components
 │   │   └── modal/
-│   ├── db/data.tsx            # Demo content and navigation data
+│   ├── config/                # Site, contact, social, navigation, font and env config
+│   ├── content/               # Structured demo content
 │   ├── types/
 │   └── utils/
-├── .eslintrc.json
+├── eslint.config.mjs          # ESLint 9 flat config
 ├── next.config.ts
 ├── package.json
 ├── postcss.config.mjs
-├── tailwind.config.ts
 └── tsconfig.json
 ```
-
-> Some pages described in the sales copy (Products, Services, Blog, Privacy Policy,
-> Sustainability, Quality Control, Certifications, Manufacturing Process) are **not
-> implemented yet**. They are tracked in the audit report and will be delivered in a
-> later sprint. Do not advertise them as available until then.
 
 ---
 
 ## Customization (short version)
 
-- **Brand name and contact details:** currently hard-coded in
-  `src/components/UI/Navbar.tsx`, `src/components/UI/Footer.tsx`,
-  `src/app/layout.tsx` and `src/db/data.tsx`. A central configuration file is
-  planned (see audit §22).
-- **Navigation and demo content:** `src/db/data.tsx`.
-- **Colors and typography:** `tailwind.config.ts` and `src/app/layout.tsx`.
-- **Images:** `src/assets/image/**` (imported by components) and `public/`.
+- **Brand name, contact details and social links:** `src/config/site.ts`,
+  `src/config/contact.ts`, `src/config/social.ts` and `src/config/navigation.ts`.
+- **Navigation and demo content:** `src/config/navigation.ts` and `src/content/**`.
+- **Colors and themes:** daisyUI light/dark theme tokens and `@theme` brand
+  tokens in `src/app/globals.css` (Tailwind CSS v4 CSS-first configuration).
+- **Typography:** font loader variables in `src/config/fonts.ts` and the
+  corresponding `@theme inline` font tokens in `src/app/globals.css`.
+- **Images:** `src/assets/**` (imported by components) and `public/`.
 - **Page copy:** the relevant files under `src/app/**` and `src/components/Modules/**`.
 
 ---
@@ -217,8 +237,9 @@ npm run typecheck
 npm run build
 ```
 
-`next build` also performs type checking and linting, and verifies that every
-statically generated route can be exported.
+`next build` performs type checking and verifies that every statically generated
+route can be exported. Linting runs separately through `npm run lint` (ESLint 9
+flat config) and is part of the same CI job.
 
 ---
 
@@ -227,6 +248,8 @@ statically generated route can be exported.
 ### 0.1.0
 
 - Initial pre-release.
+- Toolchain updated to Node.js 26.15.1 LTS, npm 12.2.3, Next.js 16.5.3,
+  React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5 and daisyUI 5.8.3.
 - Sprint 1 (technical foundation): static-export deployment model documented,
   SMTP variables removed from `next.config.ts`, ESLint repaired, unused and
   deprecated dependencies removed, scripts fixed, `typecheck` added,

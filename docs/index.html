@@ -24,29 +24,42 @@
     <h1>Textiles - Next.js Template Documentation</h1>
     <p><strong>Author:</strong> rhshuvo44</p>
 
+    <h2>Requirements</h2>
+    <ul>
+      <li>Node.js 26.15.1 LTS (also recorded in <code>.nvmrc</code> and <code>.node-version</code>)</li>
+      <li>npm 12.2.3 (also declared in <code>package.json</code> <code>packageManager</code>)</li>
+    </ul>
+
     <h2>Installation</h2>
-    <p>To install dependencies, run:</p>
-    <code>npm install</code>
+    <p>To install dependencies from the lockfile, run:</p>
+    <code>npm ci</code>
+    <p>Then copy <code>.env.example</code> to <code>.env.local</code> and fill in the EmailJS values used by the contact and quote forms. Never place server secrets in <code>NEXT_PUBLIC_</code> variables.</p>
 
     <h2>Run Locally</h2>
-    <p>To start development server:</p>
+    <p>To start the development server:</p>
     <code>npm run dev</code>
 
     <h2>Build</h2>
-    <p>To create production build:</p>
-    <code>npm run build && npm start</code>
+    <p>To create the static production export in <code>out/</code> and preview it:</p>
+    <code>npm run build &amp;&amp; npm start</code>
+    <p>The build uses Next.js 16.5.3, React 19.3.1, TypeScript 6.0.3 (strict), Tailwind CSS 4.3.5 and daisyUI 5.8.3. Lint with <code>npm run lint</code> and type-check with <code>npm run typecheck</code> (<code>next typegen &amp;&amp; tsc --noEmit</code>).</p>
 
     <h2>Folder Structure</h2>
     <pre>
-pages/
-├── index.tsx       → Home page
-├── about.tsx       → About page
-├── contact.tsx     → Contact form
-├── 404.tsx         → Custom 404 page
-components/         → Reusable UI components
-public/             → Static assets
-  </pre
-    >
+src/
+├── app/              → App Router pages, layout, error/loading states
+│   └── globals.css   → Tailwind CSS v4 + daisyUI v5 theme tokens
+├── assets/           → Images imported by components
+├── components/       → Page sections, shared UI, forms and modals
+├── config/           → Site, contact, social, navigation, font and env config
+├── content/          → Structured demo content
+├── hooks/            → Reusable client hooks
+├── lib/              → SEO helpers
+├── types/            → Shared TypeScript types
+└── utils/            → Utilities
+public/               → Static assets copied as-is
+out/                  → Generated static export (not committed)
+    </pre>
 
     <h2>Image & Font Licenses</h2>
     <ul>

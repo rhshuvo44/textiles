@@ -43,7 +43,7 @@ const InputField = <T extends Record<string, unknown>>({
           {...register(name, validation)}
           placeholder={placeholder}
           rows={rows}
-          className={`textarea textarea-bordered ${fieldClassName}`}
+          className={`textarea ${fieldClassName}`}
           aria-invalid={error ? "true" : "false"}
           aria-required={isRequired || undefined}
           aria-describedby={error ? errorId : undefined}
@@ -54,7 +54,7 @@ const InputField = <T extends Record<string, unknown>>({
           {...register(name, validation)}
           type={type}
           placeholder={placeholder}
-          className={`input input-bordered ${fieldClassName}`}
+          className={`input ${fieldClassName}`}
           aria-invalid={error ? "true" : "false"}
           aria-required={isRequired || undefined}
           aria-describedby={error ? errorId : undefined}

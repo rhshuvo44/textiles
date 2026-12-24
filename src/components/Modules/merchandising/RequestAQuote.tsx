@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 import { fabrics, styles, yarns } from "@/content";
 import { QuoteFormData } from "@/types";
 import emailjs from "@emailjs/browser";
-import { useRef } from "react";
+import type { FormEvent } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 
@@ -20,11 +20,7 @@ const RequestAQuote = () => {
     formState: { errors, isSubmitting },
   } = useForm<QuoteFormData>();
 
-  const form = useRef<HTMLFormElement>(null);
-
-  const onSubmit = async () => {
-    if (!form.current) return;
-
+  const onSubmit = async (form: HTMLFormElement) => {
     const { serviceId, templateId, publicKey, isConfigured } =
       emailJsConfig.requestQuote;
 
@@ -34,7 +30,7 @@ const RequestAQuote = () => {
     }
 
     try {
-      await emailjs.sendForm(serviceId, templateId, form.current, publicKey);
+      await emailjs.sendForm(serviceId, templateId, form, publicKey);
 
       reset();
       toast.success("Message sent successfully!");
@@ -44,6 +40,11 @@ const RequestAQuote = () => {
     }
   };
 
+  const onFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const form = event.currentTarget;
+    void handleSubmit(() => onSubmit(form))(event);
+  };
+
   return (
     <section className="scroll-mt-24 md:p-10 p-5 text-center" id="quote">
       <h2 className="text-4xl sm:text-5xl font-bold mb-6" data-aos="fade-up">
@@ -51,10 +52,9 @@ const RequestAQuote = () => {
       </h2>
 
       <form
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={onFormSubmit}
         aria-label="Request a quote form"
         className="space-y-4"
-        ref={form}
         data-aos="fade-up"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

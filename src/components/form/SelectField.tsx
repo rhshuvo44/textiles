@@ -26,7 +26,7 @@ const SelectField = <T extends Record<string, unknown>>({
       <select
         id={selectId}
         {...register(name, { required: `${placeholder} is required` })}
-        className="select select-bordered w-full bg-base-100 text-base-content"
+        className="select w-full border-base-300 bg-base-100 text-base-content"
         aria-invalid={error ? "true" : "false"}
         aria-required="true"
         aria-describedby={error ? errorId : undefined}

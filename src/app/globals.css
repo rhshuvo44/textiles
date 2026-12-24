@@ -10,11 +10,95 @@
  */
 
 /* ================================
-   Tailwind Base Import & Overrides
+   Tailwind CSS v4 & daisyUI v5 Setup
 ================================= */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f4f6;
+  --color-base-300: #e5e7eb;
+  --color-base-content: #1f2937;
+
+  --color-primary: #00a9e9;
+  --color-primary-content: #082f49;
+  --color-secondary: #ec4899;
+  --color-secondary-content: #500724;
+  --color-accent: #10b981;
+  --color-accent-content: #022c22;
+  --color-neutral: #f9fafb;
+  --color-neutral-content: #1f2937;
+  --color-info: #3b82f6;
+  --color-info-content: #172554;
+  --color-success: #22c55e;
+  --color-success-content: #052e16;
+  --color-warning: #f59e0b;
+  --color-warning-content: #451a03;
+  --color-error: #b91c1c;
+  --color-error-content: #fef2f2;
+
+  --radius-selector: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: false;
+  color-scheme: dark;
+
+  --color-base-100: #111827;
+  --color-base-200: #1f2937;
+  --color-base-300: #374151;
+  --color-base-content: #f3f4f6;
+
+  --color-primary: #00a9e9;
+  --color-primary-content: #082f49;
+  --color-secondary: #f472b6;
+  --color-secondary-content: #500724;
+  --color-accent: #22c55e;
+  --color-accent-content: #052e16;
+  --color-neutral: #1f2937;
+  --color-neutral-content: #f3f4f6;
+  --color-info: #60a5fa;
+  --color-info-content: #172554;
+  --color-success: #22c55e;
+  --color-success-content: #052e16;
+  --color-warning: #fbbf24;
+  --color-warning-content: #451a03;
+  --color-error: #f87171;
+  --color-error-content: #450a0a;
+}
+
+/* Brand accent shades that are not part of daisyUI's semantic theme palette. */
+@theme {
+  --color-primary-strong: #006b96;
+  --color-primary-dark: #00577a;
+  --color-secondary-strong: #be185d;
+  --color-accent-strong: #047857;
+}
+
+/* Map the Next.js font loader variables to Tailwind font-family utilities.
+   `inline` emits the resolved stack into utilities so the body-scoped Next.js
+   variables are evaluated where the text is rendered. */
+@theme inline {
+  --font-rubik: var(--font-rubik-next), sans-serif;
+  --font-playfair: var(--font-playfair-next), serif;
+  --font-montserrat: var(--font-montserrat-next), sans-serif;
+}
 
 /* Prevent horizontal overflow */
 body {
@@ -136,16 +220,6 @@ html:not([data-theme="dark"]) .banner-title .text-primary {
   background-clip: text;
   color: transparent;
 }
-/* ================================
-   Reset & Global Styles
-================================= */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 /* ================================
    Preloader Styles
 ================================= */
@@ -361,7 +435,7 @@ html:not([data-theme="dark"]) .banner-title .text-primary {
     scroll-behavior: auto;
   }
 
-  *,
+  *:not(.Toastify__progress-bar--animated),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
@@ -369,6 +443,10 @@ html:not([data-theme="dark"]) .banner-title .text-primary {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* Toastify closes each toast when its progress bar animation ends, so the
+     progress timer must keep its inline autoClose duration while all other
+     motion is reduced. */
 
   /* Never leave AOS-animated content hidden for reduced-motion users. */
   [data-aos] {

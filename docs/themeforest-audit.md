@@ -5,7 +5,17 @@
 **Repository:** https://github.com/rhshuvo44/textiles
 **Live demo checked:** https://textiles.vercel.app
 **Repository commit inspected:** `baef701` (`main`, clean working tree, 134 tracked files)
-**Report status:** AUDIT ONLY — no application source was modified, renamed or deleted.
+**Report status:** AUDIT ONLY — no application source was modified, renamed or deleted during the audit.
+
+> **Post-audit toolchain update (22 December 2026):** After this audit, the
+> repository was updated to Node.js 26.15.1 LTS, npm 12.2.3, Next.js 16.5.3,
+> React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5 and daisyUI 5.8.3. The
+> legacy `.eslintrc.json`, `tailwind.config.ts` and `src/config/theme.ts` were
+> replaced by `eslint.config.mjs` and the Tailwind v4 CSS-first token setup in
+> `src/app/globals.css`; `next lint` was replaced by `npm run lint` (ESLint 9).
+> Version-specific findings below describe the 10 December 2026 baseline
+> (`baef701`) and are retained as a historical record. See the repository
+> `README.md` for the current toolchain, commands and static deployment settings.
 
 ---
 
